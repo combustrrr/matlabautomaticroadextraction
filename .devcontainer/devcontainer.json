@@ -1,0 +1,6 @@
+{
+    "name": "MATLAB Road Edge Detection",
+    "features": {
+        "ghcr.io/mathworks-ref-arch/matlab-codespaces/matlab:latest": {}
+    }
+}
