@@ -2,24 +2,25 @@ function pre = preprocessImage(img, sigma)
 % preprocessImage  Convert an RGB aerial image to a preprocessed grayscale
 %                  image suitable for road segmentation.
 %
-%   pre = preprocessImage(img)         uses default Gaussian sigma = 1.5
+%   pre = preprocessImage(img)         uses default Gaussian sigma = 2
 %   pre = preprocessImage(img, sigma)  uses the supplied sigma value
 %
 %   Steps performed:
 %     1. Convert RGB to grayscale (if the input has 3 channels).
-%     2. Apply Gaussian smoothing to suppress sensor noise.
-%     3. Apply contrast-limited adaptive histogram equalisation (CLAHE)
-%        to enhance local contrast between road and non-road regions.
+%     2. Histogram equalization to enhance contrast and make faint road
+%        pixels more distinct (uses MATLAB's histeq).
+%     3. Gaussian smoothing (sigma ≈ 2) to reduce noise and smooth out
+%        small textures (~3-5 px) that could confuse edge detectors.
 %
 %   Inputs:
 %     img   - H×W×3 uint8 RGB image  (or H×W grayscale)
-%     sigma - Standard deviation for the Gaussian kernel (default 1.5)
+%     sigma - Standard deviation for the Gaussian kernel (default 2)
 %
 %   Output:
 %     pre   - H×W uint8 preprocessed grayscale image
 
     if nargin < 2 || isempty(sigma)
-        sigma = 1.5;
+        sigma = 2;
     end
 
     % ------------------------------------------------------------------ %
@@ -30,20 +31,15 @@ function pre = preprocessImage(img, sigma)
     else
         gray = img;
     end
-    gray = im2double(gray);
 
     % ------------------------------------------------------------------ %
-    % Step 2 – Gaussian smoothing
+    % Step 2 – Histogram equalization to enhance contrast
     % ------------------------------------------------------------------ %
-    kernelRadius = ceil(3 * sigma);
-    kernelSize   = 2 * kernelRadius + 1;
-    gKernel      = fspecial('gaussian', kernelSize, sigma);
-    smoothed     = imfilter(gray, gKernel, 'replicate');
+    enhanced = histeq(gray);
 
     % ------------------------------------------------------------------ %
-    % Step 3 – CLAHE contrast enhancement
+    % Step 3 – Gaussian smoothing to reduce noise
+    % (sigma chosen to smooth small textures and salt-and-pepper noise)
     % ------------------------------------------------------------------ %
-    enhanced = adapthisteq(smoothed, 'ClipLimit', 0.02, 'NumTiles', [8 8]);
-
-    pre = im2uint8(enhanced);
+    pre = imgaussfilt(enhanced, sigma);
 end

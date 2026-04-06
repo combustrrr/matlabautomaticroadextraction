@@ -13,7 +13,7 @@
 %
 % PIPELINE STAGES
 % ---------------
-%   1. preprocessImage    – grayscale conversion, Gaussian smoothing, CLAHE
+%   1. preprocessImage    – grayscale conversion, histogram equalization, Gaussian smoothing
 %   2. segmentRoadMask    – binary road-area mask via adaptive thresholding
 %   3. detectRoadEdges    – 1-pixel-wide boundaries via Canny + skeletonise
 %   4. evaluateMetrics    – precision, recall, F1, IoU, Boundary-F1
@@ -49,7 +49,7 @@ gtDir      = fullfile(datasetDir, 'gt');
 outputDir  = fullfile(pwd, 'output');    % where results are written
 
 % --- Preprocessing parameters --------------------------------------------
-gaussianSigma = 1.5;   % sigma for Gaussian smoothing in preprocessImage
+gaussianSigma = 2;     % sigma for Gaussian smoothing in preprocessImage
 
 % --- Segmentation parameters ---------------------------------------------
 segParams.thresholdMethod = 'otsu';  % 'otsu' | 'adaptive'
