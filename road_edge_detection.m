@@ -53,9 +53,8 @@ gaussianSigma = 2;     % sigma for Gaussian smoothing in preprocessImage
 
 % --- Segmentation parameters ---------------------------------------------
 segParams.thresholdMethod = 'otsu';  % 'otsu' | 'adaptive'
-segParams.openRadius      = 2;
-segParams.closeRadius     = 5;
-segParams.minArea         = 500;
+segParams.minArea         = 50;      % min connected-component area (px) to keep
+segParams.closeRadius     = 0;       % disk radius for optional closing (0 = disabled)
 
 % --- Edge-detection parameters -------------------------------------------
 edgeParams.sigma      = 1.0;
@@ -153,17 +152,17 @@ for i = 1 : nImages
     % -----------------------------------------------------------------
     % 5d. Stage 2 – Segment road mask
     % -----------------------------------------------------------------
-    mask = segmentRoadMask(pre, segParams);
+    roadMask = segmentRoadMask(pre, segParams);
 
     % -----------------------------------------------------------------
     % 5e. Stage 3 – Detect road edges
     % -----------------------------------------------------------------
-    edges = detectRoadEdges(mask, edgeParams);
+    edges = detectRoadEdges(roadMask, edgeParams);
 
     % -----------------------------------------------------------------
     % 5f. Stage 4 – Evaluate metrics
     % -----------------------------------------------------------------
-    [p, r, f, iouVal, bf1] = evaluateMetrics(mask, gtMask, bfRadius);
+    [p, r, f, iouVal, bf1] = evaluateMetrics(roadMask, gtMask, bfRadius);
 
     execTimes(i)  = toc(tStart);
     precisions(i) = p;
@@ -259,9 +258,9 @@ if showHeatmap
     % Visualise the per-pixel contribution to the F1 score as a heatmap.
     % True-positives (green), false-positives (red), false-negatives (blue).
 
-    img_hm = imread(fullfile(imageDir, imageFiles(end).name));
-    pre_hm = preprocessImage(img_hm, gaussianSigma);
-    mask_hm= segmentRoadMask(pre_hm, segParams);
+    img_hm   = imread(fullfile(imageDir, imageFiles(end).name));
+    pre_hm   = preprocessImage(img_hm, gaussianSigma);
+    roadMask_hm = segmentRoadMask(pre_hm, segParams);
 
     gtPathHM = fullfile(gtDir, imageFiles(end).name);
     if isfile(gtPathHM)
@@ -276,10 +275,10 @@ if showHeatmap
     end
 
     % Build a label map: 0=TN, 1=TP, 2=FP, 3=FN
-    labelMap = zeros(size(mask_hm), 'uint8');
-    labelMap(mask_hm  &  gtMaskHM) = 1;   % TP – will show as green
-    labelMap(mask_hm  & ~gtMaskHM) = 2;   % FP – will show as red
-    labelMap(~mask_hm &  gtMaskHM) = 3;   % FN – will show as blue
+    labelMap = zeros(size(roadMask_hm), 'uint8');
+    labelMap( roadMask_hm &  gtMaskHM) = 1;   % TP – will show as green
+    labelMap( roadMask_hm & ~gtMaskHM) = 2;   % FP – will show as red
+    labelMap(~roadMask_hm &  gtMaskHM) = 3;   % FN – will show as blue
 
     figHM = figure('Name', 'Metric Heatmap', 'Visible', 'off');
     imagesc(labelMap);
