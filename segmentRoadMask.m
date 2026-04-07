@@ -1,34 +1,39 @@
-function mask = segmentRoadMask(pre, params)
+function roadMask = segmentRoadMask(img, params)
 % segmentRoadMask  Produce a binary road-area mask from a preprocessed
 %                  grayscale aerial image.
 %
-%   mask = segmentRoadMask(pre)         uses default parameters
-%   mask = segmentRoadMask(pre, params) uses caller-supplied parameters
+%   roadMask = segmentRoadMask(img)         uses default parameters
+%   roadMask = segmentRoadMask(img, params) uses caller-supplied parameters
 %
 %   Strategy
 %   --------
 %   Roads in aerial imagery tend to appear as bright, relatively uniform
 %   regions compared with vegetation and shadows.  The function uses
 %   Otsu-based global thresholding refined by a morphological clean-up
-%   sequence:
-%     1. Global threshold (Otsu) to create an initial binary map.
-%     2. Morphological opening  – remove thin speckle noise.
-%     3. Morphological closing  – bridge small gaps inside road areas.
-%     4. Fill isolated holes    – ensure road polygons are solid.
-%     5. Remove small objects   – discard non-road fragments.
+%   sequence that matches the module specification:
+%     1. Global threshold (Otsu's method) to create an initial binary map.
+%     2. Remove small objects – discard isolated non-road fragments
+%        (fewer than minArea pixels).
+%     3. Fill holes – ensure road polygons are solid and continuous.
+%     4. (Optional) Morphological closing – bridge small gaps between
+%        road segments (applied when closeRadius > 0).
+%
+%   To upgrade for higher accuracy (~95% pixel accuracy), replace the
+%   thresholding block with Deep Learning Toolbox functions:
+%     net      = load('unet_road.mat').net;
+%     roadMask = semanticseg(img, net) == 'road';
 %
 %   Inputs:
-%     pre    - H×W uint8 preprocessed grayscale image (output of
-%              preprocessImage)
+%     img    - H×W preprocessed grayscale image (output of preprocessImage)
 %     params - (optional) struct with any subset of the fields:
 %                .thresholdMethod  'otsu' | 'adaptive'  (default 'otsu')
-%                .openRadius       disk radius for opening  (default 2)
-%                .closeRadius      disk radius for closing  (default 5)
 %                .minArea          min connected-component area in px
-%                                  to keep                  (default 500)
+%                                  to keep                  (default 50)
+%                .closeRadius      disk radius for closing  (default 0,
+%                                  set > 0 to bridge gaps)
 %
 %   Output:
-%     mask   - H×W logical binary mask  (true = road)
+%     roadMask - H×W logical binary mask  (true = road)
 
     % ------------------------------------------------------------------ %
     % Default parameters
@@ -36,46 +41,41 @@ function mask = segmentRoadMask(pre, params)
     if nargin < 2 || isempty(params)
         params = struct();
     end
-    if ~isfield(params, 'thresholdMethod'), params.thresholdMethod = 'otsu';  end
-    if ~isfield(params, 'openRadius'),      params.openRadius      = 2;        end
-    if ~isfield(params, 'closeRadius'),     params.closeRadius     = 5;        end
-    if ~isfield(params, 'minArea'),         params.minArea         = 500;      end
+    if ~isfield(params, 'thresholdMethod'), params.thresholdMethod = 'otsu'; end
+    if ~isfield(params, 'minArea'),         params.minArea         = 50;     end
+    if ~isfield(params, 'closeRadius'),     params.closeRadius     = 0;      end
 
-    img = im2double(pre);
+    img = im2double(img);
 
     % ------------------------------------------------------------------ %
-    % Step 1 – Thresholding
+    % Step 1 – Thresholding (binarization)
     % ------------------------------------------------------------------ %
     switch lower(params.thresholdMethod)
         case 'adaptive'
             % Locally adaptive threshold (mean-based)
-            T    = adaptthresh(img, 0.5, 'ForegroundPolarity', 'bright');
-            bw   = imbinarize(img, T);
+            T        = adaptthresh(img, 0.5, 'ForegroundPolarity', 'bright');
+            roadMask = imbinarize(img, T);
         otherwise
-            % Global Otsu threshold
-            level = graythresh(img);
-            bw    = imbinarize(img, level);
+            % Global Otsu threshold – automatically finds optimal level
+            level    = graythresh(img);
+            roadMask = imbinarize(img, level);
     end
 
     % ------------------------------------------------------------------ %
-    % Step 2 – Morphological opening (remove noise)
+    % Step 2 – Remove small isolated pixels that are not roads
     % ------------------------------------------------------------------ %
-    seOpen = strel('disk', params.openRadius);
-    bw     = imopen(bw, seOpen);
+    roadMask = bwareaopen(roadMask, params.minArea);
 
     % ------------------------------------------------------------------ %
-    % Step 3 – Morphological closing (bridge small gaps)
+    % Step 3 – Fill internal holes to make road regions solid
     % ------------------------------------------------------------------ %
-    seClose = strel('disk', params.closeRadius);
-    bw      = imclose(bw, seClose);
+    roadMask = imfill(roadMask, 'holes');
 
     % ------------------------------------------------------------------ %
-    % Step 4 – Fill holes
+    % Step 4 – (Optional) Morphological closing to bridge small gaps
     % ------------------------------------------------------------------ %
-    bw = imfill(bw, 'holes');
-
-    % ------------------------------------------------------------------ %
-    % Step 5 – Remove small objects
-    % ------------------------------------------------------------------ %
-    mask = bwareaopen(bw, params.minArea);
+    if params.closeRadius > 0
+        seClose  = strel('disk', params.closeRadius);
+        roadMask = imclose(roadMask, seClose);
+    end
 end
