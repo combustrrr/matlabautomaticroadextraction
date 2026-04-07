@@ -1,6 +1,9 @@
 {
-    "name": "MATLAB Road Edge Detection",
-    "features": {
-        "ghcr.io/mathworks-ref-arch/matlab-codespaces/matlab:latest": {}
+    "name": "MATLAB Codespace",
+    "image": "ghcr.io/mathworks-ref-arch/matlab-codespaces/matlab:latest",
+    "customizations": {
+        "vscode": {
+            "extensions": ["MathWorks.language-matlab"]
+        }
     }
 }
