@@ -51,31 +51,12 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     FN = sum(sum(~predMask &  gtMask));
 
     % ------------------------------------------------------------------ %
-    % Pixel-level metrics
+    % Pixel-level metrics  (eps avoids division-by-zero cleanly)
     % ------------------------------------------------------------------ %
-    if (TP + FP) == 0
-        precision = 0;
-    else
-        precision = TP / (TP + FP);
-    end
-
-    if (TP + FN) == 0
-        recall = 0;
-    else
-        recall = TP / (TP + FN);
-    end
-
-    if (precision + recall) == 0
-        f1 = 0;
-    else
-        f1 = 2 * precision * recall / (precision + recall);
-    end
-
-    if (TP + FP + FN) == 0
-        iou = 0;
-    else
-        iou = TP / (TP + FP + FN);
-    end
+    precision = TP / (TP + FP + eps);
+    recall    = TP / (TP + FN + eps);
+    f1        = 2 * TP / (2 * TP + FP + FN + eps);
+    iou       = TP / (TP + FP + FN + eps);
 
     % ------------------------------------------------------------------ %
     % Boundary F1 (BF1)
@@ -100,23 +81,9 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     predBoundaryCount = sum(predBoundary(:));
     gtBoundaryCount   = sum(gtBoundary(:));
 
-    if predBoundaryCount == 0
-        bPrecision = 0;
-    else
-        bPrecision = bTP_pred / predBoundaryCount;
-    end
-
-    if gtBoundaryCount == 0
-        bRecall = 0;
-    else
-        bRecall = bTP_gt / gtBoundaryCount;
-    end
-
-    if (bPrecision + bRecall) == 0
-        bf1 = 0;
-    else
-        bf1 = 2 * bPrecision * bRecall / (bPrecision + bRecall);
-    end
+    bPrecision = bTP_pred / (predBoundaryCount + eps);
+    bRecall    = bTP_gt   / (gtBoundaryCount   + eps);
+    bf1        = 2 * bPrecision * bRecall / (bPrecision + bRecall + eps);
 end
 
 % ======================================================================
