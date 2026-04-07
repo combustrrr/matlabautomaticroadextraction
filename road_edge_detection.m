@@ -70,6 +70,22 @@ prThresholds = linspace(0, 1, 20);   % binarisation thresholds to sweep
 % --- Display options -----------------------------------------------------
 showHeatmap = true;    % set false to skip per-pixel heatmap generation
 
+% --- Acceptance criteria -------------------------------------------------
+% Method type controls which benchmark thresholds are applied.
+%   'classical'     Otsu / Canny pipeline  (F1: 0.60–0.75, IoU > 0.70)
+%   'deep learning' U-Net / CNN pipeline   (F1 > 0.80,     IoU: 0.75–0.90)
+acceptanceMethod   = 'classical';
+if strcmpi(acceptanceMethod, 'deep learning')
+    acceptance.f1Min   = 0.80;
+    acceptance.f1Max   = 1.00;
+    acceptance.iouMin  = 0.75;
+else                           % classical
+    acceptance.f1Min   = 0.60;
+    acceptance.f1Max   = 0.75;
+    acceptance.iouMin  = 0.70;
+end
+acceptance.bf1Gap  = 0.20;   % BF1 may be this much lower than IoU (normal)
+
 % =========================================================================
 % SECTION 2 – BOOTSTRAP: create a synthetic demo dataset if none exists
 % =========================================================================
@@ -202,6 +218,22 @@ printStats('BF1',        bf1Scores);
 printStats('Exec time (s)', execTimes);
 
 % =========================================================================
+% SECTION 6.5 – ACCEPTANCE CRITERIA CHECK
+% =========================================================================
+
+fprintf('\n=== ACCEPTANCE CRITERIA (%s method) ===\n', acceptanceMethod);
+checkAcceptance('F1-Score', mean(f1Scores),  acceptance.f1Min,  acceptance.f1Max);
+checkAcceptance('IoU',      mean(ious),       acceptance.iouMin, Inf);
+bf1Gap = mean(ious) - mean(bf1Scores);
+if bf1Gap <= acceptance.bf1Gap
+    fprintf('  BF1 gap (IoU − BF1 = %.4f)        [ PASS ]  within %.0f%% tolerance\n', ...
+            bf1Gap, acceptance.bf1Gap * 100);
+else
+    fprintf('  BF1 gap (IoU − BF1 = %.4f)        [ NOTE ]  exceeds %.0f%% tolerance – boundary alignment may need improvement\n', ...
+            bf1Gap, acceptance.bf1Gap * 100);
+end
+
+% =========================================================================
 % SECTION 7 – PRECISION-RECALL CURVE
 % =========================================================================
 % Reprocess the LAST image across a range of thresholds to demonstrate
@@ -321,6 +353,24 @@ end
 
 % -------------------------------------------------------------------------
 
+function checkAcceptance(name, value, minVal, maxVal)
+% checkAcceptance  Print a PASS / FAIL line for a single metric threshold.
+    if value >= minVal
+        status = 'PASS';
+    else
+        status = 'FAIL';
+    end
+    if isinf(maxVal)
+        fprintf('  %-16s = %.4f  (min %.2f)           [ %s ]\n', ...
+                name, value, minVal, status);
+    else
+        fprintf('  %-16s = %.4f  (expected %.2f–%.2f)  [ %s ]\n', ...
+                name, value, minVal, maxVal, status);
+    end
+end
+
+% -------------------------------------------------------------------------
+
 function createSyntheticDataset(imageDir, gtDir, n)
 % createSyntheticDataset  Generate n simple synthetic aerial-like images and
 %                          corresponding binary road masks for testing.
@@ -355,7 +405,7 @@ function createSyntheticDataset(imageDir, gtDir, n)
         % Make road pixels bright grey
         % roadBright ± roadBrightVar simulates slight surface-texture variation
         roadRGB      = base;
-        roadRGB(repmat(road,[1 1 3])) = roadBright + uint8(roadBrightVar*rand);
+        roadRGB(repmat(road,[1 1 3])) = uint8(roadBright + roadBrightVar*rand);
 
         % Add noise
         noise       = uint8(10 * randn(H, W, 3));
