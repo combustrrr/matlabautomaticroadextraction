@@ -1,12 +1,17 @@
 # MATLAB Automatic Road Edge Detection
 
-A complete pipeline for automatic road edge detection from aerial/satellite imagery using classical image processing techniques.
+A complete pipeline for automatic road edge detection from aerial/satellite imagery using **dual-method intelligent segmentation**.
 
 ## Overview
 
-This project implements a four-stage processing pipeline:
+This project implements a four-stage processing pipeline with **three segmentation methods**:
+1. **Classical V2** - Multi-feature analysis (HSV color + texture + intensity)
+2. **HuggingFace API** - Deep learning (SegFormer, free tier, ~30k calls/month)
+3. **Dual Mode** (default) - Runs BOTH, compares accuracy, selects best result
+
+**Pipeline stages:**
 1. **Preprocessing** - Grayscale conversion, histogram equalization, Gaussian smoothing
-2. **Segmentation** - Binary road-area mask via Otsu thresholding
+2. **Segmentation** - Binary road-area mask (selectable method, see below)
 3. **Edge Detection** - 1-pixel-wide boundaries via Canny + skeletonization
 4. **Evaluation** - Precision, Recall, F1-Score, IoU, and Boundary-F1 metrics
 
@@ -92,10 +97,16 @@ Edit parameters in `road_edge_detection.m`:
 % Preprocessing
 gaussianSigma = 2;
 
-% Segmentation
-segParams.thresholdMethod = 'otsu';  % 'otsu' | 'adaptive'
-segParams.minArea         = 50;      % min connected-component area
-segParams.closeRadius     = 0;       % morphological closing radius
+% Segmentation method selection
+segParams.method = 'dual';  % 'classical' | 'huggingface' | 'dual'
+
+% HuggingFace API configuration (only used if method='huggingface' or 'dual')
+segParams.hfToken = 'hf_your_token_here';  % Get free token at https://huggingface.co/settings/tokens
+segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/nvidia/segformer-b5-finetuned-ade-640-640';
+
+% Classical segmentation parameters (used for all methods)
+segParams.minArea   = 100;   % min connected-component area
+segParams.closeRadius = 0;   % morphological closing radius
 
 % Edge Detection
 edgeParams.sigma      = 1.0;
@@ -106,22 +117,37 @@ edgeParams.highThresh = 0.15;
 bfRadius = 3;   % tolerance radius for Boundary-F1
 ```
 
+### Segmentation Methods
+
+| Method | Description | Pros | Cons |
+|--------|-------------|------|------|
+| **classical** | Multi-feature V2 (HSV + texture) | Fast, no API needed | Lower accuracy (F1 ~0.43) |
+| **huggingface** | SegFormer deep learning | Higher accuracy potential | Needs HF token, API calls |
+| **dual** ⭐ | Runs BOTH, picks best | Maximum accuracy, fallback | Slower (2x segmentation) |
+
+**HuggingFace Models Available:**
+- `nvidia/segformer-b5-finetuned-ade-640-640` - Fast, includes road class
+- `facebook/mask2former-swin-large-ade-semantic` - Higher quality, slower
+- `Bingsu/SegFormer-B0-trained-cityscapes` - Cityscapes roads
+
 ## Project Structure
 
 ```
-├── road_edge_detection.m      % Main orchestrator script
-├── preprocessImage.m          % Stage 1: Image preprocessing
-├── segmentRoadMask.m          % Stage 2: Road segmentation
-├── detectRoadEdges.m          % Stage 3: Edge detection
-├── evaluateMetrics.m          % Stage 4: Performance metrics
-├── compareMetrics.m           % Metric comparison utilities
+├── road_edge_detection.m           % Main orchestrator script
+├── preprocessImage.m               % Stage 1: Image preprocessing
+├── segmentRoadMaskImprovedV2.m     % Stage 2a: Classical segmentation (HSV + texture)
+├── segmentRoadMaskHuggingFace.m    % Stage 2b: HuggingFace API segmentation
+├── segmentRoadMaskDual.m           % Stage 2c: Dual method (runs both, selects best)
+├── detectRoadEdges.m               % Stage 3: Edge detection
+├── evaluateMetrics.m               % Stage 4: Performance metrics
+├── compareMetrics.m                % Metric comparison utilities
 ├── dataset/
-│   ├── images/                % Input satellite images
-│   └── gt/                    % Ground truth masks
+│   ├── images/                     % Input satellite images (10 files)
+│   └── gt/                         % Ground truth masks (10 files)
 └── output/
-    ├── *_overlay.png          % Edge detection visualizations
-    ├── precision_recall_curve.png
-    └── metric_heatmap.png
+    ├── *_overlay.png               % Edge detection visualizations
+    ├── precision_recall_curve.png  % PR curve
+    └── metric_heatmap.png          % Per-pixel classification heatmap
 ```
 
 ## License
