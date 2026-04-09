@@ -50,7 +50,7 @@ catch ME
     warning('road_edge_detection:noPkg', 'Package not available: %s', ME.message);
 end
 
-clc; clear; close all;
+clc; close all;
 
 % =========================================================================
 % SECTION 1 – CONFIGURATION  (edit these values to change behaviour)
@@ -116,19 +116,12 @@ showHeatmap = true;    % set false to skip per-pixel heatmap generation
 inferenceOnly = false;
 
 % --- Acceptance criteria -------------------------------------------------
-% Method type controls which benchmark thresholds are applied.
-%   'classical'     Otsu / Canny pipeline  (F1: 0.60–0.75, IoU > 0.70)
-%   'deep learning' U-Net / CNN pipeline   (F1 > 0.80,     IoU: 0.75–0.90)
+% Acceptance thresholds for classical Otsu/Canny pipeline
+%   F1: 0.60–0.75, IoU > 0.70, BF1 acceptable if within 20% of IoU
 acceptanceMethod   = 'classical';
-if strcmpi(acceptanceMethod, 'deep learning')
-    acceptance.f1Min   = 0.80;
-    acceptance.f1Max   = 1.00;
-    acceptance.iouMin  = 0.75;
-else                           % classical
-    acceptance.f1Min   = 0.60;
-    acceptance.f1Max   = 0.75;
-    acceptance.iouMin  = 0.70;
-end
+acceptance.f1Min   = 0.60;
+acceptance.f1Max   = 0.75;
+acceptance.iouMin  = 0.70;
 acceptance.bf1Gap  = 0.20;   % BF1 may be this much lower than IoU (normal)
 
 % =========================================================================
@@ -199,34 +192,24 @@ for i = 1 : nImages
     if hasGT
         gtRaw  = imread(gtPath);
         if size(gtRaw, 3) == 3
-            gtGray = rgb2gray(gtRaw);
-            % Handle both 0-255 range and 0-1 range GT images
-            if max(gtGray(:)) > 1
-                gtMask = logical(gtGray > 127);
-            else
-                gtMask = logical(gtGray > 0.5);
-            end
-        else
-            % Handle both 0-255 range and 0-1 range GT images
-            if max(gtRaw(:)) > 1
-                gtMask = logical(gtRaw > 127);
-            else
-                gtMask = logical(gtRaw > 0.5);
-            end
+            gtRaw = rgb2gray(gtRaw);
         end
-    elseif inferenceOnly
-        gtMask = false(size(img, 1), size(img, 2));
-        fprintf('   [detection only – no ground-truth mask found]\n');
+        % Handle both 0-255 range and 0-1 range GT images
+        if max(gtRaw(:)) > 1
+            gtMask = logical(gtRaw > 127);
+        else
+            gtMask = logical(gtRaw > 0.5);
+        end
     else
+        % No ground-truth available – create empty mask
         warning('road_edge_detection:noGT', ...
                 'Ground-truth not found for "%s"; metrics will be zero.', imgFile);
         gtMask = false(size(img, 1), size(img, 2));
     end
 
     % -----------------------------------------------------------------
-    % 5c. Stage 1 – Preprocess
+    % 5c. Stage 1 – Preprocess (done within segmentation methods)
     % -----------------------------------------------------------------
-    pre = preprocessImage(img, gaussianSigma);
 
     % -----------------------------------------------------------------
     % 5d. Stage 2 – Segment road mask
@@ -241,14 +224,10 @@ for i = 1 : nImages
             end
             [roadMask, segResults] = segmentRoadMaskDual(img, segParams);
             % Store results for later analysis
-            methodMetrics = segResults;
+            methodMetrics{i} = segResults;
 
         case 'huggingface'
             % Deep learning via HuggingFace Inference API
-            segParams.hfModelUrl = segParams.hfModelUrl;
-            if ~isempty(segParams.roadClassIDs)
-                segParams.roadClassIDs = segParams.roadClassIDs;
-            end
             roadMask = segmentRoadMaskHuggingFace(img, segParams);
 
         case 'classical'
@@ -322,8 +301,10 @@ if exist('methodMetrics', 'var') && ~isempty(methodMetrics)
     classicalWins = 0;
     hfWins = 0;
     ensembleWins = 0;
-    classicalF1s = [];
-    hfF1s = [];
+    classicalF1s = zeros(1, nImages);   % Preallocate array
+    hfF1s = zeros(1, nImages);          % Preallocate array
+    classicalIdx = 0;
+    hfIdx = 0;
 
     for i = 1:nImages
         if isfield(methodMetrics{i}, 'selected')
@@ -337,14 +318,20 @@ if exist('methodMetrics', 'var') && ~isempty(methodMetrics)
             end
         end
 
-        % Collect per-method F1 scores
+        % Collect per-method F1 scores (using preallocated arrays)
         if isfield(methodMetrics{i}, 'classical') && isfield(methodMetrics{i}.classical, 'f1')
-            classicalF1s = [classicalF1s, methodMetrics{i}.classical.f1];
+            classicalIdx = classicalIdx + 1;
+            classicalF1s(classicalIdx) = methodMetrics{i}.classical.f1;
         end
         if isfield(methodMetrics{i}, 'huggingface') && isfield(methodMetrics{i}.huggingface, 'f1')
-            hfF1s = [hfF1s, methodMetrics{i}.huggingface.f1];
+            hfIdx = hfIdx + 1;
+            hfF1s(hfIdx) = methodMetrics{i}.huggingface.f1;
         end
     end
+    
+    % Trim preallocated arrays to actual size
+    classicalF1s = classicalF1s(1:classicalIdx);
+    hfF1s = hfF1s(1:hfIdx);
 
     fprintf('Method selection:\n');
     fprintf('  Classical:   %d images\n', classicalWins);
@@ -454,8 +441,8 @@ if showHeatmap
                 imageFiles(end).name);
     else
         img_hm      = imread(fullfile(imageDir, imageFiles(end).name));
-        pre_hm      = preprocessImage(img_hm, gaussianSigma);
-        roadMask_hm = segmentRoadMask(pre_hm, segParams);
+        % Use classical segmentation for heatmap (faster)
+        roadMask_hm = segmentRoadMaskImprovedV2(img_hm, segParams);
 
         gtRawHM  = imread(gtPathHM);
         if size(gtRawHM, 3) == 3
