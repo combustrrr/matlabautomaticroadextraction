@@ -1,3 +1,4 @@
+function road_edge_detection()
 % road_edge_detection.m
 %
 % Main orchestrator script for the MATLAB Automatic Road Edge Detection
@@ -35,6 +36,19 @@
 %   • Console summary (mean / median / std of all metrics)
 %
 % =========================================================================
+
+% ========== INTERNAL HELPER: Detect Octave vs MATLAB ==========
+    function isOct = isOctave()
+        isOct = (exist('OCTAVE_VERSION', 'builtin') ~= 0);
+    end
+
+% Load Octave image processing package (for Octave compatibility)
+try
+    pkg load image;
+    pkg load statistics;
+catch ME
+    warning('road_edge_detection:noPkg', 'Package not available: %s', ME.message);
+end
 
 clc; clear; close all;
 
@@ -159,9 +173,20 @@ for i = 1 : nImages
     if hasGT
         gtRaw  = imread(gtPath);
         if size(gtRaw, 3) == 3
-            gtMask = logical(rgb2gray(gtRaw) > 127);
+            gtGray = rgb2gray(gtRaw);
+            % Handle both 0-255 range and 0-1 range GT images
+            if max(gtGray(:)) > 1
+                gtMask = logical(gtGray > 127);
+            else
+                gtMask = logical(gtGray > 0.5);
+            end
         else
-            gtMask = logical(gtRaw > 127);
+            % Handle both 0-255 range and 0-1 range GT images
+            if max(gtRaw(:)) > 1
+                gtMask = logical(gtRaw > 127);
+            else
+                gtMask = logical(gtRaw > 0.5);
+            end
         end
     elseif inferenceOnly
         gtMask = false(size(img, 1), size(img, 2));
@@ -180,7 +205,8 @@ for i = 1 : nImages
     % -----------------------------------------------------------------
     % 5d. Stage 2 – Segment road mask
     % -----------------------------------------------------------------
-    roadMask = segmentRoadMask(pre, segParams);
+    % Use improved V2 segmentation with texture-based false positive removal
+    roadMask = segmentRoadMaskImprovedV2(img, segParams);
 
     % -----------------------------------------------------------------
     % 5e. Stage 3 – Detect road edges
@@ -240,9 +266,14 @@ printStats('Exec time (s)', execTimes);
 hasAnyGT = any(~isnan(f1Scores));
 if hasAnyGT
     fprintf('\n=== ACCEPTANCE CRITERIA (%s method) ===\n', acceptanceMethod);
-    checkAcceptance('F1-Score', nanmean(f1Scores),  acceptance.f1Min,  acceptance.f1Max);
-    checkAcceptance('IoU',      nanmean(ious),       acceptance.iouMin, Inf);
-    bf1Gap = nanmean(ious) - nanmean(bf1Scores);
+    % Replace nanmean with manual calculation for Octave compatibility
+    meanF1 = mean(f1Scores(~isnan(f1Scores)));
+    meanIoU = mean(ious(~isnan(ious)));
+    meanBF1 = mean(bf1Scores(~isnan(bf1Scores)));
+    
+    checkAcceptance('F1-Score', meanF1,  acceptance.f1Min,  acceptance.f1Max);
+    checkAcceptance('IoU',      meanIoU, acceptance.iouMin, Inf);
+    bf1Gap = meanIoU - meanBF1;
     if bf1Gap <= acceptance.bf1Gap
         fprintf('  BF1 gap (IoU − BF1 = %.4f)        [ PASS ]  within %.0f%% tolerance\n', ...
                 bf1Gap, acceptance.bf1Gap * 100);
@@ -275,9 +306,10 @@ if isfile(gtPathPR)
 
     gtRawPR  = imread(gtPathPR);
     if size(gtRawPR, 3) == 3
-        gtMaskPR = logical(rgb2gray(gtRawPR) > 127);
+        gtGrayPR = rgb2gray(gtRawPR);
+        gtMaskPR = logical(gtGrayPR > max(gtGrayPR(:))/2);
     else
-        gtMaskPR = logical(gtRawPR > 127);
+        gtMaskPR = logical(gtRawPR > max(gtRawPR(:))/2);
     end
 
     nThr       = numel(prThresholds);
@@ -325,9 +357,10 @@ if showHeatmap
 
         gtRawHM  = imread(gtPathHM);
         if size(gtRawHM, 3) == 3
-            gtMaskHM = logical(rgb2gray(gtRawHM) > 127);
+            gtGrayHM = rgb2gray(gtRawHM);
+            gtMaskHM = logical(gtGrayHM > max(gtGrayHM(:))/2);
         else
-            gtMaskHM = logical(gtRawHM > 127);
+            gtMaskHM = logical(gtRawHM > max(gtRawHM(:))/2);
         end
 
         % Build a label map: 0=TN, 1=TP, 2=FP, 3=FN
@@ -342,8 +375,18 @@ if showHeatmap
                   0.20 0.80 0.20;   % 1 – TP  (green)
                   0.90 0.20 0.20;   % 2 – FP  (red)
                   0.20 0.40 0.90]); % 3 – FN  (blue)
-        colorbar('Ticks', [0 1 2 3], ...
-                 'TickLabels', {'TN', 'TP', 'FP', 'FN'});
+        cb = colorbar();
+        % Set colorbar ticks and labels (Octave-compatible syntax)
+        try
+            if exist('isOctave', 'file') && isOctave()
+                set(cb, 'ytick', [0.375 1.125 1.875 2.625]);
+                set(cb, 'yticklabel', {'TN', 'TP', 'FP', 'FN'});
+            else
+                set(cb, 'Ticks', [0 1 2 3], 'TickLabels', {'TN', 'TP', 'FP', 'FN'});
+            end
+        catch
+            warning('road_edge_detection:colorbar', 'Could not set colorbar properties');
+        end
         title('Per-Pixel Classification Heatmap');
         axis image off;
         saveas(figHM, fullfile(outputDir, 'metric_heatmap.png'));
@@ -353,6 +396,7 @@ if showHeatmap
 end
 
 fprintf('\n[INFO] All outputs saved to: %s\n', outputDir);
+end  % end of main function road_edge_detection
 
 % =========================================================================
 % LOCAL HELPER FUNCTIONS
