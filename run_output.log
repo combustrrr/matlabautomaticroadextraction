@@ -1,0 +1,197 @@
+warning: function /usr/share/octave/packages/statistics-1.6.3/shadow9/std.m shadows a core library function
+warning: called from
+    /usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+    road_edge_detection at line 48 column 5
+
+warning: function /usr/share/octave/packages/statistics-1.6.3/shadow9/mean.m shadows a core library function
+warning: called from
+    /usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+    road_edge_detection at line 48 column 5
+
+warning: function /usr/share/octave/packages/statistics-1.6.3/shadow9/mad.m shadows a core library function
+warning: called from
+    /usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+    road_edge_detection at line 48 column 5
+
+warning: function /usr/share/octave/packages/statistics-1.6.3/shadow9/median.m shadows a core library function
+warning: called from
+    /usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+    road_edge_detection at line 48 column 5
+
+warning: function /usr/share/octave/packages/statistics-1.6.3/shadow9/var.m shadows a core library function
+warning: called from
+    /usr/share/octave/packages/statistics-1.6.3/PKG_ADD at line 15 column 3
+    load_packages_and_dependencies at line 56 column 5
+    load_packages at line 53 column 3
+    pkg at line 639 column 7
+    road_edge_detection at line 48 column 5
+
+[INFO] Found 10 image(s) to process.
+
+[1/10] Processing: satImage_001.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 16556 road pixels (10.35%, 0.32s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 24581.94it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 9 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] Road pixels: 12341 (7.71%)
+   [HF-Transformers] Mask saved to: /tmp/oct-pCqcbo_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 20.50s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.631, R=0.332, F1=0.435, IoU=0.278
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.435 vs 0.000)
+   [Dual] Final mask: 16556 road pixels
+   Precision=0.6305  Recall=0.3325  F1=0.4354  IoU=0.2782  BF1=0.1745  (21.08s)
+warning: using the gnuplot graphics toolkit is discouraged
+
+The gnuplot graphics toolkit is not actively maintained and has a number
+of limitations that are unlikely to be fixed.  Communication with gnuplot
+uses a one-directional pipe and limited information is passed back to the
+Octave interpreter so most changes made interactively in the plot window
+will not be reflected in the graphics properties managed by Octave.  For
+example, if the plot window is closed with a mouse click, Octave will not
+be notified and will not update its internal list of open figure windows.
+The qt toolkit is recommended instead.
+[2/10] Processing: satImage_002.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 27914 road pixels (17.45%, 0.33s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 25481.82it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 8 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] Road pixels: 435 (0.27%)
+   [HF-Transformers] Mask saved to: /tmp/oct-BBf7hi_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 18.75s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.691, R=0.528, F1=0.598, IoU=0.427
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.598 vs 0.000)
+   [Dual] Final mask: 27914 road pixels
+   Precision=0.6908  Recall=0.5277  F1=0.5984  IoU=0.4269  BF1=0.3036  (19.19s)
+[3/10] Processing: satImage_003.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 29195 road pixels (18.25%, 0.32s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 20533.60it/s]
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 17 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] Road pixels: 11341 (7.09%)
+   [HF-Transformers] Mask saved to: /tmp/oct-zhAiNV_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 17.97s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.712, R=0.556, F1=0.624, IoU=0.454
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.624 vs 0.000)
+   [Dual] Final mask: 29195 road pixels
+   Precision=0.7117  Recall=0.5556  F1=0.6240  IoU=0.4535  BF1=0.2563  (18.45s)
+[4/10] Processing: satImage_004.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 19954 road pixels (12.47%, 0.30s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights:  98%|█████████▊| 1151/1172 [00:00<00:00, 10850.78it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 10884.55it/s]
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 15 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] Road pixels: 7941 (4.96%)
+   [HF-Transformers] Mask saved to: /tmp/oct-7y6QMm_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 19.81s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.428, R=0.287, F1=0.344, IoU=0.207
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.344 vs 0.000)
+   [Dual] Final mask: 19954 road pixels
+   Precision=0.4276  Recall=0.2871  F1=0.3435  IoU=0.2074  BF1=0.1349  (20.38s)
+[5/10] Processing: satImage_005.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 28321 road pixels (17.70%, 0.32s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 20017.20it/s]
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 9 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] ✓ Road class: 'sidewalk' (score: N/A)
+   [HF-Transformers] Road pixels: 5235 (3.27%)
+   [HF-Transformers] Mask saved to: /tmp/oct-7D9ZIs_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 20.34s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.383, R=0.332, F1=0.356, IoU=0.216
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.356 vs 0.000)
+   [Dual] Final mask: 28321 road pixels
+   Precision=0.3828  Recall=0.3319  F1=0.3556  IoU=0.2162  BF1=0.2014  (20.75s)
+[6/10] Processing: satImage_006.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 24891 road pixels (15.56%, 0.28s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 464/1172 [00:00<00:00, 4636.47it/s]Loading weights:  92%|█████████▏| 1078/1172 [00:00<00:00, 5519.18it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 5551.00it/s]
+   [HF-Transformers] Loading pipeline: nvidia/segformer-b5-finetuned-ade-640-640
+   [HF-Transformers] Image size: (400, 400)
+   [HF-Transformers] Running segmentation...
+   [HF-Transformers] Found 15 segments
+   [HF-Transformers] ✓ Road class: 'road' (score: N/A)
+   [HF-Transformers] Road pixels: 10024 (6.26%)
+   [HF-Transformers] Mask saved to: /tmp/oct-ARR1uR_mask.png
+   [HF] Segmentation complete: 0 road pixels (0.00%)
+   [Dual] HuggingFace: 0 road pixels (0.00%, 32.27s)
+   [Dual] Comparison (vs GT):
+     Classical:  P=0.748, R=0.454, F1=0.565, IoU=0.394
+     HuggingFace: P=0.000, R=0.000, F1=0.000, IoU=0.000
+   [Dual] → Selected: Classical (better F1: 0.565 vs 0.000)
+   [Dual] Final mask: 24891 road pixels
+   Precision=0.7480  Recall=0.4539  F1=0.5650  IoU=0.3937  BF1=0.2700  (32.76s)
+[7/10] Processing: satImage_007.png
+   [Dual] Running classical segmentation...
+   [Dual] Classical: 6741 road pixels (4.21%, 0.28s)
+   [Dual] Running HuggingFace segmentation...
+   [HF] Using Transformers model: segformer-b5-ade
+   [HF] Running: segformer-b5-ade

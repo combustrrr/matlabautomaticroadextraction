@@ -116,13 +116,18 @@ function roadMask = segmentRoadMaskHuggingFace(img, params)
     delete(tempMaskPath);
 
     % Convert to binary mask
-    if size(maskImg, 3) == 3
+    % Note: imread may already return logical for grayscale PNGs
+    if islogical(maskImg)
+        % Already binary - use directly
+        roadMask = maskImg;
+    elseif size(maskImg, 3) == 3
+        % RGB image - convert to grayscale then threshold
         maskGray = rgb2gray(maskImg);
+        roadMask = maskGray > 127;
     else
-        maskGray = maskImg;
+        % Grayscale - threshold at midpoint
+        roadMask = maskImg > 127;
     end
-
-    roadMask = logical(maskGray > 127);
 
     fprintf('   [HF] Segmentation complete: %d road pixels (%.2f%%)\n', ...
             sum(roadMask(:)), 100*sum(roadMask(:))/numel(roadMask));
