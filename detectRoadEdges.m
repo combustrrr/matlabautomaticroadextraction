@@ -42,7 +42,16 @@ function edges = detectRoadEdges(mask, params)
     % ------------------------------------------------------------------ %
     % Step 1 – Smooth the mask boundary
     % ------------------------------------------------------------------ %
-    smoothed = imgaussfilt(double(mask), params.sigma);
+    if exist('imgaussfilt', 'file')
+        smoothed = imgaussfilt(double(mask), params.sigma);
+    else
+        % Octave fallback: Create Gaussian kernel and apply filtering
+        kernelSize = 2 * ceil(3 * params.sigma) + 1;
+        [x, y] = meshgrid(-kernelSize:kernelSize, -kernelSize:kernelSize);
+        kernel = exp(-(x.^2 + y.^2) / (2 * params.sigma^2));
+        kernel = kernel / sum(kernel(:));
+        smoothed = imfilter(double(mask), kernel, 'replicate');
+    end
 
     % ------------------------------------------------------------------ %
     % Step 2 – Canny edge detection

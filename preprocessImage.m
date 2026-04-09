@@ -41,5 +41,15 @@ function pre = preprocessImage(img, sigma)
     % Step 3 – Gaussian smoothing to reduce noise
     % (sigma chosen to smooth small textures and salt-and-pepper noise)
     % ------------------------------------------------------------------ %
-    pre = imgaussfilt(enhanced, sigma);
+    % Use imfilter with Gaussian kernel for Octave compatibility
+    if exist('imgaussfilt', 'file')
+        pre = imgaussfilt(enhanced, sigma);
+    else
+        % Create Gaussian kernel and apply filtering
+        kernelSize = 2 * ceil(3 * sigma) + 1;
+        [x, y] = meshgrid(-kernelSize:kernelSize, -kernelSize:kernelSize);
+        kernel = exp(-(x.^2 + y.^2) / (2 * sigma^2));
+        kernel = kernel / sum(kernel(:));
+        pre = uint8(imfilter(double(enhanced), kernel, 'replicate'));
+    end
 end

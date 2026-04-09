@@ -69,10 +69,25 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     predBoundary = extractBoundary(predMask);
     gtBoundary   = extractBoundary(gtMask);
 
-    % Tolerance bands
-    se             = strel('disk', bfRadius);
-    gtBandDilated  = imdilate(gtBoundary,   se);
-    predBandDilated= imdilate(predBoundary, se);
+    % Tolerance bands - use Octave-compatible dilation
+    if exist('strel', 'file')
+        try
+            se             = strel('disk', bfRadius);
+            gtBandDilated  = imdilate(gtBoundary,   se);
+            predBandDilated= imdilate(predBoundary, se);
+        catch
+            % Octave fallback: use simple square structuring element
+            se             = strel('square', 2 * bfRadius + 1);
+            gtBandDilated  = imdilate(gtBoundary,   se);
+            predBandDilated= imdilate(predBoundary, se);
+        end
+    else
+        % If strel not available, use simple dilation
+        warning('evaluateMetrics:noStrel', 'strel not available, using simple dilation');
+        se             = ones(2 * bfRadius + 1);
+        gtBandDilated  = imdilate(gtBoundary,   se);
+        predBandDilated= imdilate(predBoundary, se);
+    end
 
     % Boundary TP, FP, FN
     bTP_pred = sum(sum(predBoundary &  gtBandDilated));  % pred hits gt band
@@ -92,6 +107,19 @@ end
 function boundary = extractBoundary(mask)
 % Returns a logical image where true pixels are on the perimeter of
 % foreground regions in mask.
-    eroded   = imerode(mask, strel('disk', 1));
-    boundary = mask & ~eroded;
+    if exist('strel', 'file')
+        try
+            eroded   = imerode(mask, strel('disk', 1));
+            boundary = mask & ~eroded;
+        catch
+            % Octave fallback: use square structuring element
+            eroded   = imerode(mask, strel('square', 3));
+            boundary = mask & ~eroded;
+        end
+    else
+        % If strel not available, use simple erosion
+        se = ones(3);
+        eroded   = imerode(mask, se);
+        boundary = mask & ~eroded;
+    end
 end
