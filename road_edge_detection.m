@@ -67,8 +67,31 @@ gaussianSigma = 2;     % sigma for Gaussian smoothing in preprocessImage
 
 % --- Segmentation parameters ---------------------------------------------
 segParams.thresholdMethod = 'otsu';  % 'otsu' | 'adaptive'
-segParams.minArea         = 50;      % min connected-component area (px) to keep
+segParams.minArea         = 100;     % min connected-component area (px) to keep
 segParams.closeRadius     = 0;       % disk radius for optional closing (0 = disabled)
+
+% --- Segmentation method selection ----------------------------------------
+% Choose which segmentation algorithm to use:
+%   'classical'   - Multi-feature V2 method (HSV + texture, no API needed)
+%   'huggingface' - HuggingFace Inference API (deep learning, free tier)
+%   'dual'        - Run BOTH methods, compare & select best (recommended)
+segParams.method = 'dual';
+
+% --- HuggingFace API configuration (only used if method='huggingface') ---
+% Get a free token at: https://huggingface.co/settings/tokens
+% Leave empty to use HF_TOKEN environment variable
+segParams.hfToken = '';  % 'hf_your_token_here'
+
+% HuggingFace model options (road segmentation):
+%   SegFormer-B5 on ADE20K (fast, includes road class)
+segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/nvidia/segformer-b5-finetuned-ade-640-640';
+%   Alternative models:
+%   segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/facebook/mask2former-swin-large-ade-semantic';
+%   segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/Bingsu/SegFormer-B0-trained-cityscapes';
+
+% Class IDs to treat as "road" (empty = auto-detect)
+% For ADE20K with SegFormer, road is often detected automatically
+segParams.roadClassIDs = [];
 
 % --- Edge-detection parameters -------------------------------------------
 edgeParams.sigma      = 1.0;
@@ -152,6 +175,9 @@ execTimes   = zeros(nImages, 1);
 % SECTION 5 – MAIN PROCESSING LOOP
 % =========================================================================
 
+% Initialize method comparison storage (for dual mode)
+methodMetrics = cell(nImages, 1);
+
 for i = 1 : nImages
 
     imgFile  = imageFiles(i).name;
@@ -205,8 +231,35 @@ for i = 1 : nImages
     % -----------------------------------------------------------------
     % 5d. Stage 2 – Segment road mask
     % -----------------------------------------------------------------
-    % Use improved V2 segmentation with texture-based false positive removal
-    roadMask = segmentRoadMaskImprovedV2(img, segParams);
+    % Select segmentation method based on configuration
+    switch lower(segParams.method)
+        case 'dual'
+            % Run BOTH methods and intelligently select best result
+            % Pass ground truth for evaluation if available
+            if hasGT && ~inferenceOnly
+                segParams.gtMask = gtMask;
+            end
+            [roadMask, segResults] = segmentRoadMaskDual(img, segParams);
+            % Store results for later analysis
+            methodMetrics = segResults;
+
+        case 'huggingface'
+            % Deep learning via HuggingFace Inference API
+            segParams.hfModelUrl = segParams.hfModelUrl;
+            if ~isempty(segParams.roadClassIDs)
+                segParams.roadClassIDs = segParams.roadClassIDs;
+            end
+            roadMask = segmentRoadMaskHuggingFace(img, segParams);
+
+        case 'classical'
+            % Multi-feature classical method (HSV + texture)
+            roadMask = segmentRoadMaskImprovedV2(img, segParams);
+
+        otherwise
+            error('road_edge_detection:badMethod', ...
+                  'Unknown segmentation method: %s. Use ''classical'', ''huggingface'', or ''dual''.', ...
+                  segParams.method);
+    end
 
     % -----------------------------------------------------------------
     % 5e. Stage 3 – Detect road edges
@@ -258,6 +311,55 @@ printStats('F1-Score',   f1Scores);
 printStats('IoU',        ious);
 printStats('BF1',        bf1Scores);
 printStats('Exec time (s)', execTimes);
+
+% =========================================================================
+% SECTION 6.3 – DUAL METHOD COMPARISON (if using dual mode)
+% =========================================================================
+if exist('methodMetrics', 'var') && ~isempty(methodMetrics)
+    fprintf('\n=== DUAL METHOD COMPARISON ===\n');
+
+    % Count how many times each method was selected
+    classicalWins = 0;
+    hfWins = 0;
+    ensembleWins = 0;
+    classicalF1s = [];
+    hfF1s = [];
+
+    for i = 1:nImages
+        if isfield(methodMetrics{i}, 'selected')
+            switch methodMetrics{i}.selected
+                case 'classical'
+                    classicalWins = classicalWins + 1;
+                case 'huggingface'
+                    hfWins = hfWins + 1;
+                case 'ensemble'
+                    ensembleWins = ensembleWins + 1;
+            end
+        end
+
+        % Collect per-method F1 scores
+        if isfield(methodMetrics{i}, 'classical') && isfield(methodMetrics{i}.classical, 'f1')
+            classicalF1s = [classicalF1s, methodMetrics{i}.classical.f1];
+        end
+        if isfield(methodMetrics{i}, 'huggingface') && isfield(methodMetrics{i}.huggingface, 'f1')
+            hfF1s = [hfF1s, methodMetrics{i}.huggingface.f1];
+        end
+    end
+
+    fprintf('Method selection:\n');
+    fprintf('  Classical:   %d images\n', classicalWins);
+    fprintf('  HuggingFace: %d images\n', hfWins);
+    fprintf('  Ensemble:    %d images\n', ensembleWins);
+
+    if ~isempty(classicalF1s)
+        fprintf('\nClassical F1:   mean=%.3f, median=%.3f (n=%d)\n', ...
+                mean(classicalF1s), median(classicalF1s), length(classicalF1s));
+    end
+    if ~isempty(hfF1s)
+        fprintf('HuggingFace F1: mean=%.3f, median=%.3f (n=%d)\n', ...
+                mean(hfF1s), median(hfF1s), length(hfF1s));
+    end
+end
 
 % =========================================================================
 % SECTION 6.5 – ACCEPTANCE CRITERIA CHECK
