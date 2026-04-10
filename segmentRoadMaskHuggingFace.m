@@ -58,71 +58,149 @@ function roadMask = segmentRoadMaskHuggingFace(img, params)
     % =========================================================================
     tempImgPath = [tempname '.png'];
     imwrite(img, tempImgPath);
-    tempMaskPath = [tempname '_mask.png'];
 
     % =========================================================================
-    % STEP 2: Call Python segmentation script
+    % STEP 2: Try persistent server first (model loaded once), fallback to subprocess
     % =========================================================================
-    scriptPath = fullfile(fileparts(mfilename('fullpath')), 'segment_transformers.py');
+    serverPort = 18789;
+    usedServer = false;
 
-    if ~exist(scriptPath, 'file')
-        error('segmentRoadMaskHuggingFace:noScript', ...
-            'Python script not found: %s\nPlease ensure segment_transformers.py is in the same directory.', ...
-            scriptPath);
-    end
-
-    % Build Python command
-    pythonCmd = sprintf('python3 "%s" "%s" "%s" "%s"', ...
-        scriptPath, tempImgPath, tempMaskPath, params.modelKey);
-
-    fprintf('   [HF] Running: %s\n', params.modelKey);
-
+    % Try connecting to the persistent server
     try
-        % Execute Python script
-        [status, cmdout] = system(pythonCmd);
+        t = tcpip('127.0.0.1', serverPort);
+        t.Timeout = 60;
+        fopen(t);
+        fprintf(t, '%s\n', tempImgPath);
+        usedServer = true;
 
-        % Display output
-        fprintf('%s', cmdout);
+        % Read response header: OK <road_pixels> <total_pixels>
+        headerLine = fgets(t);
+        headerParts = strsplit(strtrim(headerLine));
 
-        if status ~= 0
-            error('segmentRoadMaskHuggingFace:pythonFailed', ...
-                'Python script failed with status %d', status);
+        if strcmp(headerParts{1}, 'ERR')
+            errorMsg = strjoin(headerParts(2:end), ' ');
+            fprintf('   [HF] Server error: %s\n', errorMsg);
+            fprintf('   [HF] Falling back to subprocess mode\n');
+            fclose(t);
+            delete(t);
+            usedServer = false;
+        else
+            % Parse: OK <road_pixels> <total_pixels>
+            roadPixels = str2double(headerParts{2});
+            totalPixels = str2double(headerParts{3});
+            fprintf('   [HF] Server: %d road pixels (%.2f%%)\n', ...
+                    roadPixels, 100 * roadPixels / totalPixels);
+
+            % Read output mask file path
+            maskFilePath = strtrim(fgets(t));
+
+            % Read DONE marker
+            doneLine = strtrim(fgets(t));
+            if ~strcmp(doneLine, 'DONE')
+                warning('segmentRoadMaskHuggingFace:protocol', ...
+                    'Unexpected server response: %s', doneLine);
+            end
+            fclose(t);
+            delete(t);
+
+            % Load the mask directly (no base64 needed)
+            if ~exist(maskFilePath, 'file')
+                error('segmentRoadMaskHuggingFace:noServerOutput', ...
+                    'Server did not produce output file: %s', maskFilePath);
+            end
+            maskImg = imread(maskFilePath);
+            delete(maskFilePath);  % Clean up server's temp file
+            delete(tempImgPath);
         end
 
     catch ME
-        % Clean up temp files
-        if exist(tempImgPath, 'file'), delete(tempImgPath); end
-        if exist(tempMaskPath, 'file'), delete(tempMaskPath); end
+        % Server not available or connection failed — fall through to subprocess
+        if exist('t', 'var')
+            try, fclose(t); delete(t); catch, end
+        end
+        usedServer = false;
+    end
 
-        fprintf('   [HF] Transformers call failed: %s\n', ME.message);
-        fprintf('   [HF] Falling back to classical segmentation\n');
+    % ── Fallback: subprocess mode (loads model every time) ────────────────────
+    if ~usedServer
+        fprintf('   [HF] No server found — using subprocess mode\n');
+        fprintf('   [HF] TIP: Run server once for faster processing:\n');
+        fprintf('   [HF]   python3 segment_transformers_server.py %s %d &\n', params.modelKey, serverPort);
 
-        % Fallback to classical method
-        roadMask = segmentRoadMaskImprovedV2Fallback(img, params);
-        return;
+        scriptPath = fullfile(fileparts(mfilename('fullpath')), 'segment_transformers.py');
+
+        if ~exist(scriptPath, 'file')
+            delete(tempImgPath);
+            error('segmentRoadMaskHuggingFace:noScript', ...
+                'Python script not found: %s\nPlease ensure segment_transformers.py is in the same directory.', ...
+                scriptPath);
+        end
+
+        tempMaskPath = [tempname '_mask.png'];
+        pythonCmd = sprintf('python3 "%s" "%s" "%s" "%s"', ...
+            scriptPath, tempImgPath, tempMaskPath, params.modelKey);
+
+        try
+            [status, cmdout] = system(pythonCmd);
+            fprintf('%s', cmdout);
+
+            if status ~= 0
+                error('segmentRoadMaskHuggingFace:pythonFailed', ...
+                    'Python script failed with status %d', status);
+            end
+
+            maskImg = imread(tempMaskPath);
+            delete(tempImgPath);
+            delete(tempMaskPath);
+
+        catch ME
+            delete(tempImgPath);
+            if exist('tempMaskPath', 'var') && exist(tempMaskPath, 'file')
+                delete(tempMaskPath);
+            end
+
+            fprintf('   [HF] Transformers call failed: %s\n', ME.message);
+            fprintf('   [HF] Falling back to classical segmentation\n');
+            roadMask = segmentRoadMaskImprovedV2Fallback(img, params);
+            return;
+        end
     end
 
     % =========================================================================
-    % STEP 3: Load result mask
+    % CRITICAL FIX: Handle Octave/MATLAB PNG loading behavior
     % =========================================================================
-    if ~exist(tempMaskPath, 'file')
-        error('segmentRoadMaskHuggingFace:noOutput', 'Mask file not generated');
-    end
-
-    maskImg = imread(tempMaskPath);
-
-    % Clean up temp files
-    delete(tempImgPath);
-    delete(tempMaskPath);
-
-    % Convert to binary mask
-    if size(maskImg, 3) == 3
+    % When Octave/MATLAB loads a grayscale PNG with values 0 and 255,
+    % it may AUTO-CONVERT to logical (0 or 1). We need to handle both cases:
+    %   - uint8 with values 0 and 255 (expected)
+    %   - logical with values 0 and 1 (Octave auto-conversion)
+    
+    if islogical(maskImg)
+        % Already converted to logical by PNG loader - use directly
+        roadMask = maskImg;
+        fprintf('   [HF] Mask loaded as logical (auto-converted by PNG loader)\n');
+        
+    elseif size(maskImg, 3) == 3
+        % RGB image - convert to grayscale then threshold
         maskGray = rgb2gray(maskImg);
+        % Handle both 0-255 and 0-1 ranges
+        if isinteger(maskGray)
+            roadMask = maskGray > 127;
+        else
+            roadMask = maskGray > 0.5;
+        end
+        fprintf('   [HF] Converted RGB mask to grayscale\n');
+        
     else
-        maskGray = maskImg;
+        % Grayscale uint8/int - threshold at midpoint
+        if isinteger(maskImg)
+            % Integer type: threshold at 127 (midpoint of 0-255)
+            roadMask = maskImg > 127;
+        else
+            % Double type: threshold at 0.5
+            roadMask = maskImg > 0.5;
+        end
+        fprintf('   [HF] Thresholded grayscale mask\n');
     end
-
-    roadMask = logical(maskGray > 127);
 
     fprintf('   [HF] Segmentation complete: %d road pixels (%.2f%%)\n', ...
             sum(roadMask(:)), 100*sum(roadMask(:))/numel(roadMask));

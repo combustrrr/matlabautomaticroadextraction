@@ -1,0 +1,26 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Multi-Feature Fusion: Components, Weights, and Definitions}}{19}{table.caption.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Five-Stage Morphological Cleanup Refinement}}{26}{table.caption.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Dataset Composition: 10 Scene Archetypes}}{31}{table.caption.8}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Acceptance Criteria for Project Validation}}{32}{table.caption.9}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Performance Comparison Across All Methods (Mean ± Std across 10 images)}}{34}{table.caption.10}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Classical V2 Detailed Breakdown (n=10 images)}}{35}{table.caption.11}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces HuggingFace Detailed Breakdown (n=10 images)}}{35}{table.caption.12}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Dual-Mode Ensemble Detailed Breakdown (n=10 images)}}{35}{table.caption.13}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Performance comparison across all methods.}}{36}{table.caption.14}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Robustness to Environmental Conditions}}{37}{table.caption.16}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Statistical Comparison: Classical vs. HuggingFace (F1-Score)}}{40}{table.caption.20}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Comparison with Published Road Detection Methods}}{40}{table.caption.21}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Feature Weight Calibration via Error Analysis}}{51}{table.caption.24}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
