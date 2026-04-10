@@ -4,7 +4,6 @@
 % PREAMBLE & PACKAGES
 % ============================================================================
 
-\usepackage[utf-8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath}
@@ -59,37 +58,105 @@
 \begin{document}
 
 % ==========================================================================
-% TITLE PAGE
+% TITLE PAGE - INSTITUTIONAL COVER
 % ==========================================================================
 
 \thispagestyle{empty}
 \begin{center}
     \vspace*{1cm}
-    \textbf{\Large AUTOMATIC ROAD EDGE DETECTION FROM AERIAL IMAGERY} \\
-    \textbf{\Large USING MULTI-FEATURE FUSION AND DUAL-MODE ENSEMBLE}
+    
+    \textbf{\Large AUTOMATIC ROAD EDGE DETECTION FROM}\\
+    \textbf{\Large AERIAL IMAGERY}\\
+    \textbf{\Large USING MULTI-FEATURE FUSION AND}\\
+    \textbf{\Large DUAL-MODE ENSEMBLE}
+    
+    \vspace{1.5cm}
+    
+    \textbf{Submitted in partial fulfillment of the requirements of the degree}\\
+    \textbf{B.TECH IN INFORMATION TECHNOLOGY}
+    
+    \vspace{1.5cm}
+    
+    \textbf{By}\\
+    \vspace{0.5cm}
+    \textbf{\large Sarthak Kulkarni \hspace{2cm} 23101B0019}
     
     \vspace{2cm}
     
-    \textit{\large Machine Vision and Robotic Perception} \\
-    \textit{\large Mini Project Report}
-    
-    \vspace{2cm}
-    
-    \textbf{\Large Sarthak Kulkarni} \\
-    \textbf{Roll No: 23101B0019}
-    
-    \vspace{3cm}
-    
-    % [Institution logo can be placed here]
-    
-    \vspace{2cm}
-    
-    \today
+    \textbf{Supervisor}\\
+    \vspace{0.5cm}
+    \textbf{Prof. Arati Kane and Prof. Swapnil Ashtekar}
     
     \vfill
     
-    \textit{Department of Electronics and Communication Engineering} \\
-    \textit{[Institution Name Placeholder]}
+    % VIT Logo and Institute Details below supervisor names
+    \vspace{1cm}
+    \includegraphics[width=0.3\textwidth]{vit_logo.png}
+    
+    \vspace{0.8cm}
+    
+    \textbf{Department of Information Technology}\\
+    \textbf{Vidyalankar Institute of Technology}\\
+    \textit{Vidyalankar Educational Campus, Wadala(E), Mumbai - 400 037}\\
+    \textit{University of Mumbai}
+    
+    \vspace{0.8cm}
+    
+    \textbf{(AY 2026-27)}
+    
+    \vspace{1cm}
+\end{center}
+
+\newpage
+
+% ==========================================================================
+% CERTIFICATE PAGE
+% ==========================================================================
+
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{0.8cm}
+    
+    \textbf{\Large CERTIFICATE}
+    
+    \vspace{1.2cm}
+\end{center}
+
+\noindent
+This is to certify that the Mini Project entitled \textbf{``AUTOMATIC ROAD EDGE DETECTION FROM AERIAL IMAGERY USING MULTI-FEATURE FUSION AND DUAL-MODE ENSEMBLE''} is a bonafide work of \textbf{Sarthak Kulkarni (23101B0019)}, submitted to the University of Mumbai in partial fulfillment of the requirement for the award of the degree of \textbf{``B.Tech of Engineering''} in \textbf{``Information Technology''}.
+
+\vspace{1.8cm}
+
+\begin{flushleft}
+\textbf{Supervisors:}
+
+\vspace{0.3cm}
+
+Prof. Arati Kane \hfill Prof. Swapnil Ashtekar
+
+\vspace{1.8cm}
+
+\underline{\hspace{4cm}} \hfill \underline{\hspace{4cm}}
+
+\vspace{0.3cm}
+
+Supervisor \hfill Co-Supervisor
+\end{flushleft}
+
+\vspace{1.2cm}
+
+\begin{center}
+\vspace{0.5cm}
+
+\underline{\hspace{4cm}} \hfill \underline{\hspace{4cm}}
+
+\vspace{0.3cm}
+
+Internal Examiner \hfill External Examiner
+
+\vspace{0.3cm}
+
+Name \& Sign \hfill Name \& Sign
 \end{center}
 
 \newpage
@@ -357,16 +424,17 @@ S(\mathbf{x}) = \sum_{i=1}^{6} w_i \cdot f_i(\mathbf{x}), \quad \text{where } \s
 \begin{table}[H]
 \centering
 \caption{Multi-Feature Fusion: Components, Weights, and Definitions}
-\begin{tabular}{llllp{4cm}}
+\small
+\begin{tabular}{lrllp{2.8cm}}
 \toprule
-\textbf{Feature} & \textbf{Weight} & \textbf{Domain} & \textbf{Definition} & \textbf{Road Characteristic} \\
+\textbf{Feature} & \textbf{W} & \textbf{Domain} & \textbf{Definition} & \textbf{Road Char.} \\
 \midrule
-Saturation (HSV) & 0.20 & Color & $S$-channel; roads: $S < 0.3$ & Neutral gray/neutral colors \\
-LBP Variance & 0.22 & Texture & 8-neighbor LBP at radius-1 & Uniform micro-texture ($<$0.15) \\
-Intensity (V-channel) & 0.12 & Brightness & Gaussian response at $V=0.4$ & Medium brightness; avoids shadows \\
-RGB Uniformity & 0.12 & Color Balance & Per-pixel RGB variance & Balanced channels (not spectrally varied) \\
-Gradient Magnitude & 0.14 & Edge Density & Sobel averaging (5×5 window) & Low edges; smooth surfaces \\
-Texture Std Dev & 0.14 & Texture Regularity & Local std dev (5×5 window) & Smooth roads ($<$0.06) vs. vegetation \\
+Saturation (HSV) & 0.20 & Color & $S < 0.3$ & Neutral gray \\
+LBP Variance & 0.22 & Texture & 8-neighbor LBP & Uniform texture \\
+Intensity (V) & 0.12 & Brightness & $V=0.4$ & Medium bright \\
+RGB Uniformity & 0.12 & Balance & RGB variance & Balanced colors \\
+Gradient Mag. & 0.14 & Edge & Sobel (5×5) & Smooth surface \\
+Texture Std Dev & 0.14 & Regular. & Std dev (5×5) & Smooth roads \\
 \bottomrule
 \end{tabular}
 \label{tab:features}
@@ -552,17 +620,17 @@ The project implements a four-stage processing pipeline:
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    node distance=2.5cm,
-    block/.style={rectangle, draw, fill=blue!20, text width=8em, text centered, rounded corners},
-    arrow/.style={->, thick},
+    node distance=1.6cm,
+    block/.style={rectangle, draw, fill=blue!20, text width=2.8cm, text centered, rounded corners, font=\small},
+    arrow/.style={->, thick, line width=1.5pt},
     ]
     
-    \node[block] (input) {Input Image \\ (RGB, 256×256)};
-    \node[block, right of=input] (preprocess) {Stage 1: Preprocessing \\ (Grayscale, Histogram Eq., Gaussian)};
-    \node[block, right of=preprocess] (segment) {Stage 2: Segmentation \\ (Classical/DL/Dual)};
-    \node[block, below of=segment] (edge) {Stage 3: Edge Detection \\ (Canny + Skeletonization)};
-    \node[block, left of=edge] (evaluate) {Stage 4: Evaluation \\ (Metrics)};
-    \node[block, left of=evaluate] (output) {Output: \\ Edges + Metrics};
+    \node[block] (input) {Input Image\\\small(RGB 256×256)};
+    \node[block, right of=input] (preprocess) {Stage 1\\\small Preprocessing};
+    \node[block, right of=preprocess] (segment) {Stage 2\\\small Segmentation};
+    \node[block, right of=segment] (edge) {Stage 3\\\small Edge Detect};
+    \node[block, right of=edge] (evaluate) {Stage 4\\\small Evaluation};
+    \node[block, right of=evaluate] (output) {Output\\\small Edges + Metrics};
     
     \draw[arrow] (input) -- (preprocess);
     \draw[arrow] (preprocess) -- (segment);
