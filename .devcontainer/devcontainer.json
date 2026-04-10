@@ -5,12 +5,15 @@
         "ghcr.io/mathworks/devcontainer-features/matlab:0": {
             "release": "r2024b",
             "install_jupyter_interface": true
-        }
+        },
+        "ghcr.io/devcontainers/features/python:1": {}
     },
+    "postCreateCommand": "pip install transformers torch torchvision pillow numpy",
     "customizations": {
         "vscode": {
             "extensions": [
-                "MathWorks.language-matlab"
+                "MathWorks.language-matlab",
+                "ms-python.python"
             ]
         }
     }
