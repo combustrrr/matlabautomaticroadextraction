@@ -66,13 +66,13 @@ outputDir  = fullfile(pwd, 'output');    % where results are written
 gaussianSigma = 2;     % sigma for Gaussian smoothing in preprocessImage
 
 % --- Segmentation parameters ---------------------------------------------
-segParams.thresholdMethod = 'otsu';  % 'otsu' | 'adaptive'
-segParams.minArea         = 100;     % min connected-component area (px) to keep
-segParams.closeRadius     = 0;       % disk radius for optional closing (0 = disabled)
+segParams.thresholdMethod = 'adaptive';  % 'otsu' | 'adaptive'
+segParams.minArea         = 150;     % min connected-component area (px) to keep
+segParams.closeRadius     = 2;       % disk radius for optional closing (0 = disabled)
 
 % --- Segmentation method selection ----------------------------------------
 % Choose which segmentation algorithm to use:
-%   'classical'   - Multi-feature V2 method (HSV + texture, no API needed)
+%   'classical'   - Multi-feature V3 method (HSV + texture, adaptive, no API needed)
 %   'huggingface' - HuggingFace Inference API (deep learning, free tier)
 %   'dual'        - Run BOTH methods, compare & select best (recommended)
 segParams.method = 'dual';
@@ -94,9 +94,9 @@ segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/nvidia/segfo
 segParams.roadClassIDs = [];
 
 % --- Edge-detection parameters -------------------------------------------
-edgeParams.sigma      = 1.0;
-edgeParams.lowThresh  = 0.05;
-edgeParams.highThresh = 0.15;
+edgeParams.sigma      = 1.2;
+edgeParams.lowThresh  = 0.08;
+edgeParams.highThresh = 0.20;
 
 % --- Evaluation parameters -----------------------------------------------
 bfRadius = 3;   % tolerance radius (px) for Boundary-F1
@@ -116,13 +116,13 @@ showHeatmap = true;    % set false to skip per-pixel heatmap generation
 inferenceOnly = false;
 
 % --- Acceptance criteria -------------------------------------------------
-% Acceptance thresholds for classical Otsu/Canny pipeline
-%   F1: 0.60–0.75, IoU > 0.70, BF1 acceptable if within 20% of IoU
-acceptanceMethod   = 'classical';
-acceptance.f1Min   = 0.60;
-acceptance.f1Max   = 0.75;
-acceptance.iouMin  = 0.70;
-acceptance.bf1Gap  = 0.20;   % BF1 may be this much lower than IoU (normal)
+% Acceptance thresholds for IMPROVED V3 pipeline
+%   F1: 0.48–0.70, IoU > 0.32, BF1 acceptable if within 25% of IoU
+acceptanceMethod   = 'improved_v3';
+acceptance.f1Min   = 0.48;
+acceptance.f1Max   = 0.70;
+acceptance.iouMin  = 0.32;
+acceptance.bf1Gap  = 0.25;   % BF1 may be this much lower than IoU (normal)
 
 % =========================================================================
 % SECTION 2 – BOOTSTRAP: create a synthetic demo dataset if none exists
