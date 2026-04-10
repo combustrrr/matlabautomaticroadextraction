@@ -49,7 +49,18 @@ function [roadMask, methodResults] = segmentRoadMaskDual(img, params)
     try
         % Set up HF-specific parameters
         hfParams = params;
-        hfParams.hfModelUrl = params.hfModelUrl;
+        % Convert URL to model key if needed
+        if isfield(params, 'hfModelUrl') && ~isempty(params.hfModelUrl)
+            if ~isempty(strfind(params.hfModelUrl, 'segformer-b5'))
+                hfParams.modelKey = 'segformer-b5-ade';
+            elseif ~isempty(strfind(params.hfModelUrl, 'mask2former'))
+                hfParams.modelKey = 'mask2former-ade';
+            elseif ~isempty(strfind(params.hfModelUrl, 'segformer-b0')) || ~isempty(strfind(params.hfModelUrl, 'cityscapes'))
+                hfParams.modelKey = 'segformer-b0-cityscapes';
+            else
+                hfParams.modelKey = 'segformer-b5-ade';  % default
+            end
+        end
         hfParams.hfToken = params.hfToken;
         if ~isempty(params.roadClassIDs)
             hfParams.roadClassIDs = params.roadClassIDs;

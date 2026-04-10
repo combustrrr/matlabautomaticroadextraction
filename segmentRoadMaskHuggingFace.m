@@ -115,18 +115,40 @@ function roadMask = segmentRoadMaskHuggingFace(img, params)
     delete(tempImgPath);
     delete(tempMaskPath);
 
-    % Convert to binary mask
-    % Note: imread may already return logical for grayscale PNGs
+    % =========================================================================
+    % CRITICAL FIX: Handle Octave/MATLAB PNG loading behavior
+    % =========================================================================
+    % When Octave/MATLAB loads a grayscale PNG with values 0 and 255,
+    % it may AUTO-CONVERT to logical (0 or 1). We need to handle both cases:
+    %   - uint8 with values 0 and 255 (expected)
+    %   - logical with values 0 and 1 (Octave auto-conversion)
+    
     if islogical(maskImg)
-        % Already binary - use directly
+        % Already converted to logical by PNG loader - use directly
         roadMask = maskImg;
+        fprintf('   [HF] Mask loaded as logical (auto-converted by PNG loader)\n');
+        
     elseif size(maskImg, 3) == 3
         % RGB image - convert to grayscale then threshold
         maskGray = rgb2gray(maskImg);
-        roadMask = maskGray > 127;
+        % Handle both 0-255 and 0-1 ranges
+        if isinteger(maskGray)
+            roadMask = maskGray > 127;
+        else
+            roadMask = maskGray > 0.5;
+        end
+        fprintf('   [HF] Converted RGB mask to grayscale\n');
+        
     else
-        % Grayscale - threshold at midpoint
-        roadMask = maskImg > 127;
+        % Grayscale uint8/int - threshold at midpoint
+        if isinteger(maskImg)
+            % Integer type: threshold at 127 (midpoint of 0-255)
+            roadMask = maskImg > 127;
+        else
+            % Double type: threshold at 0.5
+            roadMask = maskImg > 0.5;
+        end
+        fprintf('   [HF] Thresholded grayscale mask\n');
     end
 
     fprintf('   [HF] Segmentation complete: %d road pixels (%.2f%%)\n', ...
