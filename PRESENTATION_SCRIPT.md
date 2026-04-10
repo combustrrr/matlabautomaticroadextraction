@@ -218,7 +218,9 @@ When the aggregate metrics appear:
 ### Q9: "What is the HuggingFace integration and how does it work?"
 > "The deep learning path calls **SegFormer-B5** via the HuggingFace Inference API. MATLAB/Octave saves the image to a temp file, calls a Python script (`segment_transformers.py`) as a subprocess, which runs the HuggingFace `transformers` pipeline, and returns a binary road mask.
 >
-> The free tier supports **30,000 API calls/month** — enough for ~1,000 images per week. The first run downloads the model (~150 MB), then it's cached. If the API fails (network error, rate limit), the dual-mode ensemble automatically falls back to classical segmentation — no crash."
+> The free tier supports **30,000 API calls/month** — enough for ~1,000 images per week. The first run downloads the model (~150 MB), then it's cached. If the API fails (network error, rate limit), the dual-mode ensemble automatically falls back to classical segmentation — no crash.
+>
+> I also built a **persistent server mode** (`segment_transformers_server.py`) that loads the model **once** at startup, then processes all subsequent images through a TCP connection. This avoids the 5-10 second model reload overhead per image — after the first load, each image takes only 1-2 seconds for inference."
 
 ### Q10: "What would you improve if you had more time?"
 > "Three directions:
