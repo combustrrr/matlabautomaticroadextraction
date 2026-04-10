@@ -1,0 +1,37 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Road Edge Detection (Octave)",
+            "type": "shell",
+            "request": "launch",
+            "command": "octave --no-gui road_edge_detection.m",
+            "cwd": "${workspaceFolder}",
+            "group": "build"
+        },
+        {
+            "name": "Start HF Server (fast, model once)",
+            "type": "shell",
+            "request": "launch",
+            "command": "./start_hf_server.sh",
+            "cwd": "${workspaceFolder}",
+            "group": "build"
+        },
+        {
+            "name": "Compile Report (PDF)",
+            "type": "shell",
+            "request": "launch",
+            "command": "make pdf",
+            "cwd": "${workspaceFolder}",
+            "group": "build"
+        },
+        {
+            "name": "View Report PDF",
+            "type": "shell",
+            "request": "launch",
+            "command": "make view",
+            "cwd": "${workspaceFolder}",
+            "group": "build"
+        }
+    ]
+}

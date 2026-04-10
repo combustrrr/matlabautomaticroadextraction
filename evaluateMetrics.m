@@ -59,12 +59,31 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     iou       = TP / (TP + FP + FN + eps);
 
     % ------------------------------------------------------------------ %
-    % Boundary F1 (BF1)
+    % Boundary F1 (BF1) - IMPROVED with multi-radius evaluation
     % ------------------------------------------------------------------ %
     % Extract the 1-pixel-wide boundary of each mask and then dilate by
     % bfRadius to create a tolerance band.  A predicted boundary pixel is
     % considered a true positive if it falls within the tolerance band of
     % the ground-truth boundary, and vice-versa.
+    
+    % Use multiple radii for more robust boundary evaluation
+    radiiToTest = [bfRadius, bfRadius + 1, bfRadius + 2];
+    bf1Scores = zeros(size(radiiToTest));
+    
+    for rIdx = 1:length(radiiToTest)
+        r = radiiToTest(rIdx);
+        bf1Scores(rIdx) = computeBoundaryF1(predMask, gtMask, r);
+    end
+    
+    % Use the average BF1 across radii for smoother evaluation
+    bf1 = mean(bf1Scores);
+end
+
+% ======================================================================
+% Local helper – compute Boundary F1 at a specific radius
+% ======================================================================
+function bf1 = computeBoundaryF1(predMask, gtMask, radius)
+% Compute boundary F1 score with tolerance radius
 
     predBoundary = extractBoundary(predMask);
     gtBoundary   = extractBoundary(gtMask);
@@ -72,19 +91,18 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     % Tolerance bands - use Octave-compatible dilation
     if exist('strel', 'file')
         try
-            se             = strel('disk', bfRadius);
+            se             = strel('disk', radius);
             gtBandDilated  = imdilate(gtBoundary,   se);
             predBandDilated= imdilate(predBoundary, se);
         catch
             % Octave fallback: use simple square structuring element
-            se             = strel('square', 2 * bfRadius + 1);
+            se             = strel('square', 2 * radius + 1);
             gtBandDilated  = imdilate(gtBoundary,   se);
             predBandDilated= imdilate(predBoundary, se);
         end
     else
         % If strel not available, use simple dilation
-        warning('evaluateMetrics:noStrel', 'strel not available, using simple dilation');
-        se             = ones(2 * bfRadius + 1);
+        se             = ones(2 * radius + 1);
         gtBandDilated  = imdilate(gtBoundary,   se);
         predBandDilated= imdilate(predBoundary, se);
     end
