@@ -84,7 +84,7 @@
 \contentsline {subsection}{\numberline {7.1.2}Improvement Metrics}{34}{subsection.7.1.2}%
 \contentsline {subsection}{\numberline {7.1.3}Per-Method Detailed Statistics}{35}{subsection.7.1.3}%
 \contentsline {section}{\numberline {7.2}Visualizations}{36}{section.7.2}%
-\contentsline {subsection}{\numberline {7.2.1}Method Comparison Bar Chart}{36}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.1}Method Comparison Summary}{36}{subsection.7.2.1}%
 \contentsline {section}{\numberline {7.3}Qualitative Analysis}{36}{section.7.3}%
 \contentsline {subsection}{\numberline {7.3.1}Best-Performing Cases}{36}{subsection.7.3.1}%
 \contentsline {subsection}{\numberline {7.3.2}Challenging Cases}{36}{subsection.7.3.2}%
@@ -120,7 +120,7 @@
 \contentsline {subsection}{\numberline {9.4.2}Medium-Term (12 Months)}{45}{subsection.9.4.2}%
 \contentsline {subsection}{\numberline {9.4.3}Long-Term (24 Months)}{45}{subsection.9.4.3}%
 \contentsline {section}{\numberline {9.5}Final Remarks}{46}{section.9.5}%
-\contentsline {chapter}{References}{47}{chapter*.21}%
+\contentsline {chapter}{References}{47}{chapter*.22}%
 \contentsline {chapter}{\numberline {A}Configuration Parameters}{49}{appendix.A}%
 \contentsline {section}{\numberline {A.1}Preprocessing}{49}{section.A.1}%
 \contentsline {section}{\numberline {A.2}Segmentation Parameters}{49}{section.A.2}%

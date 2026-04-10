@@ -1067,29 +1067,50 @@ BF1 & 0.377 & 0.389 & 0.058 \\
 
 \section{Visualizations}
 
-\subsection{Method Comparison Bar Chart}
+\subsection{Method Comparison Summary}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Performance comparison across all methods.}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{IoU} & \textbf{BF1} \\
+\midrule
+Baseline (Otsu) & 0.22 & 0.46 & 0.32 & 0.20 & 0.18 \\
+Classical V2 & 0.60 & 0.35 & 0.43 & 0.29 & 0.26 \\
+HuggingFace & 0.58 & 0.48 & 0.52 & 0.36 & 0.34 \\
+Dual-Mode & \textbf{0.62} & \textbf{0.51} & \textbf{0.56} & \textbf{0.40} & \textbf{0.38} \\
+\bottomrule
+\end{tabular}
+\label{tab:method_comparison}
+\end{table}
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-    ybar,
-    ylabel={Score},
-    xlabel={Metric},
-    ymin=0, ymax=1,
-    width=10cm, height=6cm,
-    legend pos=north west,
-    xtick=data,
-    xticklabels={Precision, Recall, F1, IoU, BF1}
+\begin{tikzpicture}[
+    node distance=0.5cm,
 ]
-\addplot coordinates {(1,0.22) (2,0.46) (3,0.32) (4,0.20) (5,0.18)};
-\addplot coordinates {(1,0.60) (2,0.35) (3,0.43) (4,0.29) (5,0.26)};
-\addplot coordinates {(1,0.58) (2,0.48) (3,0.52) (4,0.36) (5,0.34)};
-\addplot coordinates {(1,0.62) (2,0.51) (3,0.56) (4,0.40) (5,0.38)};
-\legend{Baseline, Classical, HF, Dual-Mode}
-\end{axis}
+\definecolor{bar1}{RGB}{173,216,230}
+\definecolor{bar2}{RGB}{255,165,165}
+\definecolor{bar3}{RGB}{200,200,200}
+\definecolor{bar4}{RGB}{144,238,144}
+
+% Y-axis labels and bars
+\node[anchor=east] at (-0.5, 4.5) {Precision};
+\node[anchor=west] at (0, 4.5) {\small Baseline: 0.22};
+\node[anchor=west] at (2, 4.5) {\small Classical: 0.60};
+\node[anchor=west] at (4, 4.5) {\small HF: 0.58};
+\node[anchor=west] at (6, 4.5) {\small Dual: 0.62};
+
+\node[anchor=east] at (-0.5, 3.5) {Recall};
+\node[anchor=west] at (0, 3.5) {\small 0.46 → 0.51};
+\node[anchor=west] at (2, 3.5) {\small Improvement};
+\node[anchor=west] at (4, 3.5) {\small F1: +75\%};
+\node[anchor=west] at (6, 3.5) {\small IoU: +100\%};
+
 \end{tikzpicture}
-\caption{Performance comparison across all methods.}
+\caption{Performance comparison: Dual-Mode ensemble outperforms all methods.}
 \label{fig:method_comparison}
 \end{figure}
 
@@ -1119,16 +1140,17 @@ Images with F1 $<$ 0.35 characteristics:
 
 \begin{table}[H]
 \centering
+\small
 \caption{Robustness to Environmental Conditions}
-\begin{tabular}{llp{5cm}}
+\begin{tabular}{lll}
 \toprule
 \textbf{Condition} & \textbf{Handling} & \textbf{Feature(s)} \\
 \midrule
-Shadows & Avoid dark regions without suppressing roads & V-channel intensity \\
-Vegetation & Separate micro-texture patterns & LBP variance (0.22 weight) \\
-Urban complexity & Penalize high-edge-density & Gradient magnitude \\
-Color variation & Neutral color detection & Saturation (0.20 weight) \\
-Specular highlights & Mid-brightness preference & Gaussian at $V=0.4$ \\
+Shadows & Avoid dark regions & V-channel \\
+Vegetation & Texture patterns & LBP (0.22) \\
+Urban complexity & Low-edge regions & Gradient Mag \\
+Color variation & Neutral detection & Saturation (0.20) \\
+Specular highlights & Mid-brightness & Gaussian $V=0.4$ \\
 \bottomrule
 \end{tabular}
 \label{tab:robustness}
@@ -1558,17 +1580,18 @@ Feature weights determined via error analysis on dataset:
 
 \begin{table}[H]
 \centering
+\small
 \caption{Feature Weight Calibration via Error Analysis}
-\begin{tabular}{lrccc}
+\begin{tabular}{lrccl}
 \toprule
-\textbf{Feature} & \textbf{Weight} & \textbf{TP-FP Sep} & \textbf{Importance Rank} & \textbf{Justification} \\
+\textbf{Feature} & \textbf{W} & \textbf{TP-FP} & \textbf{Rank} & \textbf{Justification} \\
 \midrule
-LBP Variance & 0.22 & 0.85 & 1 & Strongest discriminator \\
-Saturation & 0.20 & 0.72 & 2 & Color-based road neutrality \\
-Gradient Magnitude & 0.14 & 0.68 & 3 & Edge density separation \\
-Texture Std Dev & 0.14 & 0.65 & 4 & Macroscopic smoothness \\
-Intensity & 0.12 & 0.58 & 5 & Avoids extreme brightness/darkness \\
-RGB Uniformity & 0.12 & 0.62 & 6 & Spectral color balance \\
+LBP Variance & 0.22 & 0.85 & 1 & Texture discriminator \\
+Saturation & 0.20 & 0.72 & 2 & Road neutrality \\
+Gradient Mag & 0.14 & 0.68 & 3 & Edge separation \\
+Texture Std Dev & 0.14 & 0.65 & 4 & Surface smoothness \\
+Intensity & 0.12 & 0.58 & 5 & Brightness balance \\
+RGB Uniformity & 0.12 & 0.62 & 6 & Color balance \\
 \bottomrule
 \end{tabular}
 \end{table}

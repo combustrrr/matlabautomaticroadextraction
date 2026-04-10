@@ -3,30 +3,17 @@
     "configurations": [
         {
             "name": "Run Road Edge Detection (Octave)",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "/usr/bin/octave",
-            "args": [
-                "--no-gui",
-                "--eval",
-                "cd('${workspaceFolder}'); road_edge_detection;"
-            ],
-            "cwd": "${workspaceFolder}",
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ]
-        },
-        {
-            "name": "Run Road Edge Detection (Terminal)",
             "type": "shell",
             "request": "launch",
             "command": "octave --no-gui road_edge_detection.m",
+            "cwd": "${workspaceFolder}",
+            "group": "build"
+        },
+        {
+            "name": "Start HF Server (fast, model once)",
+            "type": "shell",
+            "request": "launch",
+            "command": "./start_hf_server.sh",
             "cwd": "${workspaceFolder}",
             "group": "build"
         },
