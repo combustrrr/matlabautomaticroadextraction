@@ -69,11 +69,15 @@ function feats = extractRoadFeatures(img, params)
     % deviation is low.  An adaptive threshold θ = 0.8 × median(σ_local) %
     % scales the map to the scene's overall texture level.                %
     % ------------------------------------------------------------------ %
+    % Named constants for readability and easy tuning:
+    TEX_ADAPT_FACTOR = 0.8;    % how far below the median is "road-smooth"
+    TEX_MIN_THRESH   = 0.05;   % absolute minimum texture threshold
+    TEX_MAX_THRESH   = 0.08;   % absolute maximum texture threshold
     grayImg     = rgb2gray(imgDouble);
     winSide     = params.textureRadius * 2 + 1;
     textureStd  = stdfilt(grayImg, ones(winSide));
     medTex      = median(textureStd(:));
-    texThresh   = max(0.05, min(0.08, medTex * 0.8));
+    texThresh   = max(TEX_MIN_THRESH, min(TEX_MAX_THRESH, medTex * TEX_ADAPT_FACTOR));
     textureScore = 1.0 - min(textureStd / texThresh, 1.0);
 
     % ------------------------------------------------------------------ %
