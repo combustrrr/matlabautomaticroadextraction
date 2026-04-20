@@ -1,9 +1,9 @@
 # Automatic Road Edge Detection from Aerial Imagery
-### GNU Octave + Local Hugging Face Deep Learning
+### GNU Octave — Soft Computing + Deep Learning
 
-A four-stage academic pipeline that detects road boundaries in aerial/satellite
-images using local deep-learning segmentation (HuggingFace Transformers) with a
-classical multi-feature fallback.  The entire system runs on **GNU Octave** — no
+A four-stage academic pipeline for road boundary detection in aerial/satellite
+imagery.  Stage 2 (segmentation) can be driven by one of three **Soft Computing**
+techniques or by a local deep-learning model, all running on **GNU Octave** — no
 MATLAB licence required.
 
 ---
@@ -14,30 +14,40 @@ MATLAB licence required.
 Input image
     │
     ▼
-┌──────────────────────────────────────────────┐
-│  Stage 1 – Preprocessing  (preprocessImage)  │
-│  RGB → grayscale, histogram equalisation,    │
-│  Gaussian smoothing (σ = 2)                  │
-└──────────────────┬───────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│  Stage 1 – Preprocessing  (preprocessImage.m)        │
+│  RGB → grayscale, histogram equalisation,             │
+│  Gaussian smoothing (σ = 2)                           │
+└──────────────────┬───────────────────────────────────┘
                    │
                    ▼
-┌──────────────────────────────────────────────┐
-│  Stage 2 – Road Segmentation                 │
-│  Primary  : local HF SegFormer / Mask2Former │
-│  Fallback : Classical V2 (HSV + texture LBP) │
-└──────────────────┬───────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│  Stage 2 – Road Segmentation                          │
+│  ┌─────────────────────────────────────────────────┐ │
+│  │  Soft Computing pipeline  (useSoftComputing=true)│ │
+│  │  'fuzzy'    — Mamdani Fuzzy Inference System     │ │
+│  │  'nn'       — MLP backprop (6→12→8→1)            │ │
+│  │  'ga'       — Genetic Algorithm weight optimiser │ │
+│  │  'ensemble' — Majority vote (fuzzy+nn+ga)        │ │
+│  └─────────────────────────────────────────────────┘ │
+│  ┌─────────────────────────────────────────────────┐ │
+│  │  Deep Learning pipeline   (useSoftComputing=false│ │
+│  │  Primary  : local HF SegFormer / Mask2Former     │ │
+│  │  Fallback : Classical V2 (HSV + texture + LBP)  │ │
+│  └─────────────────────────────────────────────────┘ │
+└──────────────────┬───────────────────────────────────┘
                    │
                    ▼
-┌──────────────────────────────────────────────┐
-│  Stage 3 – Edge Detection  (detectRoadEdges) │
-│  Canny (adaptive thresholds) + skeletonise   │
-└──────────────────┬───────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│  Stage 3 – Edge Detection  (detectRoadEdges.m)        │
+│  Canny (adaptive thresholds) + skeletonise            │
+└──────────────────┬───────────────────────────────────┘
                    │
                    ▼
-┌──────────────────────────────────────────────┐
-│  Stage 4 – Evaluation  (evaluateMetrics)     │
-│  Precision · Recall · F1 · IoU · BF1         │
-└──────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│  Stage 4 – Evaluation  (evaluateMetrics.m)            │
+│  Precision · Recall · F1 · IoU · BF1                  │
+└──────────────────────────────────────────────────────┘
                    │
                    ▼
            output/ (overlays, PR curve, heatmap)
@@ -50,13 +60,26 @@ Input image
 ```
 road_edge_detection.m          Main orchestrator — entry point
 preprocessImage.m              Stage 1: grayscale, equalisation, smoothing
-segmentRoadMaskHuggingFace.m   Stage 2a: local HF inference (primary)
-segmentRoadMaskImprovedV2.m    Stage 2b: classical V2 fallback
-segmentRoadMaskDual.m          Compatibility shim (delegates to HF path)
-detectRoadEdges.m              Stage 3: Canny + skeletonisation
-evaluateMetrics.m              Stage 4: pixel + boundary metrics
-compareMetrics.m               Wilcoxon signed-rank metric comparison utility
-segment_transformers.py        HF inference subprocess (one image)
+
+── Soft Computing (Stage 2) ─────────────────────────────────────────────────
+extractRoadFeatures.m          Shared 6-feature extractor (all SC methods)
+fuzzyRoadSegment.m             Mamdani FIS: fuzzify → infer (9 rules) → defuzz
+nnRoadClassifier.m             MLP (6→12→8→1) trained via backpropagation
+gaOptimizeWeights.m            GA: chromosome [w1..w6, threshold], F1 fitness
+segmentRoadMaskSC.m            SC dispatcher: fuzzy | nn | ga | ensemble
+
+── Deep Learning (Stage 2 fallback) ─────────────────────────────────────────
+segmentRoadMaskHuggingFace.m   Local HF inference (primary)
+segmentRoadMaskImprovedV2.m    Classical V2 fallback (HSV + LBP + gradient)
+segmentRoadMaskDual.m          Compatibility shim
+
+── Stages 3 & 4 ─────────────────────────────────────────────────────────────
+detectRoadEdges.m              Canny + skeletonisation
+evaluateMetrics.m              Pixel + boundary metrics (P, R, F1, IoU, BF1)
+compareMetrics.m               Wilcoxon signed-rank statistical comparison
+
+── Python inference scripts ─────────────────────────────────────────────────
+segment_transformers.py        HF subprocess (one image per call)
 segment_transformers_server.py Persistent HF server (model loaded once)
 start_hf_server.sh             Shell helper to start/monitor the HF server
 requirements.txt               Python package requirements
@@ -176,6 +199,100 @@ bfRadius      = 3;      % boundary-F1 tolerance radius (px)
 inferenceOnly = false;  % set true when no ground-truth masks are available
 showHeatmap   = true;   % generate per-pixel heatmap figure
 ```
+
+### Soft Computing (SC) configuration
+
+```matlab
+% ── Soft Computing (Stage 2) ──────────────────────────────────────────────
+% Enable SC pipeline and choose method:
+segParams.useSoftComputing = true;   % true = SC | false = HuggingFace DL
+segParams.scMethod = 'fuzzy';        % 'fuzzy' | 'nn' | 'ga' | 'ensemble'
+```
+
+---
+
+## Soft Computing Methods
+
+This project is an extension for the **Soft Computing** academic module,
+adding three SC techniques to Stage 2 of the pipeline alongside the
+original Deep Learning approach.
+
+### 1 — Fuzzy Logic (`fuzzyRoadSegment.m`)
+
+Implements a **Mamdani Fuzzy Inference System** operating on 6 image features.
+
+| Step | Operation | Detail |
+|------|-----------|--------|
+| Fuzzification | `trapmf` / `trimf` | LOW / MEDIUM / HIGH sets per feature |
+| Rule evaluation | AND = min, OR = max | 9 expert rules (road knowledge) |
+| Implication | Mamdani clip | α clips the output MF |
+| Aggregation | MAX | Union of all rule outputs |
+| Defuzzification | Centroid | `score = Σ(y·μ(y)) / Σμ(y)` |
+
+Example rules:
+```
+R1: IF satScore IS HIGH AND textureScore IS HIGH          → road IS HIGH
+R2: IF satScore IS HIGH AND textureScore IS HIGH AND lbpScore IS HIGH → road IS HIGH
+R8: IF satScore IS LOW  OR  textureScore IS LOW            → road IS LOW
+```
+
+**Best for:** Explainability, no training data required.
+
+---
+
+### 2 — Neural Network (`nnRoadClassifier.m`)
+
+A **Multi-Layer Perceptron (MLP)** trained per-image via backpropagation.
+
+| Component | Detail |
+|-----------|--------|
+| Architecture | 6 → 12 → 8 → 1 |
+| Hidden activations | tanh |
+| Output activation | sigmoid → P(road) ∈ (0,1) |
+| Loss | Binary cross-entropy |
+| Optimiser | SGD with momentum (β = 0.9, η = 0.01) |
+| Training data | GT mask (if available) or Classical V2 pseudo-labels |
+| Training pixels | Up to 8 000 (balanced road / background) |
+
+Backpropagation chain rule (layer notation 1→2→3):
+```
+dZ3 = A3 − Y                        (output error)
+dW3 = (1/N) A2ᵀ dZ3
+dZ2 = (dZ3 W3) ⊙ (1 − A2²)         (tanh derivative)
+dZ1 = (dZ2 W2) ⊙ (1 − A1²)
+```
+
+**Best for:** Adaptive learning, generalises to image content.
+
+---
+
+### 3 — Genetic Algorithm (`gaOptimizeWeights.m`)
+
+A **GA** evolves the 7-gene chromosome `[w1 w2 w3 w4 w5 w6 threshold]`
+that maximises road detection quality.
+
+| Parameter | Value |
+|-----------|-------|
+| Population | 20 |
+| Generations | 30 |
+| Selection | Tournament (k=3) |
+| Crossover | Uniform (p=0.80) |
+| Mutation | Gaussian σ=0.05 (p=0.15/gene) |
+| Elitism | Top 2 preserved |
+| Fitness (with GT) | F1 score on downsampled image |
+| Fitness (no GT) | Bimodality Coefficient |
+
+**Best for:** Automatic parameter tuning, no gradient needed.
+
+---
+
+### 4 — Ensemble (`'ensemble'` mode)
+
+Runs all three methods and applies a **majority vote**:
+```
+roadMask = (fuzzy_mask + nn_mask + ga_mask) ≥ 2
+```
+Reduces individual method errors through diversity.
 
 ---
 
