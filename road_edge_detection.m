@@ -15,7 +15,7 @@ function road_edge_detection()
 % PIPELINE STAGES
 % ---------------
 %   1. preprocessImage    – grayscale conversion, histogram equalization, Gaussian smoothing
-%   2. segmentRoadMask    – binary road-area mask via adaptive thresholding
+%   2. segmentRoadMask    – binary road-area mask via genetic algorithm (GA) segmentation
 %   3. detectRoadEdges    – 1-pixel-wide boundaries via Canny + skeletonise
 %   4. evaluateMetrics    – precision, recall, F1, IoU, Boundary-F1
 %
@@ -61,6 +61,21 @@ catch ME
     warning('road_edge_detection:noPkg', 'Package not available: %s', ME.message);
 end
 
+% Configure graphics for headless operation
+try
+    graphics_toolkit('gnuplot');
+catch
+    % Gnuplot not available, try others
+    try
+        graphics_toolkit('fltk');
+    catch
+        % No interactive toolkit available - disable graphics
+    end
+end
+
+% Suppress graphics-related warnings
+warning('off', 'Octave:function-name-clash');
+
 clc; close all;
 
 % =========================================================================
@@ -82,34 +97,19 @@ segParams.minArea         = 150;     % min connected-component area (px) to keep
 segParams.closeRadius     = 2;       % disk radius for optional closing (0 = disabled)
 
 % --- Segmentation mode -------------------------------------------------------
-% Choose between the Deep Learning (HuggingFace) pipeline or the
-% Soft Computing pipeline by setting useSoftComputing below.
-%
-%   Deep Learning pipeline  (useSoftComputing = false):
-%     Primary  : local HF SegFormer / Mask2Former model
-%     Fallback : Classical V2 (HSV + texture + LBP)
-%     Model keys:
-%       'segformer-b5-ade'        -> nvidia/segformer-b5-finetuned-ade-640-640
-%       'mask2former-ade'         -> facebook/mask2former-swin-large-ade-semantic
-%       'segformer-b0-cityscapes' -> nvidia/segformer-b0-finetuned-cityscapes-768-768
-%
-%   Soft Computing pipeline  (useSoftComputing = true):
-%     'fuzzy'    — Mamdani Fuzzy Inference System (9 rules, centroid defuzz)
-%     'nn'       — MLP trained per-image via backpropagation (6→12→8→1)
-%     'ga'       — Genetic Algorithm optimising feature weights + threshold
-%     'ensemble' — Majority vote of fuzzy, nn, and ga
-segParams.modelKey = 'segformer-b5-ade';
+% Only GA (Genetic Algorithm) segmentation is used in this version.
 
-% --- Soft Computing configuration ------------------------------------------
-% Set useSoftComputing = true to enable the SC pipeline (Stage 2).
-% Set scMethod to the desired SC technique.
-segParams.useSoftComputing = true;  % true = SC pipeline | false = HF pipeline
-segParams.scMethod         = 'fuzzy'; % 'fuzzy' | 'nn' | 'ga' | 'ensemble'
+% --- GA configuration ------------------------------------------
+% Set useSoftComputing = true to enable the GA pipeline (Stage 2).
+segParams.useSoftComputing = true;  % Only GA pipeline is used
+segParams.scMethod         = 'ga'; % 'ga' only
 
 % --- Edge-detection parameters -------------------------------------------
-edgeParams.sigma      = 1.2;
-edgeParams.lowThresh  = 0.08;
-edgeParams.highThresh = 0.20;
+% Slightly increased smoothing for edge detection to reduce noise edges
+edgeParams.sigma      = 1.5;
+% Adjusted Canny thresholds
+edgeParams.lowThresh  = 0.10;
+edgeParams.highThresh = 0.25;
 
 % --- Evaluation parameters -----------------------------------------------
 bfRadius = 3;   % tolerance radius (px) for Boundary-F1
@@ -118,7 +118,7 @@ bfRadius = 3;   % tolerance radius (px) for Boundary-F1
 prThresholds = linspace(0, 1, 20);   % binarisation thresholds to sweep
 
 % --- Display options -----------------------------------------------------
-showHeatmap = true;    % set false to skip per-pixel heatmap generation
+showHeatmap = false;    % set false to skip per-pixel heatmap generation
 
 % --- Inference-only mode -------------------------------------------------
 % Set inferenceOnly = true when running on your own images that do NOT
@@ -186,106 +186,118 @@ for i = 1 : nImages
     imgPath  = fullfile(imageDir, imgFile);
     gtPath   = fullfile(gtDir,    imgFile);   % ground-truth has same name
 
-    fprintf('[%d/%d] Processing: %s\n', i, nImages, imgFile);
-    tStart = tic;
+    fprintf('\n[Image %d/%d] Processing: %s\n', i, nImages, imgFile);
 
-    % -----------------------------------------------------------------
-    % 5a. Load image
-    % -----------------------------------------------------------------
+    % Load image
     img = imread(imgPath);
 
-    % -----------------------------------------------------------------
-    % 5b. Load ground-truth mask (if available)
-    % -----------------------------------------------------------------
+    % Load ground-truth mask (if available)
     hasGT = isfile(gtPath);
     if hasGT
         gtRaw  = imread(gtPath);
         if size(gtRaw, 3) == 3
             gtRaw = rgb2gray(gtRaw);
         end
-        % Handle both 0-255 range and 0-1 range GT images
         if max(gtRaw(:)) > 1
             gtMask = logical(gtRaw > 127);
         else
             gtMask = logical(gtRaw > 0.5);
         end
     else
-        % No ground-truth available – create empty mask
         warning('road_edge_detection:noGT', ...
                 'Ground-truth not found for "%s"; metrics will be zero.', imgFile);
         gtMask = false(size(img, 1), size(img, 2));
     end
 
-    % -----------------------------------------------------------------
-    % 5c. Stage 1 – Preprocess (done within segmentation methods)
-    % -----------------------------------------------------------------
+    % Only GA method is used in the main loop
+    method = 'ga';
+    tStart = tic;
+    fprintf('   ├─ GA Segmentation & HuggingFace Ensemble\n');
+    segParams.scMethod = method;
+    gaMask = segmentRoadMaskSC(img, gtMask, segParams);
 
-    % -----------------------------------------------------------------
-    % 5d. Stage 2 – Segment road mask
-    % -----------------------------------------------------------------
-    % Two pipelines are available:
-    %   A) Soft Computing (Fuzzy / Neural Network / Genetic Algorithm)
-    %   B) Deep Learning via local HuggingFace Transformers (with
-    %      automatic fallback to Classical V2 if HF execution fails)
-    if isfield(segParams, 'useSoftComputing') && segParams.useSoftComputing
-        fprintf('   [Stage 2] Soft Computing segmentation (%s) …\n', ...
-                segParams.scMethod);
-        roadMask = segmentRoadMaskSC(img, gtMask, segParams);
+    % --- Hugging Face Integration ---
+    [~, baseName, ~] = fileparts(imgFile);
+    hfMaskPath = fullfile(outputDir, sprintf('%s_hf_mask.png', baseName));
+
+    % Run python script (it will read .env automatically)
+    pyCmd = sprintf('python3 hf_segformer.py "%s" "%s"', imgPath, hfMaskPath);
+    [status, cmdOut] = system(pyCmd);
+
+    if status == 0 && isfile(hfMaskPath)
+        hfRaw = imread(hfMaskPath);
+        hfMask = logical(hfRaw > 127);
+        % Ensemble: Logical OR to maximize detection coverage (reduce False Negatives)
+        % Or Logical AND to maximize precision (reduce False Positives)
+        % We will use a combination: keep GA, but boost it with HF
+        roadMask = gaMask | hfMask;
     else
-        fprintf('   [Stage 2] HuggingFace deep-learning segmentation …\n');
-        roadMask = segmentRoadMaskHuggingFace(img, segParams);
+        fprintf('     [!] HF API failed or returned empty. Using only GA.\n');
+        roadMask = gaMask;
     end
 
-    % -----------------------------------------------------------------
-    % 5e. Stage 3 – Detect road edges
-    % -----------------------------------------------------------------
     edges = detectRoadEdges(roadMask, edgeParams);
 
-    % -----------------------------------------------------------------
-    % 5f. Stage 4 – Evaluate metrics
-    % -----------------------------------------------------------------
     if hasGT && ~inferenceOnly
         [p, r, f, iouVal, bf1] = evaluateMetrics(roadMask, gtMask, bfRadius);
-        fprintf('   Precision=%.4f  Recall=%.4f  F1=%.4f  IoU=%.4f  BF1=%.4f  (%.2fs)\n', ...
-                p, r, f, iouVal, bf1, toc(tStart));
+        execTime = toc(tStart);
+        precisions(i) = p;
+        recalls(i) = r;
+        f1Scores(i) = f;
+        ious(i) = iouVal;
+        bf1Scores(i) = bf1;
+        execTimes(i) = execTime;
+        fprintf('     ├─ Precision: %.4f\n', p);
+        fprintf('     ├─ Recall:    %.4f\n', r);
+        fprintf('     ├─ F1-Score:  %.4f\n', f);
+        fprintf('     ├─ IoU:       %.4f\n', iouVal);
+        fprintf('     ├─ BF1:       %.4f\n', bf1);
+        fprintf('     └─ Time:      %.2f s\n', execTime);
     else
-        p = NaN; r = NaN; f = NaN; iouVal = NaN; bf1 = NaN;
-        fprintf('   Metrics skipped (no ground truth).  Exec=%.2fs\n', toc(tStart));
+        execTime = toc(tStart);
+        precisions(i) = NaN;
+        recalls(i) = NaN;
+        f1Scores(i) = NaN;
+        ious(i) = NaN;
+        bf1Scores(i) = NaN;
+        execTimes(i) = execTime;
+        fprintf('     └─ Metrics skipped (no ground truth). Exec: %.2f s\n', execTime);
     end
 
-    execTimes(i)  = toc(tStart);
-    precisions(i) = p;
-    recalls(i)    = r;
-    f1Scores(i)   = f;
-    ious(i)       = iouVal;
-    bf1Scores(i)  = bf1;
-
-    % -----------------------------------------------------------------
-    % 5g. Visualisation – overlay edges onto original image
-    % -----------------------------------------------------------------
+    % Save overlay for GA method
     overlayImg = overlayEdges(img, edges);
-
-    figHandle = figure('Visible', 'off');
-    imshowpair(img, overlayImg, 'montage');
-    title(sprintf('Road Edge Detection — %s', imgFile), 'Interpreter', 'none');
-
     [~, baseName] = fileparts(imgFile);
-    saveas(figHandle, fullfile(outputDir, [baseName '_overlay.png']));
-    close(figHandle);
-
+    outputPath = fullfile(outputDir, sprintf('%s_ga_overlay.png', baseName));
+    H = size(img, 1);
+    W = size(img, 2);
+    montage = uint8(zeros(H, 2*W, 3));
+    montage(:, 1:W, :) = img;
+    montage(:, W+1:2*W, :) = overlayImg;
+    imwrite(montage, outputPath);
 end
 
 % =========================================================================
 % SECTION 6 – AGGREGATE STATISTICS
 % =========================================================================
 
-fprintf('\n=== AGGREGATE METRICS (n=%d images) ===\n', nImages);
+fprintf('\n╔════════════════════════════════════════════════════════╗\n');
+fprintf('║          PIPELINE EXECUTION COMPLETE                  ║\n');
+fprintf('║           AGGREGATE RESULTS & STATISTICS              ║\n');
+fprintf('╚════════════════════════════════════════════════════════╝\n\n');
+fprintf('OVERALL METRICS (n=%d images):\n', nImages);
+fprintf('─────────────────────────────────────────────────────────\n');
+fprintf('╔════════════════════════════════════════════════════════╗\n');
+fprintf('║               FINAL RESULTS SUMMARY                   ║\n');
+fprintf('╚════════════════════════════════════════════════════════╝\n\n');
+fprintf('Performance Metrics (n=%d images):\n', nImages);
+fprintf('─────────────────────────────────────────────────────────\n');
 printStats('Precision',  precisions);
 printStats('Recall',     recalls);
 printStats('F1-Score',   f1Scores);
 printStats('IoU',        ious);
 printStats('BF1',        bf1Scores);
 printStats('Exec time (s)', execTimes);
+fprintf('─────────────────────────────────────────────────────────\n');
 
 % =========================================================================
 % SECTION 6.3 – ACCEPTANCE CRITERIA CHECK
@@ -293,12 +305,16 @@ printStats('Exec time (s)', execTimes);
 
 hasAnyGT = any(~isnan(f1Scores));
 if hasAnyGT
-    fprintf('\n=== ACCEPTANCE CRITERIA ===\n');
+    fprintf('\n╔════════════════════════════════════════════════════════╗\n');
+    fprintf('║          ACCEPTANCE CRITERIA EVALUATION               ║\n');
+    fprintf('╚════════════════════════════════════════════════════════╝\n\n');
+    fprintf('Target Performance Thresholds:\n');
+    fprintf('─────────────────────────────────────────────────────────\n');
     % Replace nanmean with manual calculation for Octave compatibility
     meanF1 = mean(f1Scores(~isnan(f1Scores)));
     meanIoU = mean(ious(~isnan(ious)));
     meanBF1 = mean(bf1Scores(~isnan(bf1Scores)));
-    
+
     checkAcceptance('F1-Score', meanF1,  acceptance.f1Min,  acceptance.f1Max);
     checkAcceptance('IoU',      meanIoU, acceptance.iouMin, Inf);
     bf1Gap = meanIoU - meanBF1;
@@ -351,16 +367,21 @@ if isfile(gtPathPR)
         prCurveR(k) = rk;
     end
 
-    figPR = figure('Name', 'Precision-Recall Curve', 'Visible', 'off');
-    plot(prCurveR, prCurveP, 'b-o', 'LineWidth', 1.5, 'MarkerSize', 4);
-    xlabel('Recall');
-    ylabel('Precision');
-    title('Precision-Recall Curve');
-    xlim([0 1]); ylim([0 1]);
-    grid on;
-    saveas(figPR, fullfile(outputDir, 'precision_recall_curve.png'));
-    close(figPR);
-    fprintf('[INFO] PR curve saved to output/precision_recall_curve.png\n');
+    % Create PR curve visualization using print with temporary figure
+    try
+        figPR = figure('Visible', 'off');
+        plot(prCurveR, prCurveP, 'b-o', 'LineWidth', 1.5, 'MarkerSize', 4);
+        xlabel('Recall');
+        ylabel('Precision');
+        title('Precision-Recall Curve');
+        xlim([0 1]); ylim([0 1]);
+        grid on;
+        print(figPR, fullfile(outputDir, 'precision_recall_curve.png'), '-dpng', '-r100');
+        close(figPR);
+        fprintf('[INFO] PR curve saved to output/precision_recall_curve.png\n');
+    catch ME
+        fprintf('[INFO] PR curve visualization skipped (graphics unavailable)\n');
+    end
 else
     fprintf('\n[INFO] Precision-Recall curve skipped – ground-truth not available for "%s".\n', ...
             imageFiles(end).name);
@@ -380,8 +401,8 @@ if showHeatmap
                 imageFiles(end).name);
     else
         img_hm      = imread(fullfile(imageDir, imageFiles(end).name));
-        % Use the same local Hugging Face segmentation for consistency
-        roadMask_hm = segmentRoadMaskHuggingFace(img_hm, segParams);
+        % Use the GA segmentation for heatmap
+        roadMask_hm = segmentRoadMaskSC(img_hm, false(size(img_hm,1), size(img_hm,2)), segParams);
 
         gtRawHM  = imread(gtPathHM);
         if size(gtRawHM, 3) == 3

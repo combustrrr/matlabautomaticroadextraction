@@ -90,12 +90,12 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
     % ------------------------------------------------------------------ %
     if nargin < 2, gtMask = []; end
     if nargin < 3 || isempty(params), params = struct(); end
-    if ~isfield(params, 'popSize'),    params.popSize    = 20;   end
-    if ~isfield(params, 'nGens'),      params.nGens      = 30;   end
-    if ~isfield(params, 'pCross'),     params.pCross     = 0.80; end
-    if ~isfield(params, 'pMut'),       params.pMut       = 0.15; end
-    if ~isfield(params, 'mutSigma'),   params.mutSigma   = 0.05; end
-    if ~isfield(params, 'eliteK'),     params.eliteK     = 2;    end
+    if ~isfield(params, 'popSize'),    params.popSize    = 40;   end
+    if ~isfield(params, 'nGens'),      params.nGens      = 50;   end
+    if ~isfield(params, 'pCross'),     params.pCross     = 0.85; end
+    if ~isfield(params, 'pMut'),       params.pMut       = 0.20; end
+    if ~isfield(params, 'mutSigma'),   params.mutSigma   = 0.10; end
+    if ~isfield(params, 'eliteK'),     params.eliteK     = 4;    end
     if ~isfield(params, 'minArea'),    params.minArea    = 150;  end
     if ~isfield(params, 'closeRadius'),params.closeRadius = 2;   end
 
