@@ -65,16 +65,16 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     % bfRadius to create a tolerance band.  A predicted boundary pixel is
     % considered a true positive if it falls within the tolerance band of
     % the ground-truth boundary, and vice-versa.
-    
+
     % Use multiple radii for more robust boundary evaluation
     radiiToTest = [bfRadius, bfRadius + 1, bfRadius + 2];
     bf1Scores = zeros(size(radiiToTest));
-    
+
     for rIdx = 1:length(radiiToTest)
         r = radiiToTest(rIdx);
         bf1Scores(rIdx) = computeBoundaryF1(predMask, gtMask, r);
     end
-    
+
     % Use the average BF1 across radii for smoother evaluation
     bf1 = mean(bf1Scores);
 end

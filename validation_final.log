@@ -1,0 +1,1197 @@
+octave: X11 DISPLAY environment variable not set
+octave: disabling GUI features
+[INFO] Found 10 image(s) to process.
+
+
+[Image 1/10] Processing: satImage_001.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.4726
+   [GA] Gen  5/50  best fitness=0.5166
+   [GA] Gen 10/50  best fitness=0.5269
+   [GA] Gen 15/50  best fitness=0.5360
+   [GA] Gen 20/50  best fitness=0.5360
+   [GA] Early stopping at generation 20 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.5360
+   [GA] Optimal weights: sat=0.100 tex=0.275 int=0.440 uni=0.332 lbp=1.000 grad=0.100  thr=0.388
+   [GA] Segmentation complete: 42439 road pixels (26.5%)
+[2026-04-20 17:32:20,818] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_001.png → /workspaces/matlabautomaticroadextraction/output/satImage_001_hf_mask.png
+[2026-04-20 17:32:20,826] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:32:20,826] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:32:20,826] INFO: HF API call attempt 1/3...
+[2026-04-20 17:32:20,861] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:20,896] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7bc65a90e7d0>
+[2026-04-20 17:32:20,896] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7bc65f7913c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:32:20,904] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7bc65a90e7a0>
+[2026-04-20 17:32:20,905] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:20,905] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:20,905] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:20,905] DEBUG: send_request_body.complete
+[2026-04-20 17:32:20,905] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,142] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:21 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66325-1ddb584002724aff3afa7262;679597ce-9851-4c66-99c8-e09b18a19b3c'), (b'RateLimit', b'"api";r=991;t=57'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 5ecd55f028d3424418cf823c48f98656.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'Ih7qIcc2TOCfm-zLeEwq3R8kO6r3M9gqaNMLGqOdFYRr3IQxUOMu6Q==')])
+[2026-04-20 17:32:21,145] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:32:21,146] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,147] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:21,147] DEBUG: response_closed.started
+[2026-04-20 17:32:21,147] DEBUG: response_closed.complete
+[2026-04-20 17:32:21,152] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,152] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:21,153] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,153] DEBUG: send_request_body.complete
+[2026-04-20 17:32:21,154] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,397] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:21 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-fP1q5IhjCqxhXN5Sk5HwsIkJ0jQ"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66325-5207135e6ffb71a460262cfb;4508e3d7-e2af-4581-85e9-de10cc28d03b'), (b'RateLimit', b'"api";r=990;t=57'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 5ecd55f028d3424418cf823c48f98656.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'EGQvrMx38MWK6gtSDgHQV9NXIHwBGmL7u9lhaWRolpFUGQxFIfnlzQ==')])
+[2026-04-20 17:32:21,398] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:21,398] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:21,398] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:21,398] DEBUG: response_closed.started
+[2026-04-20 17:32:21,400] DEBUG: response_closed.complete
+[2026-04-20 17:32:21,493] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:21,517] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7bc65a9607f0>
+[2026-04-20 17:32:21,518] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7bc65f7913c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:32:21,525] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7bc65a960a90>
+[2026-04-20 17:32:21,525] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:21,526] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:21,527] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:21,535] DEBUG: send_request_body.complete
+[2026-04-20 17:32:21,536] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:26,661] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'23547'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:26 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e66325-7c5d87f77ee590033e46a86c;b77a7c34-2959-492c-a77f-fcb5f35742a6'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'9a80a9c6-db40-4fb8-b85f-80037a1671a3'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 f5f8057faba50299bc905b2f88bbd5a4.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'QiTmIE7My2vd7SEf2553IpCpVSRDkRAiqi36c_0dCiSQoUSFm3QuKA==')])
+[2026-04-20 17:32:26,662] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:26,663] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:26,674] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:26,674] DEBUG: response_closed.started
+[2026-04-20 17:32:26,674] DEBUG: response_closed.complete
+[2026-04-20 17:32:26,674] DEBUG: close.started
+[2026-04-20 17:32:26,675] DEBUG: close.complete
+[2026-04-20 17:32:26,723] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,724] DEBUG: STREAM b'IDAT' 41 5660
+[2026-04-20 17:32:26,726] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,727] DEBUG: STREAM b'IDAT' 41 3487
+[2026-04-20 17:32:26,729] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,729] DEBUG: STREAM b'IDAT' 41 1886
+[2026-04-20 17:32:26,731] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,731] DEBUG: STREAM b'IDAT' 41 1719
+[2026-04-20 17:32:26,733] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,733] DEBUG: STREAM b'IDAT' 41 254
+[2026-04-20 17:32:26,734] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,734] DEBUG: STREAM b'IDAT' 41 219
+[2026-04-20 17:32:26,735] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,735] DEBUG: STREAM b'IDAT' 41 265
+[2026-04-20 17:32:26,736] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,736] DEBUG: STREAM b'IDAT' 41 264
+[2026-04-20 17:32:26,737] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:26,737] DEBUG: STREAM b'IDAT' 41 3130
+[2026-04-20 17:32:26,738] INFO: HF API succeeded. Result contains 9 segments.
+[2026-04-20 17:32:26,738] INFO: Analyzing 9 segmentation results...
+[2026-04-20 17:32:26,738] DEBUG:   Segment 0: label=building
+[2026-04-20 17:32:26,738] DEBUG:   Segment 1: label=tree
+[2026-04-20 17:32:26,739] DEBUG:   Segment 2: label=road
+[2026-04-20 17:32:26,741] INFO:   ✓ Matched road-like label: 'road' (12341 pixels)
+[2026-04-20 17:32:26,742] DEBUG:   Segment 3: label=grass
+[2026-04-20 17:32:26,742] DEBUG:   Segment 4: label=earth
+[2026-04-20 17:32:26,742] INFO:   ✓ Matched road-like label: 'earth' (53 pixels)
+[2026-04-20 17:32:26,745] DEBUG:   Segment 5: label=car
+[2026-04-20 17:32:26,745] DEBUG:   Segment 6: label=fence
+[2026-04-20 17:32:26,745] DEBUG:   Segment 7: label=base
+[2026-04-20 17:32:26,745] DEBUG:   Segment 8: label=box
+[2026-04-20 17:32:26,746] INFO: Combined road mask: 12394 pixels identified as road
+[2026-04-20 17:32:26,752] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_001_hf_mask.png
+[2026-04-20 17:32:26,753] DEBUG: close.started
+[2026-04-20 17:32:26,754] DEBUG: close.complete
+     ├─ Precision: 0.8858
+     ├─ Recall:    0.4336
+     ├─ F1-Score:  0.5822
+     ├─ IoU:       0.4106
+     ├─ BF1:       0.3732
+     └─ Time:      16.94 s
+
+[Image 2/10] Processing: satImage_002.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.6335
+   [GA] Gen  5/50  best fitness=0.6605
+   [GA] Gen 10/50  best fitness=0.6640
+   [GA] Gen 15/50  best fitness=0.6689
+   [GA] Gen 20/50  best fitness=0.6689
+   [GA] Early stopping at generation 20 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.6689
+   [GA] Optimal weights: sat=0.520 tex=0.258 int=0.769 uni=0.726 lbp=0.100 grad=0.189  thr=0.600
+   [GA] Segmentation complete: 47446 road pixels (29.7%)
+[2026-04-20 17:32:37,564] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_002.png → /workspaces/matlabautomaticroadextraction/output/satImage_002_hf_mask.png
+[2026-04-20 17:32:37,566] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:32:37,567] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:32:37,567] INFO: HF API call attempt 1/3...
+[2026-04-20 17:32:37,626] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:37,634] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d813de1a7d0>
+[2026-04-20 17:32:37,635] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7d81456b53c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:32:37,649] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d813de1a7a0>
+[2026-04-20 17:32:37,651] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,652] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:37,652] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,652] DEBUG: send_request_body.complete
+[2026-04-20 17:32:37,652] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,897] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:37 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66335-70e4f17e100286973e3fab56;5051e85e-9915-4376-94a9-990c698c7d46'), (b'RateLimit', b'"api";r=989;t=41'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 0e64ecf162e6c81dc537e18db119bd0c.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'w8bqaDhqKbKIzkaOyo6meuuChB2uDdXPapSLyVVvQWl0tCocE_m50w==')])
+[2026-04-20 17:32:37,898] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:32:37,898] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,898] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:37,899] DEBUG: response_closed.started
+[2026-04-20 17:32:37,899] DEBUG: response_closed.complete
+[2026-04-20 17:32:37,899] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,900] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:37,900] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:37,900] DEBUG: send_request_body.complete
+[2026-04-20 17:32:37,900] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:38,147] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:38 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-fP1q5IhjCqxhXN5Sk5HwsIkJ0jQ"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66336-2c938dd515762fd508a7ba3c;5f6acfd3-204a-4d0f-9e06-526942f6e857'), (b'RateLimit', b'"api";r=988;t=40'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 0e64ecf162e6c81dc537e18db119bd0c.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'B-RGvXMvAmFHfir8PVUr176k3pTfmet7TjpqTISEtBE2IFwj1PPheQ==')])
+[2026-04-20 17:32:38,148] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:38,148] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:38,149] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:38,149] DEBUG: response_closed.started
+[2026-04-20 17:32:38,149] DEBUG: response_closed.complete
+[2026-04-20 17:32:38,158] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:38,164] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d813de6c7f0>
+[2026-04-20 17:32:38,164] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7d81456b53c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:32:38,172] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d813de6ca90>
+[2026-04-20 17:32:38,173] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:38,173] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:38,173] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:38,181] DEBUG: send_request_body.complete
+[2026-04-20 17:32:38,181] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:40,172] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'15276'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:40 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e66336-6febb47c42a63fe228a916bb;7a25d928-c53b-4845-9731-60c5941030e5'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'977b532b-4cdb-43b1-a058-4829ae9f0be1'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 4ebba0c5401e3e42b9618d74bf6dd704.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'tMf96jZ8m2NtHoO09pj4H77fvygmrniSfkofks5TUnJ4ki6eVT9iPg==')])
+[2026-04-20 17:32:40,173] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:40,173] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:40,177] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:40,178] DEBUG: response_closed.started
+[2026-04-20 17:32:40,179] DEBUG: response_closed.complete
+[2026-04-20 17:32:40,188] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,188] DEBUG: STREAM b'IDAT' 41 233
+[2026-04-20 17:32:40,190] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,190] DEBUG: STREAM b'IDAT' 41 3883
+[2026-04-20 17:32:40,191] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,191] DEBUG: STREAM b'IDAT' 41 277
+[2026-04-20 17:32:40,192] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,192] DEBUG: STREAM b'IDAT' 41 2832
+[2026-04-20 17:32:40,193] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,193] DEBUG: STREAM b'IDAT' 41 424
+[2026-04-20 17:32:40,194] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,194] DEBUG: STREAM b'IDAT' 41 399
+[2026-04-20 17:32:40,195] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,195] DEBUG: STREAM b'IDAT' 41 329
+[2026-04-20 17:32:40,195] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:40,196] DEBUG: STREAM b'IDAT' 41 2385
+[2026-04-20 17:32:40,196] INFO: HF API succeeded. Result contains 8 segments.
+[2026-04-20 17:32:40,196] INFO: Analyzing 8 segmentation results...
+[2026-04-20 17:32:40,197] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:32:40,197] DEBUG:   Segment 1: label=building
+[2026-04-20 17:32:40,197] DEBUG:   Segment 2: label=floor
+[2026-04-20 17:32:40,197] DEBUG:   Segment 3: label=tree
+[2026-04-20 17:32:40,197] DEBUG:   Segment 4: label=ceiling
+[2026-04-20 17:32:40,197] DEBUG:   Segment 5: label=road
+[2026-04-20 17:32:40,197] INFO:   ✓ Matched road-like label: 'road' (435 pixels)
+[2026-04-20 17:32:40,197] DEBUG:   Segment 6: label=grass
+[2026-04-20 17:32:40,197] DEBUG:   Segment 7: label=column
+[2026-04-20 17:32:40,198] INFO: Combined road mask: 435 pixels identified as road
+[2026-04-20 17:32:40,200] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_002_hf_mask.png
+[2026-04-20 17:32:40,200] DEBUG: close.started
+[2026-04-20 17:32:40,200] DEBUG: close.complete
+[2026-04-20 17:32:40,200] DEBUG: close.started
+[2026-04-20 17:32:40,200] DEBUG: close.complete
+     ├─ Precision: 0.7734
+     ├─ Recall:    0.0140
+     ├─ F1-Score:  0.0275
+     ├─ IoU:       0.0140
+     ├─ BF1:       0.0298
+     └─ Time:      13.32 s
+
+[Image 3/10] Processing: satImage_003.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.6772
+   [GA] Gen  5/50  best fitness=0.6878
+   [GA] Gen 10/50  best fitness=0.7164
+   [GA] Gen 15/50  best fitness=0.7386
+   [GA] Gen 20/50  best fitness=0.7387
+   [GA] Early stopping at generation 20 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.7387
+   [GA] Optimal weights: sat=0.100 tex=0.199 int=0.777 uni=0.100 lbp=0.851 grad=0.746  thr=0.363
+   [GA] Segmentation complete: 28548 road pixels (17.8%)
+[2026-04-20 17:32:49,653] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_003.png → /workspaces/matlabautomaticroadextraction/output/satImage_003_hf_mask.png
+[2026-04-20 17:32:49,654] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:32:49,654] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:32:49,654] INFO: HF API call attempt 1/3...
+[2026-04-20 17:32:49,698] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:49,707] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70eb847f27d0>
+[2026-04-20 17:32:49,708] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x70eb8bec53c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:32:49,716] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70eb847f27a0>
+[2026-04-20 17:32:49,717] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,717] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:49,718] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,718] DEBUG: send_request_body.complete
+[2026-04-20 17:32:49,719] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,973] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:49 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66341-6c64746d39a4f2a64b30bcd9;b716f852-5c2c-42fc-8417-10127feb283d'), (b'RateLimit', b'"api";r=987;t=29'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 ebc391832d93e4ad6a92437d7b9c8006.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'Owja9z8-REJ4PreyLGxPXoHtnW7ZXKngGg9xfkIIafcUz7OROcrv_A==')])
+[2026-04-20 17:32:49,974] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:32:49,974] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,975] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:49,975] DEBUG: response_closed.started
+[2026-04-20 17:32:49,976] DEBUG: response_closed.complete
+[2026-04-20 17:32:49,977] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,977] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:49,977] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:49,978] DEBUG: send_request_body.complete
+[2026-04-20 17:32:49,978] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:32:50,219] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:50 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-H1ESWusZ9GAS7n3jSbRhoP7cNTg"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66342-4f96c3c5091e0dc44bf89f38;ed467f3a-c487-45e4-bde8-d37b7e958f03'), (b'RateLimit', b'"api";r=986;t=28'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 ebc391832d93e4ad6a92437d7b9c8006.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'HXiXM7zu5MyFByvLWD0UFxU3Tyyioz_zJVa3e7DsOcrnEsiAEGcjyQ==')])
+[2026-04-20 17:32:50,220] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:50,220] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:32:50,220] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:50,220] DEBUG: response_closed.started
+[2026-04-20 17:32:50,220] DEBUG: response_closed.complete
+[2026-04-20 17:32:50,238] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:32:50,256] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70eb846487f0>
+[2026-04-20 17:32:50,256] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x70eb8bec53c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:32:50,263] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70eb84648a90>
+[2026-04-20 17:32:50,263] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:50,264] DEBUG: send_request_headers.complete
+[2026-04-20 17:32:50,264] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:50,271] DEBUG: send_request_body.complete
+[2026-04-20 17:32:50,272] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:32:51,928] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'28669'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:32:51 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e66342-5bdee9a45a90954c6a48ed06;3d72a7c9-beef-4046-adb1-96b22a988d70'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'a2d3ee4f-ed87-4c40-ae0a-234c7d9706a6'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 e3fa108e9b3fe9d22878ae63261b1a56.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'cUZ93DVHbOpz9sZJ5pCLae_phIGdy4-djk9B4VctnIWuCOyPMAjPNQ==')])
+[2026-04-20 17:32:51,930] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:32:51,930] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:32:51,948] DEBUG: receive_response_body.complete
+[2026-04-20 17:32:51,950] DEBUG: response_closed.started
+[2026-04-20 17:32:51,953] DEBUG: response_closed.complete
+[2026-04-20 17:32:51,964] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,964] DEBUG: STREAM b'IDAT' 41 1109
+[2026-04-20 17:32:51,967] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,967] DEBUG: STREAM b'IDAT' 41 4258
+[2026-04-20 17:32:51,970] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,970] DEBUG: STREAM b'IDAT' 41 2104
+[2026-04-20 17:32:51,972] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,973] DEBUG: STREAM b'IDAT' 41 2856
+[2026-04-20 17:32:51,974] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,974] DEBUG: STREAM b'IDAT' 41 665
+[2026-04-20 17:32:51,975] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,975] DEBUG: STREAM b'IDAT' 41 1972
+[2026-04-20 17:32:51,977] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,977] DEBUG: STREAM b'IDAT' 41 192
+[2026-04-20 17:32:51,978] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,978] DEBUG: STREAM b'IDAT' 41 1967
+[2026-04-20 17:32:51,979] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,980] DEBUG: STREAM b'IDAT' 41 308
+[2026-04-20 17:32:51,981] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,981] DEBUG: STREAM b'IDAT' 41 286
+[2026-04-20 17:32:51,982] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,983] DEBUG: STREAM b'IDAT' 41 233
+[2026-04-20 17:32:51,984] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,984] DEBUG: STREAM b'IDAT' 41 496
+[2026-04-20 17:32:51,985] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,986] DEBUG: STREAM b'IDAT' 41 354
+[2026-04-20 17:32:51,987] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,988] DEBUG: STREAM b'IDAT' 41 402
+[2026-04-20 17:32:51,990] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,990] DEBUG: STREAM b'IDAT' 41 1785
+[2026-04-20 17:32:51,991] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,992] DEBUG: STREAM b'IDAT' 41 836
+[2026-04-20 17:32:51,993] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:32:51,993] DEBUG: STREAM b'IDAT' 41 199
+[2026-04-20 17:32:51,994] INFO: HF API succeeded. Result contains 17 segments.
+[2026-04-20 17:32:51,994] INFO: Analyzing 17 segmentation results...
+[2026-04-20 17:32:51,994] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:32:51,994] DEBUG:   Segment 1: label=building
+[2026-04-20 17:32:51,994] DEBUG:   Segment 2: label=floor
+[2026-04-20 17:32:51,994] DEBUG:   Segment 3: label=tree
+[2026-04-20 17:32:51,994] DEBUG:   Segment 4: label=ceiling
+[2026-04-20 17:32:51,995] DEBUG:   Segment 5: label=road
+[2026-04-20 17:32:51,995] INFO:   ✓ Matched road-like label: 'road' (11341 pixels)
+[2026-04-20 17:32:51,995] DEBUG:   Segment 6: label=windowpane
+[2026-04-20 17:32:51,995] DEBUG:   Segment 7: label=grass
+[2026-04-20 17:32:51,995] DEBUG:   Segment 8: label=earth
+[2026-04-20 17:32:51,996] INFO:   ✓ Matched road-like label: 'earth' (150 pixels)
+[2026-04-20 17:32:51,996] DEBUG:   Segment 9: label=chair
+[2026-04-20 17:32:51,996] DEBUG:   Segment 10: label=car
+[2026-04-20 17:32:51,996] DEBUG:   Segment 11: label=fence
+[2026-04-20 17:32:51,996] DEBUG:   Segment 12: label=railing
+[2026-04-20 17:32:51,997] DEBUG:   Segment 13: label=base
+[2026-04-20 17:32:51,997] DEBUG:   Segment 14: label=box
+[2026-04-20 17:32:51,997] DEBUG:   Segment 15: label=column
+[2026-04-20 17:32:51,997] DEBUG:   Segment 16: label=grandstand
+[2026-04-20 17:32:51,998] INFO: Combined road mask: 11491 pixels identified as road
+[2026-04-20 17:32:52,000] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_003_hf_mask.png
+[2026-04-20 17:32:52,001] DEBUG: close.started
+[2026-04-20 17:32:52,002] DEBUG: close.complete
+[2026-04-20 17:32:52,002] DEBUG: close.started
+[2026-04-20 17:32:52,002] DEBUG: close.complete
+     ├─ Precision: 0.8949
+     ├─ Recall:    0.3815
+     ├─ F1-Score:  0.5349
+     ├─ IoU:       0.3651
+     ├─ BF1:       0.3306
+     └─ Time:      11.55 s
+
+[Image 4/10] Processing: satImage_004.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.4768
+   [GA] Gen  5/50  best fitness=0.5132
+   [GA] Gen 10/50  best fitness=0.5445
+   [GA] Gen 15/50  best fitness=0.5679
+   [GA] Gen 20/50  best fitness=0.5803
+   [GA] Early stopping at generation 22 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.5805
+   [GA] Optimal weights: sat=0.100 tex=0.113 int=0.921 uni=0.100 lbp=1.000 grad=0.785  thr=0.366
+   [GA] Segmentation complete: 36167 road pixels (22.6%)
+[2026-04-20 17:33:02,238] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_004.png → /workspaces/matlabautomaticroadextraction/output/satImage_004_hf_mask.png
+[2026-04-20 17:33:02,239] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:33:02,239] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:33:02,240] INFO: HF API call attempt 1/3...
+[2026-04-20 17:33:02,289] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:02,304] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x77ab692f27d0>
+[2026-04-20 17:33:02,305] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x77ab6df793c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:33:02,313] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x77ab692f27a0>
+[2026-04-20 17:33:02,314] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,315] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:02,316] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,317] DEBUG: send_request_body.complete
+[2026-04-20 17:33:02,317] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,555] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:02 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6634e-5ac2f8e350e1a69b6b9c92c1;eb7267fb-d861-4af7-8b25-93781e148d9f'), (b'RateLimit', b'"api";r=985;t=16'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 8bc001e10081acb8beb7dc876ab77ab0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'O9Qqe9RRNF03nmx_IQh116emwNzWtycHFdOHZFox8KLpDluXRe7M9A==')])
+[2026-04-20 17:33:02,557] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:33:02,558] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,558] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:02,559] DEBUG: response_closed.started
+[2026-04-20 17:33:02,560] DEBUG: response_closed.complete
+[2026-04-20 17:33:02,561] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,562] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:02,563] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,564] DEBUG: send_request_body.complete
+[2026-04-20 17:33:02,564] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,823] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:02 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-KL4RqEvcs9y+QpmS0rNJcbL7Tfw"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6634e-05acbbaf2093df9a0eb3a176;17226b7b-d1d4-4589-9b84-a6b635003d85'), (b'RateLimit', b'"api";r=984;t=16'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 8bc001e10081acb8beb7dc876ab77ab0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'7MSBIX8AsBrRiBs2NdmeaqUQ_Iam9w5becuq3SBhYWxHytoeKsG-Ig==')])
+[2026-04-20 17:33:02,825] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:02,826] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:02,826] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:02,826] DEBUG: response_closed.started
+[2026-04-20 17:33:02,827] DEBUG: response_closed.complete
+[2026-04-20 17:33:02,835] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:02,877] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x77ab691487f0>
+[2026-04-20 17:33:02,877] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x77ab6df793c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:33:02,885] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x77ab69148a90>
+[2026-04-20 17:33:02,885] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:02,885] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:02,886] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:02,896] DEBUG: send_request_body.complete
+[2026-04-20 17:33:02,896] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:05,227] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'29894'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:05 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e6634f-5c7a79cd7f43a4954bb71645;7094c6d4-d006-403e-924c-39a7de793839'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'e4ba753c-cbd1-4157-90e5-000269bbd37e'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 5289a02363c71afae3d415905156dc5e.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'KjWANLL0OxGRUvC7IFcmub0P5tO1ikW7eCyMFwP9E657_wDIpz9gRg==')])
+[2026-04-20 17:33:05,228] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:05,228] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:05,241] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:05,242] DEBUG: response_closed.started
+[2026-04-20 17:33:05,243] DEBUG: response_closed.complete
+[2026-04-20 17:33:05,254] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,255] DEBUG: STREAM b'IDAT' 41 2942
+[2026-04-20 17:33:05,256] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,256] DEBUG: STREAM b'IDAT' 41 5067
+[2026-04-20 17:33:05,257] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,257] DEBUG: STREAM b'IDAT' 41 2832
+[2026-04-20 17:33:05,258] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,259] DEBUG: STREAM b'IDAT' 41 3293
+[2026-04-20 17:33:05,259] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,260] DEBUG: STREAM b'IDAT' 41 1788
+[2026-04-20 17:33:05,261] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,261] DEBUG: STREAM b'IDAT' 41 247
+[2026-04-20 17:33:05,262] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,262] DEBUG: STREAM b'IDAT' 41 305
+[2026-04-20 17:33:05,263] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,263] DEBUG: STREAM b'IDAT' 41 218
+[2026-04-20 17:33:05,264] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,264] DEBUG: STREAM b'IDAT' 41 449
+[2026-04-20 17:33:05,265] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,265] DEBUG: STREAM b'IDAT' 41 222
+[2026-04-20 17:33:05,266] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,266] DEBUG: STREAM b'IDAT' 41 2047
+[2026-04-20 17:33:05,267] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,268] DEBUG: STREAM b'IDAT' 41 225
+[2026-04-20 17:33:05,269] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,269] DEBUG: STREAM b'IDAT' 41 783
+[2026-04-20 17:33:05,270] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,270] DEBUG: STREAM b'IDAT' 41 246
+[2026-04-20 17:33:05,271] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:05,272] DEBUG: STREAM b'IDAT' 41 455
+[2026-04-20 17:33:05,273] INFO: HF API succeeded. Result contains 15 segments.
+[2026-04-20 17:33:05,273] INFO: Analyzing 15 segmentation results...
+[2026-04-20 17:33:05,273] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:33:05,273] DEBUG:   Segment 1: label=building
+[2026-04-20 17:33:05,273] DEBUG:   Segment 2: label=floor
+[2026-04-20 17:33:05,273] DEBUG:   Segment 3: label=tree
+[2026-04-20 17:33:05,274] DEBUG:   Segment 4: label=road
+[2026-04-20 17:33:05,274] INFO:   ✓ Matched road-like label: 'road' (7941 pixels)
+[2026-04-20 17:33:05,274] DEBUG:   Segment 5: label=windowpane
+[2026-04-20 17:33:05,275] DEBUG:   Segment 6: label=earth
+[2026-04-20 17:33:05,275] INFO:   ✓ Matched road-like label: 'earth' (181 pixels)
+[2026-04-20 17:33:05,275] DEBUG:   Segment 7: label=chair
+[2026-04-20 17:33:05,275] DEBUG:   Segment 8: label=car
+[2026-04-20 17:33:05,276] DEBUG:   Segment 9: label=fence
+[2026-04-20 17:33:05,276] DEBUG:   Segment 10: label=box
+[2026-04-20 17:33:05,276] DEBUG:   Segment 11: label=column
+[2026-04-20 17:33:05,276] DEBUG:   Segment 12: label=grandstand
+[2026-04-20 17:33:05,276] DEBUG:   Segment 13: label=stairs
+[2026-04-20 17:33:05,277] DEBUG:   Segment 14: label=stairway
+[2026-04-20 17:33:05,277] INFO: Combined road mask: 8122 pixels identified as road
+[2026-04-20 17:33:05,279] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_004_hf_mask.png
+[2026-04-20 17:33:05,280] DEBUG: close.started
+[2026-04-20 17:33:05,280] DEBUG: close.complete
+[2026-04-20 17:33:05,280] DEBUG: close.started
+[2026-04-20 17:33:05,281] DEBUG: close.complete
+     ├─ Precision: 0.8604
+     ├─ Recall:    0.3591
+     ├─ F1-Score:  0.5067
+     ├─ IoU:       0.3393
+     ├─ BF1:       0.3808
+     └─ Time:      13.16 s
+
+[Image 5/10] Processing: satImage_005.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.4334
+   [GA] Gen  5/50  best fitness=0.4642
+   [GA] Gen 10/50  best fitness=0.4715
+   [GA] Gen 15/50  best fitness=0.4720
+   [GA] Gen 20/50  best fitness=0.4739
+   [GA] Gen 25/50  best fitness=0.4739
+   [GA] Early stopping at generation 25 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.4739
+   [GA] Optimal weights: sat=0.940 tex=0.689 int=0.496 uni=1.000 lbp=0.114 grad=0.332  thr=0.470
+   [GA] Segmentation complete: 73905 road pixels (46.2%)
+[2026-04-20 17:33:17,831] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_005.png → /workspaces/matlabautomaticroadextraction/output/satImage_005_hf_mask.png
+[2026-04-20 17:33:17,832] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:33:17,832] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:33:17,832] INFO: HF API call attempt 1/3...
+[2026-04-20 17:33:17,895] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:17,901] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70dd1e5167d0>
+[2026-04-20 17:33:17,902] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x70dd25b9d3c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:33:17,912] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70dd1e5167a0>
+[2026-04-20 17:33:17,913] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:17,913] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:17,914] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:17,914] DEBUG: send_request_body.complete
+[2026-04-20 17:33:17,915] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,158] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:18 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6635e-03ad531b6ca61f42151b1ddc;82df4760-42df-4dd7-894b-3c1faddca4d3'), (b'RateLimit', b'"api";r=999;t=300'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 bb8f47246fd2554ecf0c544aceacf9b0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'L4_e77aLq9o1IimquXlnYtlDCB82b2EdDyPf8Y8YQ937iHS-ezs4rA==')])
+[2026-04-20 17:33:18,159] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:33:18,160] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,160] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:18,160] DEBUG: response_closed.started
+[2026-04-20 17:33:18,160] DEBUG: response_closed.complete
+[2026-04-20 17:33:18,161] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,161] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:18,161] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,162] DEBUG: send_request_body.complete
+[2026-04-20 17:33:18,162] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,405] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:18 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-KL4RqEvcs9y+QpmS0rNJcbL7Tfw"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6635e-523562181fd7c1196a8a8fbd;52d8f5d5-51bf-4848-8fe3-d09e19f86340'), (b'RateLimit', b'"api";r=998;t=300'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 bb8f47246fd2554ecf0c544aceacf9b0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'xbYOXnJfC-hpERmWw_siGxgY-zhCR1C9t4AfYL78ocX_VgEt8Wnw_A==')])
+[2026-04-20 17:33:18,407] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:18,407] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:18,408] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:18,408] DEBUG: response_closed.started
+[2026-04-20 17:33:18,408] DEBUG: response_closed.complete
+[2026-04-20 17:33:18,419] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:18,430] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70dd1e5687f0>
+[2026-04-20 17:33:18,431] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x70dd25b9d3c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:33:18,439] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x70dd1e568a90>
+[2026-04-20 17:33:18,440] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:18,441] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:18,441] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:18,450] DEBUG: send_request_body.complete
+[2026-04-20 17:33:18,450] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:20,649] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'14778'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:20 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e6635e-2794ba941d1727102158ebd5;dd8a542e-1052-43d0-ae7c-dcbf7e8585be'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'00f3f190-badf-4aac-9be4-759a2b4b85a6'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 70fc196525462d12303d29d0ef81c74e.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'n_F5rOPki2BERyiX9PO1mffFbfOH7EV-eYoG13SD1JBAIJ-HTiQ93w==')])
+[2026-04-20 17:33:20,649] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:20,650] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:20,654] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:20,655] DEBUG: response_closed.started
+[2026-04-20 17:33:20,656] DEBUG: response_closed.complete
+[2026-04-20 17:33:20,666] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,667] DEBUG: STREAM b'IDAT' 41 3202
+[2026-04-20 17:33:20,669] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,669] DEBUG: STREAM b'IDAT' 41 2466
+[2026-04-20 17:33:20,671] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,672] DEBUG: STREAM b'IDAT' 41 871
+[2026-04-20 17:33:20,673] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,674] DEBUG: STREAM b'IDAT' 41 1066
+[2026-04-20 17:33:20,675] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,676] DEBUG: STREAM b'IDAT' 41 892
+[2026-04-20 17:33:20,677] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,678] DEBUG: STREAM b'IDAT' 41 792
+[2026-04-20 17:33:20,680] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,681] DEBUG: STREAM b'IDAT' 41 224
+[2026-04-20 17:33:20,682] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,683] DEBUG: STREAM b'IDAT' 41 434
+[2026-04-20 17:33:20,684] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:20,686] DEBUG: STREAM b'IDAT' 41 352
+[2026-04-20 17:33:20,687] INFO: HF API succeeded. Result contains 9 segments.
+[2026-04-20 17:33:20,688] INFO: Analyzing 9 segmentation results...
+[2026-04-20 17:33:20,688] DEBUG:   Segment 0: label=building
+[2026-04-20 17:33:20,689] DEBUG:   Segment 1: label=tree
+[2026-04-20 17:33:20,690] DEBUG:   Segment 2: label=road
+[2026-04-20 17:33:20,690] INFO:   ✓ Matched road-like label: 'road' (2502 pixels)
+[2026-04-20 17:33:20,691] DEBUG:   Segment 3: label=grass
+[2026-04-20 17:33:20,691] DEBUG:   Segment 4: label=sidewalk
+[2026-04-20 17:33:20,692] DEBUG:   Segment 5: label=plant
+[2026-04-20 17:33:20,693] DEBUG:   Segment 6: label=car
+[2026-04-20 17:33:20,693] DEBUG:   Segment 7: label=fence
+[2026-04-20 17:33:20,694] DEBUG:   Segment 8: label=poster
+[2026-04-20 17:33:20,694] INFO: Combined road mask: 2502 pixels identified as road
+[2026-04-20 17:33:20,696] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_005_hf_mask.png
+[2026-04-20 17:33:20,697] DEBUG: close.started
+[2026-04-20 17:33:20,697] DEBUG: close.complete
+[2026-04-20 17:33:20,697] DEBUG: close.started
+[2026-04-20 17:33:20,698] DEBUG: close.complete
+     ├─ Precision: 0.9447
+     ├─ Recall:    0.1632
+     ├─ F1-Score:  0.2783
+     ├─ IoU:       0.1616
+     ├─ BF1:       0.2045
+     └─ Time:      15.30 s
+
+[Image 6/10] Processing: satImage_006.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.5497
+   [GA] Gen  5/50  best fitness=0.5995
+   [GA] Gen 10/50  best fitness=0.6062
+   [GA] Gen 15/50  best fitness=0.6086
+   [GA] Gen 20/50  best fitness=0.6110
+   [GA] Gen 25/50  best fitness=0.6126
+   [GA] Early stopping at generation 28 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.6126
+   [GA] Optimal weights: sat=0.369 tex=0.855 int=0.384 uni=0.536 lbp=0.398 grad=0.750  thr=0.311
+   [GA] Segmentation complete: 63278 road pixels (39.5%)
+[2026-04-20 17:33:34,207] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_006.png → /workspaces/matlabautomaticroadextraction/output/satImage_006_hf_mask.png
+[2026-04-20 17:33:34,207] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:33:34,208] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:33:34,208] INFO: HF API call attempt 1/3...
+[2026-04-20 17:33:34,251] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:34,259] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7a754f1f27d0>
+[2026-04-20 17:33:34,260] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7a755694d3c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:33:34,267] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7a754f1f27a0>
+[2026-04-20 17:33:34,268] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,268] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:34,269] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,269] DEBUG: send_request_body.complete
+[2026-04-20 17:33:34,270] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,505] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:34 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6636e-0ed52ae82f6c251361c6b81f;ed37ca7a-782b-49f4-b95c-d06f3c82959f'), (b'RateLimit', b'"api";r=997;t=284'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 3b591a4590df9ad029e18ca3e85772ec.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'9mucyEAQXIH46LmUP-0oxjMnUAbx52L6ZOVvjpD1rP8qJY4iFhdKeg==')])
+[2026-04-20 17:33:34,507] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:33:34,507] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,507] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:34,507] DEBUG: response_closed.started
+[2026-04-20 17:33:34,507] DEBUG: response_closed.complete
+[2026-04-20 17:33:34,508] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,509] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:34,509] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,509] DEBUG: send_request_body.complete
+[2026-04-20 17:33:34,509] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,757] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:34 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-KL4RqEvcs9y+QpmS0rNJcbL7Tfw"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6636e-0d9600542e139d6b11d0fbbe;6d9edffc-11f7-4692-8ad2-840a6a5bfaf1'), (b'RateLimit', b'"api";r=996;t=284'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 3b591a4590df9ad029e18ca3e85772ec.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'QVS8eAFh6dhxqSqERRbAhopAMnajcT0IDRRtUb7ce_07HxzHM4y7YQ==')])
+[2026-04-20 17:33:34,758] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:34,758] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:34,758] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:34,759] DEBUG: response_closed.started
+[2026-04-20 17:33:34,759] DEBUG: response_closed.complete
+[2026-04-20 17:33:34,764] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:34,776] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7a754f0487f0>
+[2026-04-20 17:33:34,777] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7a755694d3c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:33:34,784] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7a754f048a90>
+[2026-04-20 17:33:34,784] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:34,787] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:34,787] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:34,795] DEBUG: send_request_body.complete
+[2026-04-20 17:33:34,795] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:37,328] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'27315'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:37 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e6636e-6da8324a673692c46cebcc32;691badd1-5c09-4705-a23f-1478db57b5cc'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'8bd82a21-e910-4c13-a113-f7380f5637a9'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 4ebba0c5401e3e42b9618d74bf6dd704.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'nY0e5TNOvtxBg7Bd46OkMGQt1pGJPTgRUeQhFtmGaBEmTytnLiH_pw==')])
+[2026-04-20 17:33:37,329] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:37,329] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:37,345] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:37,345] DEBUG: response_closed.started
+[2026-04-20 17:33:37,346] DEBUG: response_closed.complete
+[2026-04-20 17:33:37,355] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,355] DEBUG: STREAM b'IDAT' 41 884
+[2026-04-20 17:33:37,357] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,357] DEBUG: STREAM b'IDAT' 41 6153
+[2026-04-20 17:33:37,358] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,358] DEBUG: STREAM b'IDAT' 41 3766
+[2026-04-20 17:33:37,359] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,360] DEBUG: STREAM b'IDAT' 41 289
+[2026-04-20 17:33:37,360] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,361] DEBUG: STREAM b'IDAT' 41 1726
+[2026-04-20 17:33:37,361] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,362] DEBUG: STREAM b'IDAT' 41 286
+[2026-04-20 17:33:37,362] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,362] DEBUG: STREAM b'IDAT' 41 1212
+[2026-04-20 17:33:37,363] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,364] DEBUG: STREAM b'IDAT' 41 239
+[2026-04-20 17:33:37,366] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,367] DEBUG: STREAM b'IDAT' 41 188
+[2026-04-20 17:33:37,368] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,368] DEBUG: STREAM b'IDAT' 41 284
+[2026-04-20 17:33:37,369] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,369] DEBUG: STREAM b'IDAT' 41 211
+[2026-04-20 17:33:37,370] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,370] DEBUG: STREAM b'IDAT' 41 2710
+[2026-04-20 17:33:37,371] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,371] DEBUG: STREAM b'IDAT' 41 694
+[2026-04-20 17:33:37,372] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,372] DEBUG: STREAM b'IDAT' 41 334
+[2026-04-20 17:33:37,373] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:37,373] DEBUG: STREAM b'IDAT' 41 200
+[2026-04-20 17:33:37,374] INFO: HF API succeeded. Result contains 15 segments.
+[2026-04-20 17:33:37,374] INFO: Analyzing 15 segmentation results...
+[2026-04-20 17:33:37,374] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:33:37,374] DEBUG:   Segment 1: label=building
+[2026-04-20 17:33:37,374] DEBUG:   Segment 2: label=tree
+[2026-04-20 17:33:37,374] DEBUG:   Segment 3: label=ceiling
+[2026-04-20 17:33:37,374] DEBUG:   Segment 4: label=road
+[2026-04-20 17:33:37,375] INFO:   ✓ Matched road-like label: 'road' (10024 pixels)
+[2026-04-20 17:33:37,375] DEBUG:   Segment 5: label=windowpane
+[2026-04-20 17:33:37,375] DEBUG:   Segment 6: label=grass
+[2026-04-20 17:33:37,375] DEBUG:   Segment 7: label=earth
+[2026-04-20 17:33:37,376] INFO:   ✓ Matched road-like label: 'earth' (40 pixels)
+[2026-04-20 17:33:37,376] DEBUG:   Segment 8: label=plant
+[2026-04-20 17:33:37,376] DEBUG:   Segment 9: label=car
+[2026-04-20 17:33:37,376] DEBUG:   Segment 10: label=base
+[2026-04-20 17:33:37,376] DEBUG:   Segment 11: label=box
+[2026-04-20 17:33:37,376] DEBUG:   Segment 12: label=column
+[2026-04-20 17:33:37,376] DEBUG:   Segment 13: label=signboard
+[2026-04-20 17:33:37,377] DEBUG:   Segment 14: label=stairs
+[2026-04-20 17:33:37,377] INFO: Combined road mask: 10064 pixels identified as road
+[2026-04-20 17:33:37,379] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_006_hf_mask.png
+[2026-04-20 17:33:37,380] DEBUG: close.started
+[2026-04-20 17:33:37,380] DEBUG: close.complete
+[2026-04-20 17:33:37,380] DEBUG: close.started
+[2026-04-20 17:33:37,381] DEBUG: close.complete
+     ├─ Precision: 0.9188
+     ├─ Recall:    0.3641
+     ├─ F1-Score:  0.5215
+     ├─ IoU:       0.3527
+     ├─ BF1:       0.3625
+     └─ Time:      16.59 s
+
+[Image 7/10] Processing: satImage_007.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.4754
+   [GA] Gen  5/50  best fitness=0.5311
+   [GA] Gen 10/50  best fitness=0.5380
+   [GA] Gen 15/50  best fitness=0.5380
+   [GA] Gen 20/50  best fitness=0.5380
+   [GA] Early stopping at generation 20 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.5380
+   [GA] Optimal weights: sat=0.100 tex=0.743 int=0.100 uni=0.536 lbp=0.702 grad=0.177  thr=0.317
+   [GA] Segmentation complete: 38624 road pixels (24.1%)
+[2026-04-20 17:33:47,124] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_007.png → /workspaces/matlabautomaticroadextraction/output/satImage_007_hf_mask.png
+[2026-04-20 17:33:47,125] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:33:47,125] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:33:47,126] INFO: HF API call attempt 1/3...
+[2026-04-20 17:33:47,177] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:47,183] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7f07152f27d0>
+[2026-04-20 17:33:47,183] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7f0719f793c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:33:47,190] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7f07152f27a0>
+[2026-04-20 17:33:47,190] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,191] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:47,191] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,191] DEBUG: send_request_body.complete
+[2026-04-20 17:33:47,191] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,428] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:47 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6637b-616dde6a28eb6a3b19fb885b;78a96dc4-6594-4830-a594-30e2c1fa7963'), (b'RateLimit', b'"api";r=995;t=271'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 994e5614874ac627778a52bc1ae1886a.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'TwO9CfOKTXggJ4wzwsRcJi3DKXGeKSl68M-BBEMQx2Tgz272QdCscA==')])
+[2026-04-20 17:33:47,429] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:33:47,430] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,430] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:47,430] DEBUG: response_closed.started
+[2026-04-20 17:33:47,431] DEBUG: response_closed.complete
+[2026-04-20 17:33:47,432] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,432] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:47,432] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,433] DEBUG: send_request_body.complete
+[2026-04-20 17:33:47,433] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,671] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:47 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-fP1q5IhjCqxhXN5Sk5HwsIkJ0jQ"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6637b-222354ef357e6c9b7a1c9ce1;03fdfe2b-aa38-4236-9a1b-5936caee9728'), (b'RateLimit', b'"api";r=994;t=271'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 994e5614874ac627778a52bc1ae1886a.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'WNT3cJc_nHJSiVSGTLMtKfH0VU1FXogfRk-82DMFgwJgNMR2qGysMA==')])
+[2026-04-20 17:33:47,671] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:47,672] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:33:47,673] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:47,673] DEBUG: response_closed.started
+[2026-04-20 17:33:47,674] DEBUG: response_closed.complete
+[2026-04-20 17:33:47,682] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:33:47,688] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7f07151487f0>
+[2026-04-20 17:33:47,688] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7f0719f793c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:33:47,696] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7f0715148a90>
+[2026-04-20 17:33:47,697] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:47,697] DEBUG: send_request_headers.complete
+[2026-04-20 17:33:47,698] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:47,705] DEBUG: send_request_body.complete
+[2026-04-20 17:33:47,706] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:33:49,716] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'40875'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:33:49 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e6637b-660a986e507934b55cf4a0a3;98befdc0-58b9-4369-a36b-218a3325df9e'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'e1574486-c9a1-4645-b765-aff2b5d44b63'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 e3fa108e9b3fe9d22878ae63261b1a56.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'6MEF8Zs0tb2xO2CX2nX_yIbfVT9mx2p1eZEosIvLDISNVQZYCv7sqg==')])
+[2026-04-20 17:33:49,717] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:33:49,717] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:33:49,750] DEBUG: receive_response_body.complete
+[2026-04-20 17:33:49,751] DEBUG: response_closed.started
+[2026-04-20 17:33:49,751] DEBUG: response_closed.complete
+[2026-04-20 17:33:49,765] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,766] DEBUG: STREAM b'IDAT' 41 1434
+[2026-04-20 17:33:49,768] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,769] DEBUG: STREAM b'IDAT' 41 1860
+[2026-04-20 17:33:49,770] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,771] DEBUG: STREAM b'IDAT' 41 3549
+[2026-04-20 17:33:49,772] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,773] DEBUG: STREAM b'IDAT' 41 2980
+[2026-04-20 17:33:49,774] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,775] DEBUG: STREAM b'IDAT' 41 522
+[2026-04-20 17:33:49,776] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,776] DEBUG: STREAM b'IDAT' 41 441
+[2026-04-20 17:33:49,777] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,778] DEBUG: STREAM b'IDAT' 41 407
+[2026-04-20 17:33:49,779] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,780] DEBUG: STREAM b'IDAT' 41 1658
+[2026-04-20 17:33:49,781] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,781] DEBUG: STREAM b'IDAT' 41 3703
+[2026-04-20 17:33:49,783] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,783] DEBUG: STREAM b'IDAT' 41 1318
+[2026-04-20 17:33:49,784] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,785] DEBUG: STREAM b'IDAT' 41 203
+[2026-04-20 17:33:49,786] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,787] DEBUG: STREAM b'IDAT' 41 394
+[2026-04-20 17:33:49,788] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,789] DEBUG: STREAM b'IDAT' 41 4009
+[2026-04-20 17:33:49,790] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,791] DEBUG: STREAM b'IDAT' 41 2729
+[2026-04-20 17:33:49,792] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,793] DEBUG: STREAM b'IDAT' 41 275
+[2026-04-20 17:33:49,794] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,794] DEBUG: STREAM b'IDAT' 41 362
+[2026-04-20 17:33:49,796] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,796] DEBUG: STREAM b'IDAT' 41 296
+[2026-04-20 17:33:49,798] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,798] DEBUG: STREAM b'IDAT' 41 329
+[2026-04-20 17:33:49,800] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,800] DEBUG: STREAM b'IDAT' 41 806
+[2026-04-20 17:33:49,802] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,802] DEBUG: STREAM b'IDAT' 41 289
+[2026-04-20 17:33:49,803] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,803] DEBUG: STREAM b'IDAT' 41 201
+[2026-04-20 17:33:49,804] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,804] DEBUG: STREAM b'IDAT' 41 250
+[2026-04-20 17:33:49,805] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,805] DEBUG: STREAM b'IDAT' 41 636
+[2026-04-20 17:33:49,806] INFO: HF API succeeded. Result contains 23 segments.
+[2026-04-20 17:33:49,806] INFO: Analyzing 23 segmentation results...
+[2026-04-20 17:33:49,806] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:33:49,806] DEBUG:   Segment 1: label=building
+[2026-04-20 17:33:49,807] DEBUG:   Segment 2: label=floor
+[2026-04-20 17:33:49,807] DEBUG:   Segment 3: label=tree
+[2026-04-20 17:33:49,807] DEBUG:   Segment 4: label=ceiling
+[2026-04-20 17:33:49,807] DEBUG:   Segment 5: label=grass
+[2026-04-20 17:33:49,807] DEBUG:   Segment 6: label=table
+[2026-04-20 17:33:49,807] DEBUG:   Segment 7: label=plant
+[2026-04-20 17:33:49,808] DEBUG:   Segment 8: label=chair
+[2026-04-20 17:33:49,808] DEBUG:   Segment 9: label=car
+[2026-04-20 17:33:49,808] DEBUG:   Segment 10: label=shelf
+[2026-04-20 17:33:49,808] DEBUG:   Segment 11: label=railing
+[2026-04-20 17:33:49,808] DEBUG:   Segment 12: label=base
+[2026-04-20 17:33:49,808] DEBUG:   Segment 13: label=box
+[2026-04-20 17:33:49,808] DEBUG:   Segment 14: label=column
+[2026-04-20 17:33:49,808] DEBUG:   Segment 15: label=signboard
+[2026-04-20 17:33:49,808] DEBUG:   Segment 16: label=grandstand
+[2026-04-20 17:33:49,808] DEBUG:   Segment 17: label=stairs
+[2026-04-20 17:33:49,808] DEBUG:   Segment 18: label=stairway
+[2026-04-20 17:33:49,808] DEBUG:   Segment 19: label=awning
+[2026-04-20 17:33:49,808] DEBUG:   Segment 20: label=bag
+[2026-04-20 17:33:49,808] DEBUG:   Segment 21: label=crt screen
+[2026-04-20 17:33:49,809] DEBUG:   Segment 22: label=monitor
+[2026-04-20 17:33:49,809] WARNING: No road-like labels found in segmentation results
+[2026-04-20 17:33:49,809] DEBUG: Available labels: ['wall', 'building', 'floor', 'tree', 'ceiling', 'grass', 'table', 'plant', 'chair', 'car', 'shelf', 'railing', 'base', 'box', 'column', 'signboard', 'grandstand', 'stairs', 'stairway', 'awning', 'bag', 'crt screen', 'monitor']
+[2026-04-20 17:33:49,809] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:33:49,809] DEBUG: STREAM b'gAMA' 41 4
+[2026-04-20 17:33:49,810] DEBUG: STREAM b'cHRM' 57 32
+[2026-04-20 17:33:49,810] DEBUG: STREAM b'bKGD' 101 6
+[2026-04-20 17:33:49,810] DEBUG: b'bKGD' 101 6 (unknown)
+[2026-04-20 17:33:49,810] DEBUG: STREAM b'tIME' 119 7
+[2026-04-20 17:33:49,810] DEBUG: b'tIME' 119 7 (unknown)
+[2026-04-20 17:33:49,811] DEBUG: STREAM b'vpAg' 138 9
+[2026-04-20 17:33:49,811] DEBUG: b'vpAg' 138 9 (unknown)
+[2026-04-20 17:33:49,811] DEBUG: STREAM b'IDAT' 159 32768
+[2026-04-20 17:33:49,811] INFO: Saved blank road mask (no roads detected)
+[2026-04-20 17:33:49,813] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_007_hf_mask.png
+[2026-04-20 17:33:49,814] DEBUG: close.started
+[2026-04-20 17:33:49,814] DEBUG: close.complete
+[2026-04-20 17:33:49,814] DEBUG: close.started
+[2026-04-20 17:33:49,815] DEBUG: close.complete
+     [!] HF output was completely empty (no roads detected). Falling back to GA.
+     ├─ Precision: 0.5383
+     ├─ Recall:    0.5775
+     ├─ F1-Score:  0.5572
+     ├─ IoU:       0.3862
+     ├─ BF1:       0.3571
+     └─ Time:      12.44 s
+
+[Image 8/10] Processing: satImage_008.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.5039
+   [GA] Gen  5/50  best fitness=0.5787
+   [GA] Gen 10/50  best fitness=0.6038
+   [GA] Gen 15/50  best fitness=0.6098
+   [GA] Gen 20/50  best fitness=0.6166
+   [GA] Gen 25/50  best fitness=0.6191
+   [GA] Early stopping at generation 26 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.6198
+   [GA] Optimal weights: sat=0.100 tex=0.100 int=0.949 uni=0.100 lbp=1.000 grad=0.668  thr=0.385
+   [GA] Segmentation complete: 33865 road pixels (21.2%)
+[2026-04-20 17:34:01,823] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_008.png → /workspaces/matlabautomaticroadextraction/output/satImage_008_hf_mask.png
+[2026-04-20 17:34:01,823] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:34:01,823] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:34:01,823] INFO: HF API call attempt 1/3...
+[2026-04-20 17:34:01,879] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:01,886] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d86a430e7d0>
+[2026-04-20 17:34:01,886] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7d86a91913c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:34:01,894] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d86a430e7a0>
+[2026-04-20 17:34:01,895] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:01,896] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:01,896] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:01,897] DEBUG: send_request_body.complete
+[2026-04-20 17:34:01,897] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,139] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:02 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6638a-03681b5643d6a19903ff9544;2c55c2fe-af76-40f0-a408-0cd4a67cb70e'), (b'RateLimit', b'"api";r=993;t=256'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 ac96e0e712fee00b10ee24590c877c02.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'tLhXj7hiWbmKwBcM3Ew9ov6iKPB2BSNSW_Ho6ttDAYQWsGwHm5FeyQ==')])
+[2026-04-20 17:34:02,140] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:34:02,141] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,141] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:02,142] DEBUG: response_closed.started
+[2026-04-20 17:34:02,142] DEBUG: response_closed.complete
+[2026-04-20 17:34:02,143] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,143] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:02,144] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,144] DEBUG: send_request_body.complete
+[2026-04-20 17:34:02,144] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,394] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:02 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-KL4RqEvcs9y+QpmS0rNJcbL7Tfw"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e6638a-1c20f786012740a06fd80bc3;d25403be-4fe2-4113-b479-b44f24cc73f9'), (b'RateLimit', b'"api";r=992;t=256'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 ac96e0e712fee00b10ee24590c877c02.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'Lb4TEpSkjvdFBRJ2yVuGJAo6C8seE4gjXrFPwzNru64fsGfvVqeXVA==')])
+[2026-04-20 17:34:02,394] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:02,395] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:02,396] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:02,396] DEBUG: response_closed.started
+[2026-04-20 17:34:02,396] DEBUG: response_closed.complete
+[2026-04-20 17:34:02,405] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:02,412] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d86a43607f0>
+[2026-04-20 17:34:02,412] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x7d86a91913c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:34:02,420] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7d86a4360a90>
+[2026-04-20 17:34:02,423] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:02,424] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:02,424] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:02,432] DEBUG: send_request_body.complete
+[2026-04-20 17:34:02,433] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:04,977] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'32489'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:04 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e6638a-4dcc9dbe2269246954b44d2f;ac69dfea-19c3-4af2-8892-816cb8e14f09'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'e973cb2b-edf3-4aab-96b2-e752a8480d97'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 10f581cadab69f7d1c3a5004acd282b4.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'TzGt67FrS6fpUI8WcAUlP0N5I8izIHnAGpFtSG8kxIFkppL3O185bg==')])
+[2026-04-20 17:34:04,978] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:04,979] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:04,997] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:04,997] DEBUG: response_closed.started
+[2026-04-20 17:34:04,998] DEBUG: response_closed.complete
+[2026-04-20 17:34:05,007] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,007] DEBUG: STREAM b'IDAT' 41 524
+[2026-04-20 17:34:05,009] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,009] DEBUG: STREAM b'IDAT' 41 6098
+[2026-04-20 17:34:05,010] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,010] DEBUG: STREAM b'IDAT' 41 2939
+[2026-04-20 17:34:05,011] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,011] DEBUG: STREAM b'IDAT' 41 2832
+[2026-04-20 17:34:05,012] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,012] DEBUG: STREAM b'IDAT' 41 1921
+[2026-04-20 17:34:05,013] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,013] DEBUG: STREAM b'IDAT' 41 234
+[2026-04-20 17:34:05,014] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,014] DEBUG: STREAM b'IDAT' 41 1326
+[2026-04-20 17:34:05,015] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,015] DEBUG: STREAM b'IDAT' 41 822
+[2026-04-20 17:34:05,016] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,018] DEBUG: STREAM b'IDAT' 41 223
+[2026-04-20 17:34:05,019] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,019] DEBUG: STREAM b'IDAT' 41 2181
+[2026-04-20 17:34:05,020] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,023] DEBUG: STREAM b'IDAT' 41 247
+[2026-04-20 17:34:05,026] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,027] DEBUG: STREAM b'IDAT' 41 3700
+[2026-04-20 17:34:05,028] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:05,029] DEBUG: STREAM b'IDAT' 41 198
+[2026-04-20 17:34:05,030] INFO: HF API succeeded. Result contains 13 segments.
+[2026-04-20 17:34:05,031] INFO: Analyzing 13 segmentation results...
+[2026-04-20 17:34:05,031] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:34:05,032] DEBUG:   Segment 1: label=building
+[2026-04-20 17:34:05,033] DEBUG:   Segment 2: label=tree
+[2026-04-20 17:34:05,033] DEBUG:   Segment 3: label=road
+[2026-04-20 17:34:05,034] INFO:   ✓ Matched road-like label: 'road' (24759 pixels)
+[2026-04-20 17:34:05,035] DEBUG:   Segment 4: label=grass
+[2026-04-20 17:34:05,035] DEBUG:   Segment 5: label=person
+[2026-04-20 17:34:05,036] DEBUG:   Segment 6: label=earth
+[2026-04-20 17:34:05,036] INFO:   ✓ Matched road-like label: 'earth' (2154 pixels)
+[2026-04-20 17:34:05,037] DEBUG:   Segment 7: label=plant
+[2026-04-20 17:34:05,038] DEBUG:   Segment 8: label=chair
+[2026-04-20 17:34:05,038] DEBUG:   Segment 9: label=car
+[2026-04-20 17:34:05,038] DEBUG:   Segment 10: label=fence
+[2026-04-20 17:34:05,038] DEBUG:   Segment 11: label=box
+[2026-04-20 17:34:05,038] DEBUG:   Segment 12: label=awning
+[2026-04-20 17:34:05,039] INFO: Combined road mask: 26913 pixels identified as road
+[2026-04-20 17:34:05,043] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_008_hf_mask.png
+[2026-04-20 17:34:05,044] DEBUG: close.started
+[2026-04-20 17:34:05,045] DEBUG: close.complete
+[2026-04-20 17:34:05,045] DEBUG: close.started
+[2026-04-20 17:34:05,045] DEBUG: close.complete
+     ├─ Precision: 0.6552
+     ├─ Recall:    0.5933
+     ├─ F1-Score:  0.6227
+     ├─ IoU:       0.4521
+     ├─ BF1:       0.3531
+     └─ Time:      15.02 s
+
+[Image 9/10] Processing: satImage_009.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.5227
+   [GA] Gen  5/50  best fitness=0.5787
+   [GA] Gen 10/50  best fitness=0.5862
+   [GA] Gen 15/50  best fitness=0.5896
+   [GA] Gen 20/50  best fitness=0.5897
+   [GA] Early stopping at generation 20 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.5897
+   [GA] Optimal weights: sat=0.641 tex=0.193 int=1.000 uni=0.567 lbp=0.480 grad=0.862  thr=0.452
+   [GA] Segmentation complete: 68065 road pixels (42.5%)
+[2026-04-20 17:34:16,913] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_009.png → /workspaces/matlabautomaticroadextraction/output/satImage_009_hf_mask.png
+[2026-04-20 17:34:16,913] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:34:16,914] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:34:16,914] INFO: HF API call attempt 1/3...
+[2026-04-20 17:34:16,982] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:17,010] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x75a6a640e7d0>
+[2026-04-20 17:34:17,011] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x75a6add013c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:34:17,018] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x75a6a640e7a0>
+[2026-04-20 17:34:17,018] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,019] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:17,019] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,019] DEBUG: send_request_body.complete
+[2026-04-20 17:34:17,019] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,255] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:17 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66399-5ee5c69d6c39a6913047293e;97bdd6c6-afee-42ea-8783-04d880b4c993'), (b'RateLimit', b'"api";r=991;t=241'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 3b591a4590df9ad029e18ca3e85772ec.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'F-4e1y-vZ7F4j0pF7umfOZTrBD4yhSohkqryH3dW4Kg0v_viKN4e1A==')])
+[2026-04-20 17:34:17,257] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:34:17,261] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,262] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:17,262] DEBUG: response_closed.started
+[2026-04-20 17:34:17,263] DEBUG: response_closed.complete
+[2026-04-20 17:34:17,266] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,266] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:17,266] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,267] DEBUG: send_request_body.complete
+[2026-04-20 17:34:17,267] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,512] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:17 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-fP1q5IhjCqxhXN5Sk5HwsIkJ0jQ"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e66399-2663141319ffd1064081168d;f7be0591-79c1-4cbf-b2df-aab6231fa0a7'), (b'RateLimit', b'"api";r=990;t=241'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 3b591a4590df9ad029e18ca3e85772ec.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'-kUrL_G0nnx4Zdlb5ZViA0n0z1eOsRjhehBmoGX06mOZkHxkheKrRQ==')])
+[2026-04-20 17:34:17,514] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:17,520] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:17,520] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:17,521] DEBUG: response_closed.started
+[2026-04-20 17:34:17,521] DEBUG: response_closed.complete
+[2026-04-20 17:34:17,536] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:17,545] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x75a6a64607f0>
+[2026-04-20 17:34:17,546] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x75a6add013c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:34:17,555] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x75a6a6460a90>
+[2026-04-20 17:34:17,556] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:17,556] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:17,557] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:17,568] DEBUG: send_request_body.complete
+[2026-04-20 17:34:17,569] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:19,715] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'14925'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:19 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e66399-0963a20b0673e2a8394c35ed;32af0f1e-d8ec-43e6-b915-09cd1178f106'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'43d4122e-9765-4d29-a05b-b635e1e40ebd'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 e3fa108e9b3fe9d22878ae63261b1a56.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'ZLpGGKIvaqRELKwOFvWX0lQIc0VzHw0jEItrSdp0QBiD_yDmm0bZAA==')])
+[2026-04-20 17:34:19,716] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:19,716] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:19,716] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:19,716] DEBUG: response_closed.started
+[2026-04-20 17:34:19,716] DEBUG: response_closed.complete
+[2026-04-20 17:34:19,732] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,732] DEBUG: STREAM b'IDAT' 41 339
+[2026-04-20 17:34:19,734] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,735] DEBUG: STREAM b'IDAT' 41 3635
+[2026-04-20 17:34:19,736] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,737] DEBUG: STREAM b'IDAT' 41 2636
+[2026-04-20 17:34:19,738] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,739] DEBUG: STREAM b'IDAT' 41 3149
+[2026-04-20 17:34:19,740] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,741] DEBUG: STREAM b'IDAT' 41 291
+[2026-04-20 17:34:19,742] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,743] DEBUG: STREAM b'IDAT' 41 188
+[2026-04-20 17:34:19,744] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:19,745] DEBUG: STREAM b'IDAT' 41 354
+[2026-04-20 17:34:19,746] INFO: HF API succeeded. Result contains 7 segments.
+[2026-04-20 17:34:19,747] INFO: Analyzing 7 segmentation results...
+[2026-04-20 17:34:19,747] DEBUG:   Segment 0: label=wall
+[2026-04-20 17:34:19,748] DEBUG:   Segment 1: label=building
+[2026-04-20 17:34:19,748] DEBUG:   Segment 2: label=tree
+[2026-04-20 17:34:19,749] DEBUG:   Segment 3: label=road
+[2026-04-20 17:34:19,750] INFO:   ✓ Matched road-like label: 'road' (38778 pixels)
+[2026-04-20 17:34:19,751] DEBUG:   Segment 4: label=grass
+[2026-04-20 17:34:19,751] DEBUG:   Segment 5: label=earth
+[2026-04-20 17:34:19,752] INFO:   ✓ Matched road-like label: 'earth' (2 pixels)
+[2026-04-20 17:34:19,753] DEBUG:   Segment 6: label=car
+[2026-04-20 17:34:19,754] INFO: Combined road mask: 38780 pixels identified as road
+[2026-04-20 17:34:19,758] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_009_hf_mask.png
+[2026-04-20 17:34:19,759] DEBUG: close.started
+[2026-04-20 17:34:19,759] DEBUG: close.complete
+[2026-04-20 17:34:19,759] DEBUG: close.started
+[2026-04-20 17:34:19,759] DEBUG: close.complete
+     ├─ Precision: 0.6043
+     ├─ Recall:    0.6302
+     ├─ F1-Score:  0.6170
+     ├─ IoU:       0.4461
+     ├─ BF1:       0.2155
+     └─ Time:      14.65 s
+
+[Image 10/10] Processing: satImage_010.png
+   ├─ GA Segmentation & HuggingFace Ensemble
+   [SC] Soft-computing method: ga
+   [GA] Fitness mode: F1
+   [GA] Extracting road features (full resolution) …
+   [GA] Evolving population (40 individuals, 50 generations) …
+   [GA] Gen  1/50  best fitness=0.5292
+   [GA] Gen  5/50  best fitness=0.5647
+   [GA] Gen 10/50  best fitness=0.5707
+   [GA] Gen 15/50  best fitness=0.5707
+   [GA] Gen 20/50  best fitness=0.5729
+   [GA] Early stopping at generation 24 due to fitness plateau.
+   [GA] Optimisation complete.  Best fitness=0.5739
+   [GA] Optimal weights: sat=0.628 tex=0.119 int=0.801 uni=0.490 lbp=0.107 grad=0.275  thr=0.576
+   [GA] Segmentation complete: 55567 road pixels (34.7%)
+[2026-04-20 17:34:32,128] INFO: Processing: /workspaces/matlabautomaticroadextraction/dataset/images/satImage_010.png → /workspaces/matlabautomaticroadextraction/output/satImage_010_hf_mask.png
+[2026-04-20 17:34:32,128] INFO: Initializing Hugging Face Inference Client...
+[2026-04-20 17:34:32,128] INFO: Using model: nvidia/segformer-b5-finetuned-ade-640-640
+[2026-04-20 17:34:32,129] INFO: HF API call attempt 1/3...
+[2026-04-20 17:34:32,182] DEBUG: connect_tcp.started host='huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:32,191] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x749c66af27d0>
+[2026-04-20 17:34:32,191] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x749c6b7793c0> server_hostname='huggingface.co' timeout=None
+[2026-04-20 17:34:32,199] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x749c66af27a0>
+[2026-04-20 17:34:32,200] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,201] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:32,201] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,202] DEBUG: send_request_body.complete
+[2026-04-20 17:34:32,203] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,437] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Content-Length', b'252'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:32 GMT'), (b'ETag', b'W/"fc-+pX5oKTn+H1GNuBNGeB7VeaeYlY"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e663a8-7a36ff896d4c8a4629b03928;16930a39-168f-4b83-8f06-392849f3e7e6'), (b'RateLimit', b'"api";r=989;t=226'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 bb8f47246fd2554ecf0c544aceacf9b0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'f6shnZmdbhx0sC5OnBHAh2LrsMzJ0YOn9Y6njP7WZIFECXA1D5Wykw==')])
+[2026-04-20 17:34:32,438] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640?expand=inferenceProviderMapping "HTTP/1.1 200 OK"
+[2026-04-20 17:34:32,438] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,439] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:32,439] DEBUG: response_closed.started
+[2026-04-20 17:34:32,439] DEBUG: response_closed.complete
+[2026-04-20 17:34:32,441] DEBUG: send_request_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,442] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:32,442] DEBUG: send_request_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,443] DEBUG: send_request_body.complete
+[2026-04-20 17:34:32,443] DEBUG: receive_response_headers.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,688] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json; charset=utf-8'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:32 GMT'), (b'content-encoding', b'gzip'), (b'ETag', b'W/"cab-KL4RqEvcs9y+QpmS0rNJcbL7Tfw"'), (b'X-Powered-By', b'huggingface-moon'), (b'X-Request-Id', b'Root=1-69e663a8-76d464ac71f2881157ea17b3;9d843fd9-3b88-45ac-90d3-aa5cbce3ad5d'), (b'RateLimit', b'"api";r=988;t=226'), (b'RateLimit-Policy', b'"fixed window";"api";q=1000;w=300'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'Access-Control-Max-Age', b'86400'), (b'Access-Control-Allow-Origin', b'https://huggingface.co'), (b'Vary', b'Origin'), (b'vary', b'Accept-Encoding'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 bb8f47246fd2554ecf0c544aceacf9b0.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P10'), (b'X-Amz-Cf-Id', b'SM7oMJYf7iXqVMiPeX8XYpVdI8zDKNSfueQS1qit4FMiYrNaH2YE_A==')])
+[2026-04-20 17:34:32,688] INFO: HTTP Request: GET https://huggingface.co/api/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:32,689] DEBUG: receive_response_body.started request=<Request [b'GET']>
+[2026-04-20 17:34:32,689] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:32,689] DEBUG: response_closed.started
+[2026-04-20 17:34:32,690] DEBUG: response_closed.complete
+[2026-04-20 17:34:32,701] DEBUG: connect_tcp.started host='router.huggingface.co' port=443 local_address=None timeout=None socket_options=None
+[2026-04-20 17:34:32,713] DEBUG: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x749c669487f0>
+[2026-04-20 17:34:32,714] DEBUG: start_tls.started ssl_context=<ssl.SSLContext object at 0x749c6b7793c0> server_hostname='router.huggingface.co' timeout=None
+[2026-04-20 17:34:32,725] DEBUG: start_tls.complete return_value=<httpcore._backends.sync.SyncStream object at 0x749c66948a90>
+[2026-04-20 17:34:32,727] DEBUG: send_request_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:32,730] DEBUG: send_request_headers.complete
+[2026-04-20 17:34:32,732] DEBUG: send_request_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:32,742] DEBUG: send_request_body.complete
+[2026-04-20 17:34:32,744] DEBUG: receive_response_headers.started request=<Request [b'POST']>
+[2026-04-20 17:34:34,782] DEBUG: receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Content-Type', b'application/json'), (b'Content-Length', b'15986'), (b'Connection', b'keep-alive'), (b'Date', b'Mon, 20 Apr 2026 17:34:34 GMT'), (b'x-inference-provider', b'hf-inference'), (b'X-Powered-By', b'huggingface-moon'), (b'x-request-id', b'Root=1-69e663a8-16a0363e23d58a4859217575;a87e0674-bb4a-46d2-bac3-592ada196958'), (b'cross-origin-opener-policy', b'same-origin'), (b'Referrer-Policy', b'strict-origin-when-cross-origin'), (b'vary', b'origin, access-control-request-method, access-control-request-headers, origin, access-control-request-method, access-control-request-headers'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Expose-Headers', b'X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash'), (b'X-Robots-Tag', b'none'), (b'access-control-allow-credentials', b'true'), (b'server', b'uvicorn'), (b'x-inference-id', b'a88406f2-0179-48ae-bc16-46a5c1f68934'), (b'x-proxied-host', b'http://10.109.154.98'), (b'x-proxied-path', b'/'), (b'x-proxied-replica', b'vu8xjoo2-34058r6x5'), (b'X-Cache', b'Miss from cloudfront'), (b'Via', b'1.1 5289a02363c71afae3d415905156dc5e.cloudfront.net (CloudFront)'), (b'X-Amz-Cf-Pop', b'BOM78-P6'), (b'X-Amz-Cf-Id', b'XC7CfH3wdZCp5IjKpK-ohSkjaJ4jCldPNpRHMlyUi7uL69dgudRgtQ==')])
+[2026-04-20 17:34:34,783] INFO: HTTP Request: POST https://router.huggingface.co/hf-inference/models/nvidia/segformer-b5-finetuned-ade-640-640 "HTTP/1.1 200 OK"
+[2026-04-20 17:34:34,783] DEBUG: receive_response_body.started request=<Request [b'POST']>
+[2026-04-20 17:34:34,784] DEBUG: receive_response_body.complete
+[2026-04-20 17:34:34,785] DEBUG: response_closed.started
+[2026-04-20 17:34:34,785] DEBUG: response_closed.complete
+[2026-04-20 17:34:34,795] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,796] DEBUG: STREAM b'IDAT' 41 3682
+[2026-04-20 17:34:34,797] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,798] DEBUG: STREAM b'IDAT' 41 2447
+[2026-04-20 17:34:34,799] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,800] DEBUG: STREAM b'IDAT' 41 2665
+[2026-04-20 17:34:34,801] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,801] DEBUG: STREAM b'IDAT' 41 994
+[2026-04-20 17:34:34,803] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,803] DEBUG: STREAM b'IDAT' 41 249
+[2026-04-20 17:34:34,805] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,805] DEBUG: STREAM b'IDAT' 41 195
+[2026-04-20 17:34:34,807] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,807] DEBUG: STREAM b'IDAT' 41 279
+[2026-04-20 17:34:34,808] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,808] DEBUG: STREAM b'IDAT' 41 340
+[2026-04-20 17:34:34,809] DEBUG: STREAM b'IHDR' 16 13
+[2026-04-20 17:34:34,810] DEBUG: STREAM b'IDAT' 41 352
+[2026-04-20 17:34:34,811] INFO: HF API succeeded. Result contains 9 segments.
+[2026-04-20 17:34:34,813] INFO: Analyzing 9 segmentation results...
+[2026-04-20 17:34:34,814] DEBUG:   Segment 0: label=building
+[2026-04-20 17:34:34,815] DEBUG:   Segment 1: label=tree
+[2026-04-20 17:34:34,815] DEBUG:   Segment 2: label=road
+[2026-04-20 17:34:34,816] INFO:   ✓ Matched road-like label: 'road' (14675 pixels)
+[2026-04-20 17:34:34,816] DEBUG:   Segment 3: label=grass
+[2026-04-20 17:34:34,817] DEBUG:   Segment 4: label=person
+[2026-04-20 17:34:34,817] DEBUG:   Segment 5: label=earth
+[2026-04-20 17:34:34,818] INFO:   ✓ Matched road-like label: 'earth' (11 pixels)
+[2026-04-20 17:34:34,819] DEBUG:   Segment 6: label=fence
+[2026-04-20 17:34:34,819] DEBUG:   Segment 7: label=signboard
+[2026-04-20 17:34:34,820] DEBUG:   Segment 8: label=poster
+[2026-04-20 17:34:34,820] INFO: Combined road mask: 14686 pixels identified as road
+[2026-04-20 17:34:34,825] INFO: Successfully saved road mask to /workspaces/matlabautomaticroadextraction/output/satImage_010_hf_mask.png
+[2026-04-20 17:34:34,826] DEBUG: close.started
+[2026-04-20 17:34:34,827] DEBUG: close.complete
+[2026-04-20 17:34:34,827] DEBUG: close.started
+[2026-04-20 17:34:34,828] DEBUG: close.complete
+     ├─ Precision: 0.7774
+     ├─ Recall:    0.4567
+     ├─ F1-Score:  0.5753
+     ├─ IoU:       0.4038
+     ├─ BF1:       0.3536
+     └─ Time:      14.96 s
+
+╔════════════════════════════════════════════════════════╗
+║          PIPELINE EXECUTION COMPLETE                  ║
+║           AGGREGATE RESULTS & STATISTICS              ║
+╚════════════════════════════════════════════════════════╝
+
+OVERALL METRICS (n=10 images):
+─────────────────────────────────────────────────────────
+╔════════════════════════════════════════════════════════╗
+║               FINAL RESULTS SUMMARY                   ║
+╚════════════════════════════════════════════════════════╝
+
+Performance Metrics (n=10 images):
+─────────────────────────────────────────────────────────
+  Precision         mean=0.7853  median=0.8189  std=0.1422  (n=10)
+  Recall            mean=0.3973  median=0.4075  std=0.1928  (n=10)
+  F1-Score          mean=0.4823  median=0.5461  std=0.1872  (n=10)
+  IoU               mean=0.3332  median=0.3757  std=0.1388  (n=10)
+  BF1               mean=0.2961  median=0.3533  std=0.1129  (n=10)
+  Exec time (s)     mean=14.3937  median=14.8077  std=1.7477  (n=10)
+─────────────────────────────────────────────────────────
+
+╔════════════════════════════════════════════════════════╗
+║          ACCEPTANCE CRITERIA EVALUATION               ║
+╚════════════════════════════════════════════════════════╝
+
+Target Performance Thresholds:
+─────────────────────────────────────────────────────────
+  F1-Score         = 0.4823  (expected 0.48–0.70)  [ PASS ]
+  IoU              = 0.3332  (min 0.32)           [ PASS ]
+  BF1 gap (IoU − BF1 = 0.0371)        [ PASS ]  within 25% tolerance
+
+[INFO] Generating Precision-Recall curve for: satImage_010.png
+[INFO] PR curve visualization skipped, data saved to pr_curve_data.csv
+
+[INFO] All outputs saved to: /workspaces/matlabautomaticroadextraction/output
