@@ -75,16 +75,14 @@ segParams.thresholdMethod = 'adaptive';  % 'otsu' | 'adaptive'
 segParams.minArea         = 150;     % min connected-component area (px) to keep
 segParams.closeRadius     = 2;       % disk radius for optional closing (0 = disabled)
 
-% --- Segmentation mode ------------------------------------------------------
-% Local Hugging Face model selection (loaded via local Python transformers):
+% --- Segmentation mode -------------------------------------------------------
+% Local Hugging Face model selection (loaded via local Python transformers).
+% The model runs entirely offline after the first download.
+%
 %   'segformer-b5-ade'        -> nvidia/segformer-b5-finetuned-ade-640-640
 %   'mask2former-ade'         -> facebook/mask2former-swin-large-ade-semantic
 %   'segformer-b0-cityscapes' -> nvidia/segformer-b0-finetuned-cityscapes-768-768
 segParams.modelKey = 'segformer-b5-ade';
-
-% Class IDs to treat as "road" (empty = auto-detect)
-% For ADE20K with SegFormer, road is often detected automatically
-segParams.roadClassIDs = [];
 
 % --- Edge-detection parameters -------------------------------------------
 edgeParams.sigma      = 1.2;
@@ -108,10 +106,9 @@ showHeatmap = true;    % set false to skip per-pixel heatmap generation
 % all skipped (they require paired ground-truth labels).
 inferenceOnly = false;
 
-% --- Acceptance criteria -------------------------------------------------
-% Acceptance thresholds for IMPROVED V3 pipeline
-%   F1: 0.48–0.70, IoU > 0.32, BF1 acceptable if within 25% of IoU
-acceptanceMethod   = 'improved_v3';
+% --- Acceptance criteria -----------------------------------------------------
+% Performance targets for the segmentation pipeline.
+%   F1 : 0.48 – 0.70   IoU > 0.32   BF1 within 25 % of IoU
 acceptance.f1Min   = 0.48;
 acceptance.f1Max   = 0.70;
 acceptance.iouMin  = 0.32;
@@ -265,7 +262,7 @@ printStats('Exec time (s)', execTimes);
 
 hasAnyGT = any(~isnan(f1Scores));
 if hasAnyGT
-    fprintf('\n=== ACCEPTANCE CRITERIA (%s method) ===\n', acceptanceMethod);
+    fprintf('\n=== ACCEPTANCE CRITERIA ===\n');
     % Replace nanmean with manual calculation for Octave compatibility
     meanF1 = mean(f1Scores(~isnan(f1Scores)));
     meanIoU = mean(ious(~isnan(ious)));
@@ -378,12 +375,8 @@ if showHeatmap
         cb = colorbar();
         % Set colorbar ticks and labels (Octave-compatible syntax)
         try
-            if exist('isOctave', 'file') && isOctave()
-                set(cb, 'ytick', [0.375 1.125 1.875 2.625]);
-                set(cb, 'yticklabel', {'TN', 'TP', 'FP', 'FN'});
-            else
-                set(cb, 'Ticks', [0 1 2 3], 'TickLabels', {'TN', 'TP', 'FP', 'FN'});
-            end
+            set(cb, 'ytick', [0.375 1.125 1.875 2.625]);
+            set(cb, 'yticklabel', {'TN', 'TP', 'FP', 'FN'});
         catch
             warning('road_edge_detection:colorbar', 'Could not set colorbar properties');
         end
