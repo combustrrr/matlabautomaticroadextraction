@@ -113,21 +113,14 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
     H = feats.H;  W = feats.W;
 
     % Downsampled versions for fast fitness evaluation
-    maxFitDim = 64;
-    scaleF    = min(1, maxFitDim / max(H, W));
-    if scaleF < 1
-        imgSmall = imresize(img, scaleF);
-        featsSmall = extractRoadFeatures(imgSmall, params);
-        if hasGT
-            gtSmall = imresize(uint8(gtMask)*255, scaleF) > 127;
-        else
-            gtSmall = [];
-        end
-    else
-        featsSmall = feats;
-        gtSmall    = gtMask;
-    end
-    Xsmall = featsSmall.mat;   % (Hs*Ws) × 6
+    % Use full resolution for fitness evaluation to match final evaluation exactly
+    % The morphological cleanup requires spatial structure and full resolution
+    maxFitDim = max(H, W); % Don't scale down
+    scaleF = 1;
+
+    featsSmall = feats;
+    gtSmall    = gtMask;
+    Xsmall     = featsSmall.mat;
 
     % ------------------------------------------------------------------ %
     % STEP 1 – POPULATION INITIALISATION                                  %
@@ -136,12 +129,17 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
     % ------------------------------------------------------------------ %
     nGenes = 7;
     pop    = rand(params.popSize, nGenes);
-    % Clamp threshold to [0.2, 0.8]
-    pop(:, 7) = 0.2 + rand(params.popSize, 1) * 0.6;
+    % Avoid too low weights that effectively disable features
+    pop(:, 1:6) = 0.1 + pop(:, 1:6) * 0.9;
+    % Clamp threshold lower to emphasize recall over precision (combat under-segmentation)
+    pop(:, 7) = 0.05 + rand(params.popSize, 1) * 0.55;
 
     fitnessHistory = zeros(params.nGens, 1);
     bestFitness    = -Inf;
     bestChrom      = pop(1, :);
+
+    stallCount     = 0;
+    maxStall       = 5; % Early stopping plateau threshold
 
     fprintf('   [GA] Evolving population (%d individuals, %d generations) …\n', ...
             params.popSize, params.nGens);
@@ -156,20 +154,33 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
         for ind = 1 : params.popSize
             fitness(ind) = evaluateFitness(pop(ind,:), Xsmall, ...
                                            featsSmall.H, featsSmall.W, ...
-                                           gtSmall, fitMode);
+                                           gtSmall, fitMode, params);
         end
 
         % Track best
         [genBest, iBest] = max(fitness);
-        if genBest > bestFitness
+        if genBest > bestFitness + 1e-3
             bestFitness = genBest;
             bestChrom   = pop(iBest, :);
+            stallCount  = 0;
+        else
+            if genBest > bestFitness
+                bestFitness = genBest;
+                bestChrom   = pop(iBest, :);
+            end
+            stallCount = stallCount + 1;
         end
         fitnessHistory(gen) = bestFitness;
 
         if mod(gen, 5) == 0 || gen == 1
             fprintf('   [GA] Gen %2d/%d  best fitness=%.4f\n', ...
                     gen, params.nGens, bestFitness);
+        end
+
+        if stallCount >= maxStall && gen >= 20
+            fprintf('   [GA] Early stopping at generation %d due to fitness plateau.\n', gen);
+            fitnessHistory = fitnessHistory(1:gen);
+            break;
         end
 
         % ── ELITISM — copy top eliteK unchanged ─────────────────────── %
@@ -202,8 +213,8 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
             end
 
             % Clamp gene values
-            child(1:6) = max(0, min(1, child(1:6)));   % weights in [0,1]
-            child(7)   = max(0.2, min(0.8, child(7))); % threshold in [0.2,0.8]
+            child(1:6) = max(0.1, min(1, child(1:6)));    % weights in [0.1,1]
+            child(7)   = max(0.05, min(0.6, child(7)));   % threshold in [0.05,0.6]
 
             newPop(k, :) = child;
         end
@@ -258,12 +269,30 @@ function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode)
     score    = computeWeightedScore(chrom(1:6), X, H, W);
     roadMask = score >= chrom(7);
 
+    % Note: Morphological cleanup logic is not applied inside evaluateFitness
+    % because X is flattened features without spatial connectivity structure,
+    % or we would need to reshape it and apply bwareaopen on every evaluation
+    % which is too slow.
+
     if strcmp(fitMode, 'F1') && ~isempty(gtMask)
-        % Supervised fitness: F1 score
-        TP = sum(sum(roadMask &  gtMask));
-        FP = sum(sum(roadMask & ~gtMask));
-        FN = sum(sum(~roadMask & gtMask));
-        fit = 2*TP / (2*TP + FP + FN + eps);
+        % Apply morphological cleanup to match final evaluation, else the gap is huge
+        try
+            cleanMask = bwareaopen(roadMask, 150);
+            cleanMask = imfill(cleanMask, 'holes');
+            se = strel('square', 5);
+            cleanMask = imclose(cleanMask, se);
+            cleanMask = bwareaopen(cleanMask, 150);
+        catch
+            cleanMask = roadMask;
+        end
+
+        TP = sum(sum(cleanMask &  gtMask));
+        FP = sum(sum(cleanMask & ~gtMask));
+        FN = sum(sum(~cleanMask & gtMask));
+
+        % F2 score to emphasize recall and combat under-segmentation
+        % F2 = 5 * P * R / (4 * P + R) = 5 * TP / (5 * TP + 4 * FN + FP)
+        fit = 5 * TP / (5 * TP + 4 * FN + FP + eps);
     else
         % Unsupervised fitness: Pearson's Bimodality Coefficient (BC)
         % Reference: DeCarlo, L.T. (1997). On the meaning and use of kurtosis.
