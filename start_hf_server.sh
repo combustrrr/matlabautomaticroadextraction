@@ -49,7 +49,7 @@ for i in $(seq 1 120); do
         echo ""
         tail -5 "$LOGFILE"
         echo ""
-        echo "[INFO] Server is ready. Run the MATLAB pipeline now."
+        echo "[INFO] Server is ready. Run the GNU Octave pipeline now."
         echo "[INFO] To stop: kill $SERVER_PID"
         exit 0
     fi
@@ -63,4 +63,4 @@ echo "[INFO] Download still in progress. Check with:"
 echo "  tail -f $LOGFILE"
 echo "  du -sh ~/.cache/huggingface/hub/models--nvidia--segformer-b5-finetuned-ade-640-640/"
 echo ""
-echo "[INFO] The MATLAB pipeline will fall back to subprocess mode until server is ready."
+echo "[INFO] The GNU Octave pipeline will fall back to subprocess mode until server is ready."

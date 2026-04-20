@@ -205,6 +205,7 @@ for i = 1 : nImages
     % 5d. Stage 2 – Segment road mask
     % -----------------------------------------------------------------
     % Local deep-learning segmentation via Hugging Face transformers
+    % (with automatic fallback to Classical V2 if HF execution fails)
     roadMask = segmentRoadMaskHuggingFace(img, segParams);
 
     % -----------------------------------------------------------------
