@@ -43,12 +43,21 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
               'predMask and gtMask must have the same spatial dimensions.');
     end
 
+    % DEBUG: Print GT stats at start of evaluation
+    fprintf('      [DEBUG-EVAL] GT size=%d×%d, dtype=logical, roadPixels=%d (%.2f%%)\n', ...
+            size(gtMask,1), size(gtMask,2), sum(gtMask(:)), 100*sum(gtMask(:))/numel(gtMask));
+
     % ------------------------------------------------------------------ %
     % Pixel-level confusion matrix elements
     % ------------------------------------------------------------------ %
     TP = sum(sum( predMask &  gtMask));
     FP = sum(sum( predMask & ~gtMask));
     FN = sum(sum(~predMask &  gtMask));
+
+    % DEBUG: Print confusion matrix
+    fprintf('      [DEBUG-EVAL] TP=%d FP=%d FN=%d | predPixels=%d (%.2f%%), formula: 2*%d/(2*%d+%d+%d)\n', ...
+            TP, FP, FN, sum(predMask(:)), 100*sum(predMask(:))/numel(predMask), ...
+            TP, TP, FP, FN);
 
     % ------------------------------------------------------------------ %
     % Pixel-level metrics  (eps avoids division-by-zero cleanly)
@@ -57,6 +66,9 @@ function [precision, recall, f1, iou, bf1] = evaluateMetrics(predMask, gtMask, b
     recall    = TP / (TP + FN + eps);
     f1        = 2 * TP / (2 * TP + FP + FN + eps);
     iou       = TP / (TP + FP + FN + eps);
+
+    % DEBUG: Print final metrics
+    fprintf('      [DEBUG-EVAL] F1 final = %.4f\n', f1);
 
     % ------------------------------------------------------------------ %
     % Boundary F1 (BF1) - IMPROVED with multi-radius evaluation
