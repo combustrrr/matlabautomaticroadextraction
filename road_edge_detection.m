@@ -43,8 +43,14 @@ function road_edge_detection()
     end
 
 if ~isOctave()
-    error('road_edge_detection:octaveRequired', ...
-          'This pipeline is GNU Octave-only. Run with: octave --no-gui road_edge_detection.m');
+    % This pipeline is written for GNU Octave and uses several Octave-specific
+    % functions (pkg, circshift behaviour, etc.).  Running it under MATLAB may
+    % work for individual functions but is not officially supported.
+    % Remove or comment out this block if you wish to attempt MATLAB execution.
+    warning('road_edge_detection:notOctave', ...
+            ['This pipeline is designed for GNU Octave. ' ...
+             'MATLAB execution is untested and may produce errors. ' ...
+             'Run with: octave --no-gui road_edge_detection.m']);
 end
 
 % Load Octave image processing package (for Octave compatibility)

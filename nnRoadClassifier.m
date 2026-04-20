@@ -98,6 +98,8 @@ function [roadMask, prob] = nnRoadClassifier(img, gtMask, params)
     if ~isfield(params, 'batchSize'),  params.batchSize  = 128;   end
     if ~isfield(params, 'minArea'),    params.minArea    = 150;   end
     if ~isfield(params, 'closeRadius'),params.closeRadius = 2;    end
+    % Seed for weight initialisation — set to 0 to use the current random state
+    if ~isfield(params, 'nnSeed'),     params.nnSeed     = 42;    end
 
     % ------------------------------------------------------------------ %
     % Feature extraction                                                   %
@@ -154,7 +156,11 @@ function [roadMask, prob] = nnRoadClassifier(img, gtMask, params)
     % ------------------------------------------------------------------ %
     % Network initialisation (He / Glorot-style scaled random weights)    %
     % ------------------------------------------------------------------ %
-    rng(42);   % reproducible weight init
+    % The seed can be set via params.nnSeed for reproducibility.
+    % Set params.nnSeed = 0 to use the current global random state instead.
+    if params.nnSeed ~= 0
+        rng(params.nnSeed);
+    end
     n0 = 6;  n1 = 12;  n2 = 8;  n3 = 1;
 
     % Weights: W1 (n1×n0), W2 (n2×n1), W3 (n3×n2)

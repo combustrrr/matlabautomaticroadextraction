@@ -62,6 +62,9 @@ function [roadMask, fuzzyScore] = fuzzyRoadSegment(img, params)
     if nargin < 2 || isempty(params), params = struct(); end
     if ~isfield(params, 'minArea'),    params.minArea    = 150; end
     if ~isfield(params, 'closeRadius'),params.closeRadius = 2;  end
+    % Percentile of the fuzzy score used as the binary threshold.
+    % Lower values detect more road pixels (higher recall, lower precision).
+    if ~isfield(params, 'fuzzyThreshPct'), params.fuzzyThreshPct = 65; end
 
     fprintf('   [Fuzzy] Extracting road features …\n');
     feats = extractRoadFeatures(img, params);
@@ -197,8 +200,9 @@ function [roadMask, fuzzyScore] = fuzzyRoadSegment(img, params)
     % STEP 4 – THRESHOLD AND MORPHOLOGICAL CLEANUP
     % =========================================================================
 
-    % Adaptive threshold: use a percentile of the fuzzy score distribution
-    thr = prctile(fuzzyScore(:), 65);
+    % Adaptive threshold: use a configurable percentile of the fuzzy score.
+    % Default 65th percentile labels the top 35% of pixels as road.
+    thr = prctile(fuzzyScore(:), params.fuzzyThreshPct);
     roadMask = fuzzyScore >= thr;
 
     roadMask = bwareaopen(roadMask, params.minArea);

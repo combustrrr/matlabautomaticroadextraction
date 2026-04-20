@@ -265,9 +265,14 @@ function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode)
         FN = sum(sum(~roadMask & gtMask));
         fit = 2*TP / (2*TP + FP + FN + eps);
     else
-        % Unsupervised fitness: Bimodality Coefficient (BC)
-        % BC = (γ² + 1) / (κ + correction)
-        % A bimodal score distribution → road/background well separated.
+        % Unsupervised fitness: Pearson's Bimodality Coefficient (BC)
+        % Reference: DeCarlo, L.T. (1997). On the meaning and use of kurtosis.
+        %            Psychological Methods, 2(3), 292-307.
+        %
+        % Formula: BC = (γ² + 1) / (κ + correction)
+        %   γ = skewness,  κ = excess kurtosis
+        %   correction = 3(n−1)² / [(n−2)(n−3)]   (finite-sample adjustment)
+        % A bimodal distribution has BC ≥ 0.555 (uniform = 5/9 ≈ 0.555).
         sv = score(:);
         n  = numel(sv);
         if n < 4
