@@ -85,6 +85,12 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
 %     bestChrom     - 1×7 optimal chromosome [w1..w6, threshold]
 %     fitnessHistory - nGens×1 best fitness per generation
 
+    % ================================================================ %
+    % Set random seed for reproducibility                             %
+    % ================================================================ %
+    rand('seed', 42);
+    randn('seed', 42);
+
     % ------------------------------------------------------------------ %
     % Default parameters                                                   %
     % ------------------------------------------------------------------ %
@@ -264,36 +270,44 @@ function score = computeWeightedScore(weights, X, H, W)
     score    = reshape(scoreVec, H, W);
 end
 
-function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode)
+function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode, params)
 % Evaluate a single chromosome on the (downsampled) feature matrix.
-    score    = computeWeightedScore(chrom(1:6), X, H, W);
-    roadMask = score >= chrom(7);
+% DEBUG: Added params to track function behavior
+     score    = computeWeightedScore(chrom(1:6), X, H, W);
+     roadMask = score >= chrom(7);
 
-    % Note: Morphological cleanup logic is not applied inside evaluateFitness
-    % because X is flattened features without spatial connectivity structure,
-    % or we would need to reshape it and apply bwareaopen on every evaluation
-    % which is too slow.
+     % Note: Morphological cleanup logic is not applied inside evaluateFitness
+     % because X is flattened features without spatial connectivity structure,
+     % or we would need to reshape it and apply bwareaopen on every evaluation
+     % which is too slow.
 
-    if strcmp(fitMode, 'F1') && ~isempty(gtMask)
-        % Apply morphological cleanup to match final evaluation, else the gap is huge
-        try
-            cleanMask = bwareaopen(roadMask, 150);
-            cleanMask = imfill(cleanMask, 'holes');
-            se = strel('square', 5);
-            cleanMask = imclose(cleanMask, se);
-            cleanMask = bwareaopen(cleanMask, 150);
-        catch
-            cleanMask = roadMask;
-        end
+     if strcmp(fitMode, 'F1') && ~isempty(gtMask)
+         % Validate ground truth is not empty
+         if ~any(gtMask(:))
+             fit = 0;
+             return;
+         end
 
-        TP = sum(sum(cleanMask &  gtMask));
-        FP = sum(sum(cleanMask & ~gtMask));
-        FN = sum(sum(~cleanMask & gtMask));
+         % Apply morphological cleanup to match final evaluation
+         try
+             cleanMask = bwareaopen(roadMask, params.minArea);
+             cleanMask = imfill(cleanMask, 'holes');
+             se = strel('square', params.closeRadius * 2 + 1);
+             cleanMask = imclose(cleanMask, se);
+             cleanMask = bwareaopen(cleanMask, params.minArea);
+         catch
+             cleanMask = roadMask;
+         end
 
-        % F2 score to emphasize recall and combat under-segmentation
-        % F2 = 5 * P * R / (4 * P + R) = 5 * TP / (5 * TP + 4 * FN + FP)
-        fit = 5 * TP / (5 * TP + 4 * FN + FP + eps);
-    else
+         TP = sum(sum(cleanMask &  gtMask));
+         FP = sum(sum(cleanMask & ~gtMask));
+         FN = sum(sum(~cleanMask & gtMask));
+
+         % Standard F1 score (matches evaluateMetrics.m exactly)
+         % FIXED: Changed from F2 score (which weighted recall 5:4)
+         % to standard F1 score (equal weighting of precision and recall)
+         fit = 2 * TP / (2 * TP + FP + FN + eps);
+     else
         % Unsupervised fitness: Pearson's Bimodality Coefficient (BC)
         % Reference: DeCarlo, L.T. (1997). On the meaning and use of kurtosis.
         %            Psychological Methods, 2(3), 292-307.
