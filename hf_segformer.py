@@ -89,7 +89,7 @@ def main():
             label = item.get('label', '').lower()
             logger.debug(f"  Segment {idx}: label={label}")
             # ADE20K labels for roads and drivable surfaces:
-            if any(k in label for k in ['road', 'route', 'street', 'highway', 'path', 'track', 'earth', 'dirt', 'runway', 'trail']):
+            if any(k in label for k in ['road', 'route', 'street', 'highway', 'path', 'track', 'earth', 'dirt', 'runway', 'trail', 'pavement', 'asphalt']):
                 matched_labels.append(label)
                 mask = item['mask']
                 # Convert PIL image to numpy array (usually 255 for the label, 0 otherwise)
