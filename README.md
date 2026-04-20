@@ -1,160 +1,83 @@
-# MATLAB Automatic Road Edge Detection
+# GNU Octave Automatic Road Edge Detection
 
-A complete pipeline for automatic road edge detection from aerial/satellite imagery using **dual-method intelligent segmentation**.
+A clean road-edge detection pipeline for aerial/satellite imagery using:
+- **Local Hugging Face models** (no HF API calls)
+- **Classical V2 segmentation fallback**
+- **GNU Octave runtime**
 
 ## Overview
 
-This project implements a four-stage processing pipeline with **three segmentation methods**:
-1. **Classical V2** - Multi-feature analysis (HSV color + texture + intensity)
-2. **HuggingFace API** - Deep learning (SegFormer, free tier, ~30k calls/month)
-3. **Dual Mode** (default) - Runs BOTH, compares accuracy, selects best result
-
-**Pipeline stages:**
-1. **Preprocessing** - Grayscale conversion, histogram equalization, Gaussian smoothing
-2. **Segmentation** - Binary road-area mask (selectable method, see below)
-3. **Edge Detection** - 1-pixel-wide boundaries via Canny + skeletonization
-4. **Evaluation** - Precision, Recall, F1-Score, IoU, and Boundary-F1 metrics
-
-## Dataset
-
-This project uses the **Road Segmentation Data** from Kaggle:
-- **Source**: [rajsahu2004/road-segmentation-data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data)
-- **Current setup**: 10 satellite images with ground truth masks from the training set
-- **Dataset location**: `dataset/images/` and `dataset/gt/`
-
-### Using Your Own Dataset
-
-To use your own dataset:
-1. Place RGB images in `dataset/images/`
-2. Place corresponding ground truth masks in `dataset/gt/` (same filenames)
-3. Ground truth should be binary images (0 = non-road, 255 or 1 = road)
-4. Run the main script
+Pipeline stages:
+1. Preprocessing (`preprocessImage.m`)
+2. Segmentation (`segmentRoadMaskHuggingFace.m` with Classical V2 fallback)
+3. Edge detection (`detectRoadEdges.m`)
+4. Evaluation (`evaluateMetrics.m`)
 
 ## Requirements
 
-### Option 1: MATLAB (R2024b or later)
-- Image Processing Toolbox
-- Computer Vision Toolbox (optional)
+### GNU Octave (required)
+- GNU Octave 8.x
+- `octave-image`
+- `octave-statistics`
 
-### Option 2: GNU Octave (8.x) - **Currently Configured**
-Free, open-source alternative to MATLAB.
-
-**Installed packages:**
-- `octave-image` - Image processing functions
-- `octave-statistics` - Statistical functions
-
-**Installation (Ubuntu/Debian):**
+Install on Ubuntu/Debian:
 ```bash
 sudo apt-get install -y octave octave-image octave-statistics
 ```
 
-## Running the Pipeline
+### Python dependencies (for local HF inference)
+```bash
+pip install transformers torch torchvision Pillow
+```
 
-### With Octave (Current Setup)
+## Run
+
 ```bash
 octave --no-gui road_edge_detection.m
 ```
 
-### With MATLAB
+Optional: start persistent local HF server first (faster batch processing):
 ```bash
-matlab -batch road_edge_detection
+./start_hf_server.sh
 ```
-
-## Output
-
-Results are saved to the `output/` directory:
-- **Edge overlays**: `<image_name>_overlay.png` - Detected edges overlaid on original images
-- **Precision-Recall curve**: `precision_recall_curve.png` - PR curve for the last processed image
-- **Metric heatmap**: `metric_heatmap.png` - Per-pixel classification visualization (TP/FP/FN/TN)
-
-## Performance Metrics
-
-### Before (Original Otsu Method):
-- Mean F1-Score: 0.32
-- Mean Precision: 0.22 (78% false detections!)
-- False markings: ~40% of image
-
-### After (Improved V2 - Multi-Feature Segmentation):
-| Metric   | Mean  | Median | Best Images |
-|----------|-------|--------|-------------|
-| Precision| 0.60  | 0.65   | 0.79        |
-| Recall   | 0.35  | 0.34   | 0.56        |
-| F1-Score | 0.43  | 0.42   | 0.62        |
-| IoU      | 0.29  | 0.27   | 0.45        |
-
-**Improvements:**
-- ✅ **False markings reduced by 62%** (40% → 15%)
-- ✅ **Precision tripled** (0.22 → 0.60)
-- ✅ **3 images near/within target range** (F1 0.55-0.62)
-
-**Note**: The classical pipeline now provides good precision (60% of detections correct). For higher accuracy, see `segmentRoadMaskImprovedV2.m` comments for U-Net integration points.
 
 ## Configuration
 
-Edit parameters in `road_edge_detection.m`:
+Edit `road_edge_detection.m`:
 
 ```matlab
-% Preprocessing
-gaussianSigma = 2;
+% Local Hugging Face model key
+segParams.modelKey = 'segformer-b5-ade';
 
-% Segmentation method selection
-segParams.method = 'dual';  % 'classical' | 'huggingface' | 'dual'
-
-% HuggingFace API configuration (only used if method='huggingface' or 'dual')
-segParams.hfToken = 'hf_your_token_here';  % Get free token at https://huggingface.co/settings/tokens
-segParams.hfModelUrl = 'https://api-inference.huggingface.co/models/nvidia/segformer-b5-finetuned-ade-640-640';
-
-% Classical segmentation parameters (used for all methods)
-segParams.minArea   = 100;   % min connected-component area
-segParams.closeRadius = 0;   % morphological closing radius
-
-% Edge Detection
-edgeParams.sigma      = 1.0;
-edgeParams.lowThresh  = 0.05;
-edgeParams.highThresh = 0.15;
-
-% Evaluation
-bfRadius = 3;   % tolerance radius for Boundary-F1
+% Classical cleanup parameters
+segParams.minArea = 150;
+segParams.closeRadius = 2;
 ```
 
-### Segmentation Methods
+Supported local model keys:
+- `segformer-b5-ade`
+- `mask2former-ade`
+- `segformer-b0-cityscapes`
 
-| Method | Description | Pros | Cons |
-|--------|-------------|------|------|
-| **classical** | Multi-feature V2 (HSV + texture) | Fast, no API needed | Lower accuracy (F1 ~0.43) |
-| **huggingface** | SegFormer deep learning | Higher accuracy potential | Needs HF token, API calls |
-| **dual** ⭐ | Runs BOTH, picks best | Maximum accuracy, fallback | Slower (2x segmentation) |
+## Behavior
 
-**HuggingFace Models Available:**
-- `nvidia/segformer-b5-finetuned-ade-640-640` - Fast, includes road class
-- `facebook/mask2former-swin-large-ade-semantic` - Higher quality, slower
-- `Bingsu/SegFormer-B0-trained-cityscapes` - Cityscapes roads
+- Primary segmentation path: local HF model via `transformers`.
+- If HF path fails, the code automatically falls back to **Classical V2**.
+- No Hugging Face API token or API endpoint is used.
+- The main script is GNU Octave-only and errors out when run outside Octave.
 
-## Project Structure
+## Dataset
 
-```
-├── road_edge_detection.m           % Main orchestrator script
-├── preprocessImage.m               % Stage 1: Image preprocessing
-├── segmentRoadMaskImprovedV2.m     % Stage 2a: Classical segmentation (HSV + texture)
-├── segmentRoadMaskHuggingFace.m    % Stage 2b: HuggingFace API segmentation
-├── segmentRoadMaskDual.m           % Stage 2c: Dual method (runs both, selects best)
-├── detectRoadEdges.m               % Stage 3: Edge detection
-├── evaluateMetrics.m               % Stage 4: Performance metrics
-├── compareMetrics.m                % Metric comparison utilities
-├── dataset/
-│   ├── images/                     % Input satellite images (10 files)
-│   └── gt/                         % Ground truth masks (10 files)
-└── output/
-    ├── *_overlay.png               % Edge detection visualizations
-    ├── precision_recall_curve.png  % PR curve
-    └── metric_heatmap.png          % Per-pixel classification heatmap
-```
+Expected folders:
+- `dataset/images/` (input images)
+- `dataset/gt/` (ground truth masks with matching filenames)
 
-## License
+If no dataset is found, synthetic demo data is generated automatically.
 
-This project is for educational and research purposes.
+## Output
 
-## Acknowledgments
+Saved to `output/`:
+- `*_overlay.png`
+- `precision_recall_curve.png`
+- `metric_heatmap.png`
 
-- Dataset: [Road Segmentation Data on Kaggle](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data)
-- Developed with GNU Octave for accessibility

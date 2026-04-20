@@ -160,16 +160,16 @@ function roadMask = segmentRoadMaskHuggingFace(img, params)
             end
 
             fprintf('   [HF] Transformers call failed: %s\n', ME.message);
-            fprintf('   [HF] Falling back to classical segmentation\n');
+            fprintf('   [HF] Falling back to Classical V2 segmentation\n');
             roadMask = segmentRoadMaskImprovedV2Fallback(img, params);
             return;
         end
     end
 
     % =========================================================================
-    % CRITICAL FIX: Handle Octave/MATLAB PNG loading behavior
+    % CRITICAL FIX: Handle Octave PNG loading behavior
     % =========================================================================
-    % When Octave/MATLAB loads a grayscale PNG with values 0 and 255,
+    % When Octave loads a grayscale PNG with values 0 and 255,
     % it may AUTO-CONVERT to logical (0 or 1). We need to handle both cases:
     %   - uint8 with values 0 and 255 (expected)
     %   - logical with values 0 and 1 (Octave auto-conversion)

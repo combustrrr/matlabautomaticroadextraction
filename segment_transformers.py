@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 HuggingFace Transformers-based semantic segmentation.
-Called from MATLAB/Octave to perform road segmentation.
+Called from GNU Octave to perform road segmentation.
 
 Usage:
     python segment_transformers.py <input_image> <output_mask> <model_key>

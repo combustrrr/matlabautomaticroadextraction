@@ -8,7 +8,7 @@ function pre = preprocessImage(img, sigma)
 %   Steps performed:
 %     1. Convert RGB to grayscale (if the input has 3 channels).
 %     2. Histogram equalization to enhance contrast and make faint road
-%        pixels more distinct (uses MATLAB's histeq).
+%        pixels more distinct (uses histeq).
 %     3. Gaussian smoothing (sigma ≈ 2) to reduce noise and smooth out
 %        small textures (~3-5 px) that could confuse edge detectors.
 %
