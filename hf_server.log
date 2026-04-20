@@ -1,10 +1,0 @@
-[HF-Server] Loading model: nvidia/segformer-b5-finetuned-ade-640-640 ...
-[HF-Server] This happens ONCE. Subsequent images will be fast.
-[HF-Server] Downloading/caching model from HuggingFace (first run only)...
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/1172 [00:00<?, ?it/s]Loading weights: 100%|██████████| 1172/1172 [00:00<00:00, 13540.63it/s]
-[HF-Server] Model loaded successfully. Ready to accept images.
-[HF-Server] Listening on 127.0.0.1:18789
-[HF-Server] Send image path followed by newline to process.
-[HF-Server] Press Ctrl+C to stop.
-

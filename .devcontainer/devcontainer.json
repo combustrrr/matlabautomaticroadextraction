@@ -1,17 +1,38 @@
 {
-    "name": "MATLAB Codespace",
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-    "features": {
-        "ghcr.io/mathworks/devcontainer-features/matlab:0": {
-            "release": "r2024b",
-            "install_jupyter_interface": true
-        }
-    },
+    "name": "GNU Octave + Python Road Edge Detection",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+
+    // Install system dependencies on container creation
+    "onCreateCommand": "bash .devcontainer/setup.sh",
+
     "customizations": {
         "vscode": {
             "extensions": [
-                "MathWorks.language-matlab"
-            ]
+                // Octave language support
+                "toasty-technologies.octave",
+                // Python support (for HF transformers inference script)
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                // LaTeX report (optional – compile project_report.tex)
+                "James-Yu.latex-workshop",
+                // General utilities
+                "editorconfig.editorconfig",
+                "streetsidesoftware.code-spell-checker"
+            ],
+            "settings": {
+                "editor.tabSize": 4,
+                "editor.insertSpaces": true,
+                "editor.rulers": [100],
+                "files.trimTrailingWhitespace": true,
+                "files.insertFinalNewline": true,
+                "python.defaultInterpreterPath": "/usr/bin/python3",
+                "octave.octavePath": "/usr/bin/octave"
+            }
         }
-    }
+    },
+
+    // Forward port used by the optional persistent HF inference server
+    "forwardPorts": [18789],
+
+    "remoteUser": "vscode"
 }

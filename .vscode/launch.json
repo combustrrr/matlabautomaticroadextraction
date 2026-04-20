@@ -1,37 +1,40 @@
 {
+    // VS Code launch configurations for the Road Edge Detection project.
+    // These configurations open an integrated terminal and run the relevant
+    // command.  They require the "toasty-technologies.octave" extension for
+    // Octave syntax highlighting; no special debug adapter is needed.
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Run Road Edge Detection (Octave)",
-            "type": "shell",
+            // ── Primary entry-point ─────────────────────────────────────────
+            // Runs the full four-stage pipeline (preprocess → segment → edge
+            // detect → evaluate) on all images in dataset/images/.
+            "name": "Run Pipeline (Octave)",
+            "type": "node-terminal",
             "request": "launch",
             "command": "octave --no-gui road_edge_detection.m",
-            "cwd": "${workspaceFolder}",
-            "group": "build"
+            "cwd": "${workspaceFolder}"
         },
         {
-            "name": "Start HF Server (fast, model once)",
-            "type": "shell",
+            // ── Persistent inference server ──────────────────────────────────
+            // Starts the local HuggingFace segmentation server in the terminal.
+            // The model loads ONCE; subsequent pipeline runs are much faster.
+            // Stop with: kill $(cat hf_server.pid)
+            "name": "Start HF Inference Server",
+            "type": "node-terminal",
             "request": "launch",
             "command": "./start_hf_server.sh",
-            "cwd": "${workspaceFolder}",
-            "group": "build"
+            "cwd": "${workspaceFolder}"
         },
         {
-            "name": "Compile Report (PDF)",
-            "type": "shell",
+            // ── Report compilation ───────────────────────────────────────────
+            // Compiles project_report.tex → project_report.pdf via pdflatex
+            // + bibtex (requires texlive packages installed by setup.sh).
+            "name": "Compile LaTeX Report",
+            "type": "node-terminal",
             "request": "launch",
             "command": "make pdf",
-            "cwd": "${workspaceFolder}",
-            "group": "build"
-        },
-        {
-            "name": "View Report PDF",
-            "type": "shell",
-            "request": "launch",
-            "command": "make view",
-            "cwd": "${workspaceFolder}",
-            "group": "build"
+            "cwd": "${workspaceFolder}"
         }
     ]
 }

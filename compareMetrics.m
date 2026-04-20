@@ -59,12 +59,12 @@ function results = compareMetrics(metricsA, metricsB, alpha)
     metricNames = {'precision', 'recall', 'f1', 'iou', 'bf1'};
     displayNames = {'Precision', 'Recall', 'F1-Score', 'IoU', 'BF1'};
 
-    % Check toolbox availability
-    hasStatsTbx = license('test', 'Statistics_Toolbox') && ...
-                  exist('signrank', 'file') == 2;
-    if ~hasStatsTbx
-        warning('compareMetrics:noStatsTbx', ...
-                ['Statistics and Machine Learning Toolbox not found. ' ...
+    % Check whether signrank is available (part of octave-statistics)
+    hasSignrank = exist('signrank', 'file') == 2;
+    if ~hasSignrank
+        warning('compareMetrics:noSignrank', ...
+                ['signrank not found. ' ...
+                 'Install octave-statistics and run: pkg load statistics. ' ...
                  'Falling back to sign test approximation.']);
     end
 
@@ -102,7 +102,7 @@ function results = compareMetrics(metricsA, metricsB, alpha)
         diff = a - b;
         medDiff = median(diff);
 
-        if hasStatsTbx && n >= 6
+        if hasSignrank && n >= 6
             [p, h] = signrank(a, b, 'alpha', alpha);
         else
             % Sign test fallback: count how often A > B

@@ -1,0 +1,22 @@
+# Python dependencies for the GNU Octave Road Edge Detection pipeline.
+# These are used exclusively by the local HuggingFace inference scripts
+# (segment_transformers.py and segment_transformers_server.py).
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# GPU acceleration (optional — CPU also works):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+
+# HuggingFace Transformers: semantic segmentation pipelines
+transformers>=4.35.0
+
+# PyTorch: deep learning backend (CPU version; swap for CUDA wheel for GPU)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Image I/O
+Pillow>=9.0.0
+
+# Array operations (used by inference scripts)
+numpy>=1.24.0
