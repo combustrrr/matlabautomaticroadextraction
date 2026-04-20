@@ -76,13 +76,29 @@ segParams.minArea         = 150;     % min connected-component area (px) to keep
 segParams.closeRadius     = 2;       % disk radius for optional closing (0 = disabled)
 
 % --- Segmentation mode -------------------------------------------------------
-% Local Hugging Face model selection (loaded via local Python transformers).
-% The model runs entirely offline after the first download.
+% Choose between the Deep Learning (HuggingFace) pipeline or the
+% Soft Computing pipeline by setting useSoftComputing below.
 %
-%   'segformer-b5-ade'        -> nvidia/segformer-b5-finetuned-ade-640-640
-%   'mask2former-ade'         -> facebook/mask2former-swin-large-ade-semantic
-%   'segformer-b0-cityscapes' -> nvidia/segformer-b0-finetuned-cityscapes-768-768
+%   Deep Learning pipeline  (useSoftComputing = false):
+%     Primary  : local HF SegFormer / Mask2Former model
+%     Fallback : Classical V2 (HSV + texture + LBP)
+%     Model keys:
+%       'segformer-b5-ade'        -> nvidia/segformer-b5-finetuned-ade-640-640
+%       'mask2former-ade'         -> facebook/mask2former-swin-large-ade-semantic
+%       'segformer-b0-cityscapes' -> nvidia/segformer-b0-finetuned-cityscapes-768-768
+%
+%   Soft Computing pipeline  (useSoftComputing = true):
+%     'fuzzy'    — Mamdani Fuzzy Inference System (9 rules, centroid defuzz)
+%     'nn'       — MLP trained per-image via backpropagation (6→12→8→1)
+%     'ga'       — Genetic Algorithm optimising feature weights + threshold
+%     'ensemble' — Majority vote of fuzzy, nn, and ga
 segParams.modelKey = 'segformer-b5-ade';
+
+% --- Soft Computing configuration ------------------------------------------
+% Set useSoftComputing = true to enable the SC pipeline (Stage 2).
+% Set scMethod to the desired SC technique.
+segParams.useSoftComputing = true;  % true = SC pipeline | false = HF pipeline
+segParams.scMethod         = 'fuzzy'; % 'fuzzy' | 'nn' | 'ga' | 'ensemble'
 
 % --- Edge-detection parameters -------------------------------------------
 edgeParams.sigma      = 1.2;
@@ -201,9 +217,18 @@ for i = 1 : nImages
     % -----------------------------------------------------------------
     % 5d. Stage 2 – Segment road mask
     % -----------------------------------------------------------------
-    % Local deep-learning segmentation via Hugging Face transformers
-    % (with automatic fallback to Classical V2 if HF execution fails)
-    roadMask = segmentRoadMaskHuggingFace(img, segParams);
+    % Two pipelines are available:
+    %   A) Soft Computing (Fuzzy / Neural Network / Genetic Algorithm)
+    %   B) Deep Learning via local HuggingFace Transformers (with
+    %      automatic fallback to Classical V2 if HF execution fails)
+    if isfield(segParams, 'useSoftComputing') && segParams.useSoftComputing
+        fprintf('   [Stage 2] Soft Computing segmentation (%s) …\n', ...
+                segParams.scMethod);
+        roadMask = segmentRoadMaskSC(img, gtMask, segParams);
+    else
+        fprintf('   [Stage 2] HuggingFace deep-learning segmentation …\n');
+        roadMask = segmentRoadMaskHuggingFace(img, segParams);
+    end
 
     % -----------------------------------------------------------------
     % 5e. Stage 3 – Detect road edges
