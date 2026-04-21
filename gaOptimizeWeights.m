@@ -178,6 +178,11 @@ function [roadMask, bestChrom, fitnessHistory] = gaOptimizeWeights(img, gtMask, 
         end
         fitnessHistory(gen) = bestFitness;
 
+        % Output machine-parseable progress marker for bash script
+        convergence_pct = (gen / params.nGens) * 100;
+        fprintf('[GA_PROGRESS] Gen %d/%d | Fitness %.4f | Progress %.1f%%\n', ...
+                gen, params.nGens, bestFitness, convergence_pct);
+
         if mod(gen, 5) == 0 || gen == 1
             fprintf('   [GA] Gen %2d/%d  best fitness=%.4f\n', ...
                     gen, params.nGens, bestFitness);
@@ -288,6 +293,10 @@ function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode, params)
              return;
          end
 
+         % DEBUG: Print GT stats at start of fitness evaluation
+         fprintf('      [DEBUG-GA-FIT] GT size=%d×%d, dtype=logical, roadPixels=%d (%.2f%%)\n', ...
+                 H, W, sum(gtMask(:)), 100*sum(gtMask(:))/numel(gtMask));
+
          % Apply morphological cleanup to match final evaluation
          try
              cleanMask = bwareaopen(roadMask, params.minArea);
@@ -303,10 +312,16 @@ function fit = evaluateFitness(chrom, X, H, W, gtMask, fitMode, params)
          FP = sum(sum(cleanMask & ~gtMask));
          FN = sum(sum(~cleanMask & gtMask));
 
+         % DEBUG: Print confusion matrix
+         fprintf('      [DEBUG-GA-FIT] TP=%d FP=%d FN=%d | predPixels=%d (%.2f%%), formula: 2*%d/(2*%d+%d+%d)\n', ...
+                 TP, FP, FN, sum(cleanMask(:)), 100*sum(cleanMask(:))/numel(cleanMask), ...
+                 TP, TP, FP, FN);
+
          % Standard F1 score (matches evaluateMetrics.m exactly)
          % FIXED: Changed from F2 score (which weighted recall 5:4)
          % to standard F1 score (equal weighting of precision and recall)
          fit = 2 * TP / (2 * TP + FP + FN + eps);
+         fprintf('      [DEBUG-GA-FIT] F1 fitness = %.4f\n', fit);
      else
         % Unsupervised fitness: Pearson's Bimodality Coefficient (BC)
         % Reference: DeCarlo, L.T. (1997). On the meaning and use of kurtosis.
