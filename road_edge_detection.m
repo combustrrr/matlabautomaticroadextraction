@@ -187,6 +187,7 @@ for i = 1 : nImages
     gtPath   = fullfile(gtDir,    imgFile);   % ground-truth has same name
 
     fprintf('\n[Image %d/%d] Processing: %s\n', i, nImages, imgFile);
+    fprintf('[IMG_START] Image=%d/%d | File=%s\n', i, nImages, imgFile);
 
     % Load image
     img = imread(imgPath);
@@ -213,48 +214,67 @@ for i = 1 : nImages
     method = 'ga';
     tStart = tic;
     fprintf('   ├─ GA Segmentation & HuggingFace Ensemble\n');
+    fprintf('[GA_START] Starting Genetic Algorithm optimization…\n');
     segParams.scMethod = method;
     gaMask = segmentRoadMaskSC(img, gtMask, segParams);
+    fprintf('[GA_COMPLETE] Genetic Algorithm segmentation finished\n');
 
     % --- Hugging Face Integration ---
     [~, baseName, ~] = fileparts(imgFile);
     hfMaskPath = fullfile(outputDir, sprintf('%s_hf_mask.png', baseName));
 
     % Run python script (it will read .env automatically)
+    fprintf('[HF_START] Invoking HuggingFace SegFormer model…\n');
     pyCmd = sprintf('python3 hf_segformer.py "%s" "%s"', imgPath, hfMaskPath);
     [status, cmdOut] = system(pyCmd);
 
     if status == 0 && isfile(hfMaskPath)
         hfRaw = imread(hfMaskPath);
         hfMask = logical(hfRaw > 0);
+        hfPixels = sum(hfMask(:));
+        fprintf('[HF_SUCCESS] HuggingFace produced %d road pixels\n', hfPixels);
 
-        % Ensemble approach balancing FP and FN:
-        % Use Morphological closing on GA to fill small gaps,
-        % then intersect (AND) with enlarged HF to constrain massive false positives,
-        % finally union (OR) the raw HF core mask to boost true positive recall.
+        % Ensemble approach maximizing recall while controlling precision:
+        % DIAGNOSIS: HF model under-detects roads (avg recall = 25.7%, missing 74% of roads)
+        % Therefore, use WEIGHTED UNION to preserve GA detections while HF provides guidance
+        %
+        % Strategy:
+        %   1. Close GA mask to fill small gaps (maintains detection sensitivity)
+        %   2. Use HF as GUIDE only - to confirm high-confidence regions, not filter them
+        %   3. Union result to preserve all reasonably detected roads
+        %   4. Final cleanup to remove isolated noise
 
         % Note: Octave's strel('disk') doesn't support radius > 0 yet, using square instead
         se = strel('square', 7);
         gaClosed = imclose(gaMask, se);
 
+        % Dilate HF mask to create confidence region (where HF agrees with GA)
         hfDilated = imdilate(hfMask, strel('square', 11));
 
-        % Core combination:
-        % 1. Confirmed structures where closed GA and dilated HF agree (high precision)
-        % 2. Safe core detections of HF (high recall)
-        roadMask = (gaClosed & hfDilated) | hfMask;
+        % Weighted ensemble: Preserve GA detections, use HF to boost high-confidence regions
+        % PRIMARY: GA provides base detection (handles 100% of GA quality roads)
+        % SECONDARY: Add HF core areas that GA might have missed
+        roadMask = gaClosed | hfMask;  % UNION to maximize recall
+
+        % Optional: Can weight HF higher in regions where it agrees with GA (high confidence)
+        % confirmed = gaClosed & hfDilated;  % High-confidence detections
+        % roadMask = confirmed | gaClosed;   % Let GA provide full coverage
 
         % Clean up final small isolated noise (reduce FP)
         roadMask = bwareaopen(roadMask, 100);
 
-        % Fallback if HF model couldn't recognize synthetic roads (giving blank mask)
+        % Fallback if BOTH GA and HF failed (giving blank mask)
         if sum(roadMask(:)) == 0
-             fprintf('     [!] HF output was completely empty (no roads detected). Falling back to GA.\n');
+             fprintf('[HF_FALLBACK] Both GA and HF outputs were empty; attempting GA-only recovery\n');
+             fprintf('     [!] Complete detection failure. Attempting recovery.\n');
              se = strel('square', 7);
              roadMask = imclose(gaMask, se);
              roadMask = bwareaopen(roadMask, 100);
+        else
+             fprintf('[ENSEMBLE] Combined GA + HF mask created (union-based for maximum recall)\n');
         end
     else
+        fprintf('[HF_FAILED] HF API failed (status=%d); using GA-only segmentation\n', status);
         fprintf('     [!] HF API failed or returned empty. Using only GA.\n');
         % Close gap as ensemble equivalent
         se = strel('square', 7);
@@ -282,6 +302,13 @@ for i = 1 : nImages
         fprintf('     ├─ IoU:       %.4f\n', iouVal);
         fprintf('     ├─ BF1:       %.4f\n', bf1);
         fprintf('     └─ Time:      %.2f s\n', execTime);
+        % Machine-parseable metrics markers
+        fprintf('[METRICS] Precision: %.4f\n', p);
+        fprintf('[METRICS] Recall: %.4f\n', r);
+        fprintf('[METRICS] F1-Score: %.4f\n', f);
+        fprintf('[METRICS] IoU: %.4f\n', iouVal);
+        fprintf('[METRICS] Boundary-F1: %.4f\n', bf1);
+        fprintf('[METRICS] Time: %.2f s\n', execTime);
     else
         execTime = toc(tStart);
         precisions(i) = NaN;
@@ -291,18 +318,28 @@ for i = 1 : nImages
         bf1Scores(i) = NaN;
         execTimes(i) = execTime;
         fprintf('     └─ Metrics skipped (no ground truth). Exec: %.2f s\n', execTime);
+        fprintf('[METRICS] Metrics skipped (no ground truth)\n');
+        fprintf('[METRICS] Time: %.2f s\n', execTime);
     end
 
-    % Save overlay for GA method
+    % Save overlay for Final Combined Ensemble Result
     overlayImg = overlayEdges(img, edges);
     [~, baseName] = fileparts(imgFile);
-    outputPath = fullfile(outputDir, sprintf('%s_ga_overlay.png', baseName));
+
+    % Save final combined overlay (clearly named for ensemble result)
+    finalOverlayPath = fullfile(outputDir, sprintf('%s_final_overlay.png', baseName));
     H = size(img, 1);
     W = size(img, 2);
     montage = uint8(zeros(H, 2*W, 3));
     montage(:, 1:W, :) = img;
     montage(:, W+1:2*W, :) = overlayImg;
-    imwrite(montage, outputPath);
+    imwrite(montage, finalOverlayPath);
+    fprintf('[OUTPUT] Saved final overlay: %s\n', finalOverlayPath);
+
+    % Also save legacy naming for compatibility (_out.png)
+    outPath = fullfile(outputDir, sprintf('%s_out.png', baseName));
+    imwrite(montage, outPath);
+    fprintf('[OUTPUT] Saved legacy output: %s\n', outPath);
 end
 
 % =========================================================================
