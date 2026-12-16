@@ -1,0 +1,16 @@
+name: Security regression checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  process-arguments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Octave for actual shell-quoting tests
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends octave
+      - name: Verify filenames remain literal shell arguments
+        run: octave --no-gui --quiet test_shell_quote.m
+      - name: Compile Python without making provider requests
+        run: python3 -m py_compile hf_segformer.py
