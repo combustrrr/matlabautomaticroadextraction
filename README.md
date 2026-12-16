@@ -6,6 +6,24 @@ imagery.  Stage 2 (segmentation) can be driven by one of three **Soft Computing*
 techniques or by a local deep-learning model, all running on **GNU Octave** — no
 MATLAB licence required.
 
+## Attribution and scope
+
+This is a student/team research project. Sarthak Prasad Kulkarni's contribution
+covers the project-specific pipeline integration, preprocessing, classical edge
+detection, soft-computing segmentation, optional deep-learning integration,
+ensemble logic, automation, and pixel/boundary evaluation workflow. The
+external dataset, pretrained models, and runtime below are not original work by
+the author and are credited separately.
+
+- **Dataset:** [Road Segmentation Data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data) on Kaggle. It is not bundled in this repository.
+- **Pretrained models:** [NVIDIA SegFormer](https://huggingface.co/nvidia/segformer-b5-finetuned-ade-640-640) and [Meta Mask2Former](https://huggingface.co/facebook/mask2former-swin-large-ade-semantic), accessed through Hugging Face Transformers.
+- **Runtime:** [GNU Octave](https://octave.org/).
+
+Reported metrics are project-specific results on the referenced dataset; they
+are not claims about the external models, dataset, or a production road-mapping
+system. See [Dataset](#dataset), [Acknowledgements](#acknowledgements), and
+[LICENSE](LICENSE) for the reuse boundaries.
+
 ---
 
 ## Pipeline Overview
