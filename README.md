@@ -65,3 +65,9 @@ in [CREDITS.md](CREDITS.md).
 Original project code is under [MIT](LICENSE). The dataset, model weights and
 external libraries retain their own terms. This license does not grant rights
 to redistribute the Kaggle dataset or third-party checkpoints.
+
+## Public project overview and QR card
+
+Read the [public project overview](https://combustrrr.github.io/project-overviews/road-extraction/) or use the
+[QR card and downloadable summary](docs/portfolio/README.md). Source-code
+visibility, application licences and third-party rights remain unchanged.
