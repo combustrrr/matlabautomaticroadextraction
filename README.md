@@ -8,12 +8,13 @@ MATLAB licence required.
 
 ## Attribution and scope
 
-This is a student/team research project. Sarthak Prasad Kulkarni's contribution
-covers the project-specific pipeline integration, preprocessing, classical edge
+This is a student/team research project. The team's implementation covers
+the project-specific pipeline integration, preprocessing, classical edge
 detection, soft-computing segmentation, optional deep-learning integration,
 ensemble logic, automation, and pixel/boundary evaluation workflow. The
 external dataset, pretrained models, and runtime below are not original work by
-the author and are credited separately.
+the team and are credited separately. See [CREDITS.md](CREDITS.md) for
+contributors, research references, dependencies, and third-party terms.
 
 - **Dataset:** [Road Segmentation Data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data) on Kaggle. It is not bundled in this repository.
 - **Pretrained models:** [NVIDIA SegFormer](https://huggingface.co/nvidia/segformer-b5-finetuned-ade-640-640) and [Meta Mask2Former](https://huggingface.co/facebook/mask2former-swin-large-ade-semantic), accessed through Hugging Face Transformers.
@@ -361,7 +362,12 @@ This project uses the [Road Segmentation Data](https://www.kaggle.com/datasets/r
 
 ## License
 
-The project source code is released under the MIT License; see [`LICENSE`](LICENSE). The external Kaggle dataset, pretrained models, and third-party dependencies retain their respective terms. This repository is intended for educational and research use.
+The original project source code is released under the [MIT License](LICENSE),
+which permits reuse subject to its copyright and license notice requirements.
+The external dataset, pretrained model weights, runtime, and dependencies retain
+their own terms; the MIT license does not relicense them. See
+[CREDITS.md](CREDITS.md). Educational and research use describes the project's
+purpose and does not add a restriction to the MIT license.
 
 ## Acknowledgements
 
