@@ -24,11 +24,14 @@ integrating a method does not claim invention of that method.
 - **Road Segmentation Data**, shared on Kaggle by **rajsahu2004**:
   <https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data>.
   This is the project's referenced download source. The dataset is not bundled
-  here. Credit for the original imagery and annotations follows the provenance
-  documented by the dataset provider; the uploader is not assumed to be their
-  original creator. Obtain the data separately and consult its current source
-  terms. A specific dataset license could not be verified from the readable
-  source page, so no redistribution permission is asserted here.
+  here. The [Kaggle metadata API](https://www.kaggle.com/api/v1/datasets/view/rajsahu2004/road-segmentation-data)
+  reports `licenseName: MIT` when checked on 2026-12-16. Its description says the
+  satellite/aerial imagery was acquired from **Google Maps** and that masks label
+  road/background pixels. Credit that imagery source separately from the uploader
+  and annotations. The uploader's MIT label does not establish permission to
+  relicense underlying Google Maps imagery; consult the original
+  [Google Maps terms](https://www.google.com/help/terms_maps/) and verify the exact
+  imagery rights before redistributing. No dataset images are bundled here.
 
 ## Pretrained models and research
 

@@ -43,10 +43,12 @@ relaxing that validation.
 ## Dataset and measurement boundaries
 
 Referenced download: [Road Segmentation Data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data),
-shared by `rajsahu2004`. Images/masks are not bundled in this repository. The exact
-dataset license and original imagery provenance have not been verified; obtain
-the data under its source terms and do not redistribute it based on this project's
-MIT license. An uploader credit is not a claim of original imagery authorship.
+shared by `rajsahu2004`. Images/masks are not bundled in this repository.
+[Kaggle metadata](https://www.kaggle.com/api/v1/datasets/view/rajsahu2004/road-segmentation-data)
+labels the dataset MIT and describes imagery acquired from **Google Maps**.
+That uploader label does not verify rights to relicense the underlying imagery.
+Consult [CREDITS.md](CREDITS.md) and original imagery terms before redistribution;
+this project's MIT code license does not supply those permissions.
 
 This is a research/teaching pipeline. GA optimization can use the supplied mask
 as a fitness target, so metrics from the same image/mask are not an independent
