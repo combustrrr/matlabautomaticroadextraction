@@ -318,7 +318,7 @@ After the container is ready, use **Terminal → Run Task** (`Ctrl+Shift+B`) to:
 
 ## Performance
 
-Typical results on the provided Kaggle road-segmentation dataset:
+Typical results on the referenced Kaggle road-segmentation dataset:
 
 | Metric | Mean | Median |
 |--------|------|--------|
@@ -334,7 +334,7 @@ Acceptance thresholds: F1 ∈ [0.48, 0.70] · IoU > 0.32 · BF1 within 25 % of I
 
 ## Dataset
 
-This project uses the [Road Segmentation Data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data) dataset from Kaggle.
+This project uses the [Road Segmentation Data](https://www.kaggle.com/datasets/rajsahu2004/road-segmentation-data) dataset from Kaggle. The dataset is not bundled in this public repository; obtain it separately and follow its source terms.
 
 - Place images in `dataset/images/`
 - Place binary ground-truth masks (same filenames) in `dataset/gt/`
@@ -343,7 +343,7 @@ This project uses the [Road Segmentation Data](https://www.kaggle.com/datasets/r
 
 ## License
 
-For educational and research purposes.
+The project source code is released under the MIT License; see [`LICENSE`](LICENSE). The external Kaggle dataset, pretrained models, and third-party dependencies retain their respective terms. This repository is intended for educational and research use.
 
 ## Acknowledgements
 

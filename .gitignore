@@ -39,9 +39,12 @@ project_report.log
 compilation.log
 
 # ── Generated outputs (reproducible — do not commit) ─────────────────────────
+output/*
 output/*.png
 output/*.jpg
 output/*.tif
+*.log
+validation_*.log
 
 # ── Editor / OS noise ────────────────────────────────────────────────────────
 .DS_Store
