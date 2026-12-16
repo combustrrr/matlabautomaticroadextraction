@@ -225,7 +225,9 @@ for i = 1 : nImages
 
     % Run python script (it will read .env automatically)
     fprintf('[HF_START] Invoking HuggingFace SegFormer model…\n');
-    pyCmd = sprintf('python3 hf_segformer.py "%s" "%s"', imgPath, hfMaskPath);
+    scriptPath = fullfile(fileparts(mfilename('fullpath')), 'hf_segformer.py');
+    pyCmd = sprintf('python3 %s %s %s', shellQuoteArgument(scriptPath), ...
+        shellQuoteArgument(imgPath), shellQuoteArgument(hfMaskPath));
     [status, cmdOut] = system(pyCmd);
 
     if status == 0 && isfile(hfMaskPath)

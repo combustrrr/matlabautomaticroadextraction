@@ -60,9 +60,10 @@ these pretrained checkpoints.
 - [Hugging Face Transformers](https://github.com/huggingface/transformers)
   and [Hugging Face Hub](https://github.com/huggingface/huggingface_hub):
   model integration and inference tools.
-- [PyTorch](https://github.com/pytorch/pytorch) and
-  [Torchvision](https://github.com/pytorch/vision): deep-learning dependencies
-  listed in `requirements.txt`.
+- [PyTorch](https://github.com/pytorch/pytorch),
+  [Torchvision](https://github.com/pytorch/vision), and Transformers are historical
+  integration references. The current helper uses Hugging Face Hub remote inference
+  rather than running these model runtimes locally.
 - [NumPy](https://github.com/numpy/numpy): array operations.
 - [Pillow](https://github.com/python-pillow/Pillow): image input/output.
 
