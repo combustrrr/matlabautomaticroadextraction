@@ -83,3 +83,8 @@ original notices and record its source, affected files, and license here.
 
 The README's measurements describe this project's experiments on the referenced
 dataset; they do not establish general performance of the external models.
+
+
+## Explicit external ownership and permission route
+
+The satellite/Google Maps-derived imagery and external model weights are **not our original assets** and are not covered by our MIT application-code grant. See [docs/PERMISSIONS.md](docs/PERMISSIONS.md) for the dataset publisher, original imagery terms and provenance questions. No unverified redistribution permission is claimed.
